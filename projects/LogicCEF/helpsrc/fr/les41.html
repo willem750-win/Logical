@@ -54,4 +54,28 @@
   <div class="tip"><strong>En vrai&nbsp;:</strong> un tel circuit peut surveiller la température d&rsquo;un réfrigérateur, allumer
   un ventilateur quand un ordinateur chauffe trop, ou couper un chargeur quand la batterie devient chaude.</div>
 
+  <h2 id="k8055">Avec une vraie K8055</h2>
+  <p>Avec une <a href="k8055.html">Velleman K8055</a>, l&rsquo;alarme devient réelle. Le bouton <b>A2</b> de la carte joue la
+  <b>température</b>&nbsp;: tout à gauche, froid (0&nbsp;V)&nbsp;; tout à droite, chaud (5&nbsp;V).
+  L&rsquo;<a href="k8055.html#analoog">entrée analogique K8055</a> commande la base du transistor par une résistance de
+  4,7&nbsp;k&Omega;. La lampe d&rsquo;alarme est dans le collecteur&nbsp;: la <a href="k8055.html">sortie K8055</a> <b>OUT1</b>, dont la LED
+  s&rsquo;allume sur la carte.</p>
+  <p><a class="open" href="../../panels/lessen/les41-temperatuuralarm-k8055.lpl">&#9654; Ouvrir la version K8055</a></p>
+  <figure>
+    <img src="../img/les41-k8055.png" alt="Une entrée analogique K8055 A2 à 2,94 V par 4,7 kilo-ohms vers la base d'un transistor NPN ; la sortie K8055 OUT1 dans le collecteur">
+    <figcaption>Le bouton A2 est à 150 sur 255&nbsp;: 2,94&nbsp;V, il fait chaud. Le transistor est saturé et la lampe d&rsquo;alarme OUT1
+    s&rsquo;allume.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Branchez la K8055, ouvrez la version K8055 et lancez la simulation.</li>
+    <li>Tournez le bouton <b>A2</b> tout à gauche&nbsp;: froid, le transistor est <b>bloqué</b>, pas d&rsquo;alarme.</li>
+    <li>Tournez-le lentement vers la droite. Vers <b>60 sur 255</b> (environ 1,2&nbsp;V), la LED de <b>OUT1</b> s&rsquo;allume&nbsp;: le
+      transistor <b>amplifie</b> et il passe assez de courant pour l&rsquo;alarme. Continuez&nbsp;: le transistor devient <b>saturé</b> et
+      la lampe brille pleinement.</li>
+  </ol>
+  <div class="tip"><strong>Un vrai capteur de chaleur&nbsp;:</strong> au lieu du bouton, vous pouvez brancher une <b>CTN</b> sur
+  l&rsquo;entrée analogique A2 de la K8055 (voir le manuel de la K8055). Tenez la CTN entre vos doigts&nbsp;: quand elle est assez chaude,
+  l&rsquo;alarme se déclenche. Placez aussi un <a href="voeding.html#zoemer2">buzzer</a> à côté de la lampe&nbsp;: il sonne alors pour de
+  vrai par les haut-parleurs.</div>
+
   <div class="pager"><a href="les40.html">&larr; Leçon 40 : Une veilleuse avec une LDR</a><a href="les42.html">Leçon 42 : Une porte commande un transistor &rarr;</a></div>

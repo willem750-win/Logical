@@ -52,4 +52,25 @@
   <div class="tip"><strong>In het echt:</strong> zo&rsquo;n schakeling bewaakt bijvoorbeeld de temperatuur van een koelkast, zet
   een ventilator aan als een computer te warm wordt, of schakelt een lader uit als de batterij heet wordt.</div>
 
+  <h2 id="k8055">Met een echte K8055</h2>
+  <p>Met een <a href="k8055.html">Velleman K8055</a> maak je het alarm echt. Het draaiknopje <b>A2</b> op het bordje speelt de
+  <b>temperatuur</b>: helemaal links koud (0&nbsp;V), helemaal rechts heet (5&nbsp;V). De
+  <a href="k8055.html#analoog">K8055-analoge ingang</a> stuurt via een weerstand van 4,7&nbsp;k&Omega; de basis van de transistor.
+  In de collector zit het alarmlampje: de <a href="k8055.html">K8055-uitgang</a> <b>OUT1</b>, waarvan het ledje op het bordje brandt.</p>
+  <p><a class="open" href="../../panels/lessen/les41-temperatuuralarm-k8055.lpl">&#9654; Open de K8055-versie</a></p>
+  <figure>
+    <img src="../img/les41-k8055.png" alt="Een K8055-analoge ingang A2 op 2,94 V via 4,7 kilo-ohm naar de basis van een NPN-transistor; in de collector de K8055-uitgang OUT1">
+    <figcaption>Het knopje A2 staat op 150 van 255: 2,94&nbsp;V, het is heet. De transistor is verzadigd en het alarmlampje OUT1 brandt.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open de K8055-versie en start de simulatie.</li>
+    <li>Draai het knopje <b>A2</b> helemaal naar links: koud, de transistor <b>spert</b>, geen alarm.</li>
+    <li>Draai het langzaam naar rechts. Rond <b>60 van 255</b> (ongeveer 1,2&nbsp;V) gaat het ledje van <b>OUT1</b> aan: de transistor
+      <b>versterkt</b> en er loopt genoeg stroom voor het alarm. Draai verder: de transistor raakt <b>verzadigd</b> en het lampje
+      brandt volop.</li>
+  </ol>
+  <div class="tip"><strong>Een echte warmtesensor:</strong> in plaats van het knopje kun je een <b>NTC</b> op de analoge ingang A2
+  van de K8055 aansluiten (zie de handleiding van de K8055). Hou de NTC dan tussen je vingers: wordt hij warm genoeg, dan gaat het
+  alarm af. Zet er ook een <a href="voeding.html#zoemer2">zoemer</a> naast het lampje: die zoemt dan echt via de luidsprekers.</div>
+
   <div class="pager"><a href="les40.html">&larr; Les 40: Een nachtlampje met een LDR</a><a href="les42.html">Les 42: Een poort stuurt een transistor &rarr;</a></div>

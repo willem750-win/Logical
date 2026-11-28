@@ -53,4 +53,27 @@
   <div class="tip"><strong>In Wirklichkeit:</strong> So eine Schaltung kann die Temperatur eines Kühlschranks überwachen, einen
   Lüfter einschalten, wenn ein Computer zu heiß wird, oder ein Ladegerät abschalten, wenn der Akku heiß wird.</div>
 
+  <h2 id="k8055">Mit einer echten K8055</h2>
+  <p>Mit einer <a href="k8055.html">Velleman K8055</a> wird der Alarm echt. Der Drehknopf <b>A2</b> auf der Platine spielt die
+  <b>Temperatur</b>: ganz links kalt (0&nbsp;V), ganz rechts heiß (5&nbsp;V). Der
+  <a href="k8055.html#analoog">analoge K8055-Eingang</a> steuert über einen Widerstand von 4,7&nbsp;k&Omega; die Basis des
+  Transistors. Im Kollektor sitzt die Alarmlampe: der <a href="k8055.html">K8055-Ausgang</a> <b>OUT1</b>, dessen LED auf der Platine
+  leuchtet.</p>
+  <p><a class="open" href="../../panels/lessen/les41-temperatuuralarm-k8055.lpl">&#9654; K8055-Version öffnen</a></p>
+  <figure>
+    <img src="../img/les41-k8055.png" alt="Ein analoger K8055-Eingang A2 mit 2,94 V über 4,7 Kiloohm an der Basis eines NPN-Transistors; im Kollektor der K8055-Ausgang OUT1">
+    <figcaption>Der Knopf A2 steht auf 150 von 255: 2,94&nbsp;V, es ist heiß. Der Transistor ist gesättigt und die Alarmlampe OUT1
+    leuchtet.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Stecken Sie die K8055 ein, öffnen Sie die K8055-Version und starten Sie die Simulation.</li>
+    <li>Drehen Sie den Knopf <b>A2</b> ganz nach links: kalt, der Transistor <b>sperrt</b>, kein Alarm.</li>
+    <li>Drehen Sie ihn langsam nach rechts. Bei etwa <b>60 von 255</b> (ungefähr 1,2&nbsp;V) geht die LED von <b>OUT1</b> an: Der
+      Transistor <b>verstärkt</b>, und es fließt genug Strom für den Alarm. Drehen Sie weiter: Der Transistor wird <b>gesättigt</b>
+      und die Lampe leuchtet voll.</li>
+  </ol>
+  <div class="tip"><strong>Ein echter Wärmesensor:</strong> Statt des Knopfes können Sie einen <b>NTC</b> an den analogen Eingang A2
+  der K8055 anschließen (siehe die Anleitung der K8055). Halten Sie den NTC zwischen den Fingern: Wird er warm genug, geht der Alarm
+  los. Stellen Sie auch einen <a href="voeding.html#zoemer2">Summer</a> neben die Lampe: Er summt dann wirklich über die Lautsprecher.</div>
+
   <div class="pager"><a href="les40.html">&larr; Lektion 40: Ein Nachtlicht mit einem LDR</a><a href="les42.html">Lektion 42: Ein Gatter steuert einen Transistor &rarr;</a></div>

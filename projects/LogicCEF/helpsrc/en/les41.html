@@ -50,4 +50,25 @@
   <div class="tip"><strong>In real life:</strong> such a circuit can watch the temperature of a fridge, switch on a fan when a
   computer gets too hot, or switch off a charger when the battery gets hot.</div>
 
+  <h2 id="k8055">With a real K8055</h2>
+  <p>With a <a href="k8055.html">Velleman K8055</a> you make the alarm for real. Knob <b>A2</b> on the board plays the
+  <b>temperature</b>: fully left is cold (0&nbsp;V), fully right is hot (5&nbsp;V). The
+  <a href="k8055.html#analoog">K8055 analog input</a> drives the base of the transistor through a 4.7&nbsp;k&Omega; resistor. The
+  alarm lamp is in the collector: <a href="k8055.html">K8055 output</a> <b>OUT1</b>, whose LED on the board lights.</p>
+  <p><a class="open" href="../../panels/lessen/les41-temperatuuralarm-k8055.lpl">&#9654; Open the K8055 version</a></p>
+  <figure>
+    <img src="../img/les41-k8055.png" alt="A K8055 analog input A2 at 2.94 V through 4.7 kilo-ohm to the base of an NPN transistor; K8055 output OUT1 in the collector">
+    <figcaption>Knob A2 is at 150 of 255: 2.94&nbsp;V, it is hot. The transistor is saturated and the alarm lamp OUT1 lights.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Plug in the K8055, open the K8055 version and start the simulation.</li>
+    <li>Turn knob <b>A2</b> fully to the left: cold, the transistor is <b>off</b>, no alarm.</li>
+    <li>Turn it slowly to the right. Around <b>60 of 255</b> (about 1.2&nbsp;V) the LED of <b>OUT1</b> switches on: the transistor
+      <b>amplifies</b> and enough current flows for the alarm. Turn further: the transistor becomes <b>saturated</b> and the lamp
+      lights fully.</li>
+  </ol>
+  <div class="tip"><strong>A real heat sensor:</strong> instead of the knob you can connect an <b>NTC</b> to analog input A2 of the
+  K8055 (see the K8055 manual). Hold the NTC between your fingers: when it gets warm enough, the alarm goes off. Also put a
+  <a href="voeding.html#zoemer2">buzzer</a> next to the lamp: it then really buzzes through the speakers.</div>
+
   <div class="pager"><a href="les40.html">&larr; Lesson 40: A night light with an LDR</a><a href="les42.html">Lesson 42: A gate drives a transistor &rarr;</a></div>
