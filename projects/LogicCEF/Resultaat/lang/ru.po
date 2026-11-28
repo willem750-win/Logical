@@ -2665,3 +2665,9 @@ msgstr "K8055 не подключена: только светодиод на э
 
 msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
 msgstr "Измеряет, как вольтметр, напряжение между + и - (0–5 В) и не потребляет ток.\nПравый щелчок: выбрать DA1 или DA2."
+
+msgid "Velleman K8055 connected. Click: help"
+msgstr "Velleman K8055 подключена. Щелчок: справка"
+
+msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
+msgstr "K8055 не найдена: подключите плату (она подключится сама). Щелчок: справка"

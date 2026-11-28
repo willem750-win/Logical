@@ -3,14 +3,15 @@ unit uK8055;
 { Velleman K8055 (USB-experimenteerbord) voor Logic.
 
   Het bordje is een HID-toestel (VID 10CF, PID 5500..5503 voor kaart 0..3),
-  zonder eigen driver of DLL. Logic zoekt het zelf zodra er een K8055-ingang
-  of -uitgang op het paneel staat, en verbindt automatisch.
+  zonder eigen driver of DLL. Logic zoekt het om de 2 seconden en verbindt
+  zodra het ingestoken is; de indicator in de bovenste balk toont het.
 
   Berichten van 8 bytes (op Windows met een rapportnummer 0 ervoor):
   - schrijven: 5, uitgangen (bit 0 = OUT1), analoog 1, analoog 2, 0, 0, 0, 0
   - lezen (ongeveer elke 8 ms): ingangen (vreemde bitvolgorde, zie
     K8055Ingang), kaartnummer, analoog 1, analoog 2, tellers ...
 
+  Logic zoekt het bordje om de 2 seconden en verbindt zodra het ingestoken is.
   Een eigen draad leest de berichten; een timer op de hoofddraad zet de
   ingangen op het paneel (TjanK8055In) en houdt de verbinding in de gaten.
   Onder Linux: /dev/hidrawN (de gebruiker moet er mogen lezen en schrijven,
@@ -48,6 +49,7 @@ type
     FTel: Integer;
     FLaatsteIn: Integer;         // laatst toegepaste ingangen, -1 = nog niets
     FOnStatus: TNotifyEvent;
+    FNodig: Boolean;             // er staan K8055-onderdelen op het paneel
     procedure Tik(Sender: TObject);
     function ZoekPad: string;
     function Open: Boolean;
@@ -61,6 +63,8 @@ type
     constructor Create(AOwner: TComponent; APaneel: TWinControl); reintroduce;
     destructor Destroy; override;
     property Verbonden: Boolean read FOpen;
+    // er staan K8055-onderdelen op het paneel (ook als het bordje er niet is)
+    property Nodig: Boolean read FNodig;
     property OnStatus: TNotifyEvent read FOnStatus write FOnStatus;
   end;
 
@@ -369,12 +373,25 @@ begin
 end;
 
 procedure TK8055.Tik(Sender: TObject);
+var
+  N: Boolean;
 begin
   Inc(FTel);
+  // elke seconde: staan er (nog) K8055-onderdelen op het paneel? (voor de indicator)
+  if FTel mod 25 = 1 then
+  begin
+    N := OnderdelenOpPaneel;
+    if N <> FNodig then
+    begin
+      FNodig := N;
+      if Assigned(FOnStatus) then FOnStatus(Self);
+    end;
+  end;
   if not FOpen then
   begin
-    // om de 2 seconden zoeken, maar alleen als er K8055-onderdelen zijn
-    if (FTel mod 50 = 1) and OnderdelenOpPaneel then Open;
+    // om de 2 seconden zoeken: zit er een K8055 in de USB, dan verbinden
+    // (ook zonder K8055-onderdelen op het paneel: de indicator toont het)
+    if FTel mod 50 = 1 then Open;
     Exit;
   end;
   if FLeser.Fout then

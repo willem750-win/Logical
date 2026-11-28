@@ -2665,3 +2665,9 @@ msgstr "Nenhuma K8055 conectada: só o LED na tela."
 
 msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
 msgstr "Mede como um voltímetro a tensão entre + e - (0 a 5 V) e não consome corrente.\nClique direito: escolher DA1 ou DA2."
+
+msgid "Velleman K8055 connected. Click: help"
+msgstr "Velleman K8055 conectada. Clique: ajuda"
+
+msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
+msgstr "K8055 não encontrada: ligue a placa (ela conecta sozinha). Clique: ajuda"

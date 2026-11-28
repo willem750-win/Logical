@@ -187,6 +187,7 @@ type
      FOefForm: TOefForm;
      btLoep: TSpeedButton;              // loep aan/uit (F7); rechtsklik: 2x, 3x, 4x
      btBoard: TSpeedButton;             // verbinding met een echt Arduino-board
+     lbK8055: TLabel;                   // Velleman K8055: groen = verbonden, grijs = gezocht
      FBoard: TBoard;
      FBoardForm: TBoardForm;
      FK8055: TK8055;      // Velleman K8055: verbindt vanzelf als er K8055-onderdelen zijn
@@ -205,6 +206,8 @@ type
      procedure btOefeningClick(Sender: TObject);
      procedure btLoepClick(Sender: TObject);
      procedure btBoardClick(Sender: TObject);
+     procedure K8055Status(Sender: TObject);
+     procedure lbK8055Click(Sender: TObject);
      procedure LoepZoomClick(Sender: TObject);
      procedure LoepMenuPopup(Sender: TObject);
      procedure ZetLoep(AAan: Boolean);
@@ -1968,6 +1971,24 @@ begin
   btBoard.OnClick := @btBoardClick;
   btBoard.OnMouseEnter := @btSimulateMouseEnter;
   btBoard.HelpKeyword := 'board';
+  // indicator van de Velleman K8055, tussen het Arduino-board en de loep;
+  // alleen zichtbaar als er K8055-onderdelen op het paneel staan
+  lbK8055 := TLabel.Create(Self);
+  lbK8055.Parent := TitelBar2;
+  lbK8055.AutoSize := True;
+  lbK8055.Top := 5;
+  lbK8055.Anchors := [akTop, akRight];
+  lbK8055.AnchorSideRight.Control := btLoep;
+  lbK8055.AnchorSideRight.Side := asrLeft;
+  lbK8055.BorderSpacing.Right := 4;
+  lbK8055.Font.Style := [fsBold];
+  lbK8055.Transparent := False;
+  lbK8055.ShowHint := True;
+  lbK8055.ParentShowHint := False;
+  lbK8055.Cursor := crHandPoint;
+  lbK8055.Caption := ' K8055 ';
+  lbK8055.Visible := False;
+  lbK8055.OnClick := @lbK8055Click;
   FpmLoep := TPopupMenu.Create(Self);
   FpmLoep.OnPopup := @LoepMenuPopup;
   for i := 0 to 2 do
@@ -2071,6 +2092,7 @@ begin
     else
       btBoard.Hint := 'Arduino-board: een echt board verbinden via USB';
     end;
+  K8055Status(nil);
   if Assigned(FBoardForm) then
     FBoardForm.SetTaal(LogicRunTaal);
   if Assigned(FWaarheidForm) then
@@ -3249,7 +3271,10 @@ begin
 
  // Velleman K8055: zoekt het bordje zelf zodra er een K8055-onderdeel op het paneel staat
  if FK8055 = nil then
+ begin
    FK8055 := TK8055.Create(Self, Grid);
+   FK8055.OnStatus := @K8055Status;
+ end;
 
  // niveau van de onderdelenbalk: de eigen instellingen zijn geladen, het
  // niveau komt eroverheen (het schrijft niets in de ini-bestanden)
@@ -3636,6 +3661,55 @@ end;
 
 
 // venster om een echt Arduino-board te verbinden (uBoard)
+// indicator van de Velleman K8055 in de bovenste balk: groen als het bordje
+// verbonden is, grijs als er K8055-onderdelen op het paneel staan maar het
+// bordje niet gevonden is, verborgen als er geen K8055-onderdelen zijn
+procedure TmainForm.K8055Status(Sender: TObject);
+var
+  Zicht: Boolean;
+begin
+  if (FK8055 = nil) or (lbK8055 = nil) then Exit;
+  Zicht := FK8055.Verbonden or FK8055.Nodig;
+  if FK8055.Verbonden then
+  begin
+    lbK8055.Caption := ' ' + #$E2#$97#$8F + ' K8055 ';
+    lbK8055.Color := RGBToColor(40, 150, 60);
+    lbK8055.Font.Color := clWhite;
+    case Grid.Language of
+      chatgridpcodeSmall.lgEnglish: lbK8055.Hint := PoTr('Velleman K8055 connected. Click: help');
+      chatgridpcodeSmall.lgFrench:  lbK8055.Hint := 'Velleman K8055 connectée. Clic : aide';
+      chatgridpcodeSmall.lgGerman:  lbK8055.Hint := 'Velleman K8055 verbunden. Klick: Hilfe';
+    else
+      lbK8055.Hint := 'Velleman K8055 verbonden. Klik: help';
+    end;
+  end
+  else
+  begin
+    lbK8055.Caption := ' ' + #$E2#$97#$8B + ' K8055 ';
+    lbK8055.Color := RGBToColor(200, 200, 200);
+    lbK8055.Font.Color := RGBToColor(80, 80, 80);
+    case Grid.Language of
+      chatgridpcodeSmall.lgEnglish: lbK8055.Hint := PoTr('K8055 not found: plug in the board (it connects by itself). Click: help');
+      chatgridpcodeSmall.lgFrench:  lbK8055.Hint := 'K8055 introuvable : branchez la carte (elle se connecte toute seule). Clic : aide';
+      chatgridpcodeSmall.lgGerman:  lbK8055.Hint := 'K8055 nicht gefunden: Platine einstecken (sie verbindet sich von selbst). Klick: Hilfe';
+    else
+      lbK8055.Hint := 'K8055 niet gevonden: steek het bordje in (het verbindt vanzelf). Klik: help';
+    end;
+  end;
+  if Zicht <> lbK8055.Visible then
+  begin
+    lbK8055.Visible := Zicht;
+    // het Arduino-knopje schuift mee naar links als de indicator er staat
+    if Zicht then btBoard.AnchorSideRight.Control := lbK8055
+    else btBoard.AnchorSideRight.Control := btLoep;
+  end;
+end;
+
+procedure TmainForm.lbK8055Click(Sender: TObject);
+begin
+  if Assigned(AppHelpManager) then AppHelpManager.ShowHelpPage('k8055');
+end;
+
 procedure TmainForm.btBoardClick(Sender: TObject);
 begin
   if FBoard = nil then

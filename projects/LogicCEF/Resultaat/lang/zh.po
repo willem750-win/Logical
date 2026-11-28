@@ -2665,3 +2665,9 @@ msgstr "未连接 K8055：只有屏幕上的 LED。"
 
 msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
 msgstr "像电压表一样测量 + 与 - 之间的电压（0 至 5 V），不消耗电流。\n右键：选择 DA1 或 DA2。"
+
+msgid "Velleman K8055 connected. Click: help"
+msgstr "Velleman K8055 已连接。点击：帮助"
+
+msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
+msgstr "未找到 K8055：插上电路板（会自动连接）。点击：帮助"
