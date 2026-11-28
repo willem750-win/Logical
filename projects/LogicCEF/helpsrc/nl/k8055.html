@@ -23,6 +23,7 @@
       <a href="voeding.html#serie">lamp van 5&nbsp;V</a> met twee klemmen. Brandt ze (bv. aan de uitgang van een poort), dan
       zet Logic de <b>echte uitgang</b> aan, en het <b>ledje op het bordje</b> bij die uitgang brandt.</td></tr>
     <tr><td class="btn"><img src="../img/pal-k8055-ana.png" alt=""></td><td class="name">K8055-analoge ingang</td><td>Een <b>spanningsbron van 0 tot 5&nbsp;V</b> met twee klemmen (+ boven, &minus; onder). Met het bordje volgt de spanning het <b>draaiknopje</b> A1 of A2 op het bordje (of een sensor op die ingang); zonder bordje stel je ze in met de schuif. Rechtsklik: A1 of A2.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-k8055-da.png" alt=""></td><td class="name">K8055-analoge uitgang</td><td>Meet zoals een <b>voltmeter</b> de spanning tussen + en &minus; (0 tot 5&nbsp;V) en zet ze op de analoge uitgang <b>DA1</b> of <b>DA2</b> van het bordje: het <b>ledje</b> van die uitgang brandt feller of zwakker. Rechtsklik: DA1 of DA2.</td></tr>
   </table>
   <p>Met rechtsklik kies je de ingang (INP1 tot INP5) of de uitgang (OUT1 tot OUT8). De twee knoppen staan in de
   onderdelenbalk bij het <a href="instellingen.html#niveau">niveau</a> <b>Gevorderden</b>, naast die van het
@@ -65,6 +66,23 @@
   <div class="tip"><strong>Een echte sensor:</strong> in plaats van het knopje kun je ook een <b>LDR</b> of een <b>NTC</b> op A1
   aansluiten (zie de handleiding van de K8055 voor de jumpers). Dan meet Logic echt licht of warmte, zoals in het
   <a href="les40.html">nachtlampje</a> en het <a href="les41.html">temperatuuralarm</a>.</div>
+
+  <h2 id="dimmer">De analoge uitgang: een dimmer</h2>
+  <p>De K8055 heeft ook twee <b>analoge uitgangen</b>, DA1 en DA2. Ze geven een spanning van 0 tot 5&nbsp;V, en het <b>ledje</b> bij
+  die uitgang op het bordje brandt feller naarmate de spanning hoger is. De <b>K8055-analoge uitgang</b> in Logic meet zoals een
+  voltmeter de spanning tussen zijn + en &minus; en stuurt die naar het bordje.</p>
+  <p><a class="open" href="../../panels/k8055-dimmer.lpl">&#9654; Open dit voorbeeld</a></p>
+  <figure>
+    <img src="../img/k8055-dimmer.png" alt="Een potentiometer tussen de rails van 5 V met de loper aan de + van een K8055-analoge uitgang DA1">
+    <figcaption>De loper van de <a href="les33.html">potentiometer</a> staat op 25&nbsp;%: 3,75&nbsp;V, dat is 191 van 255 op DA1.
+    Het ledje van DA1 op het bordje brandt vrij fel.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open het voorbeeld en start de simulatie.</li>
+    <li>Schuif de potentiometer op het scherm: naar links wordt het ledje van <b>DA1</b> op het bordje feller, naar rechts zwakker.</li>
+    <li>Probeer ook een <a href="#analoog">analoge ingang</a> rechtstreeks op de analoge uitgang: dan dimt het draaiknopje A1 het
+      ledje van DA1.</li>
+  </ol>
 
   <h2 id="aansluiten">Zelf iets aansluiten op een uitgang</h2>
   <p>Een uitgang van de K8055 <b>geeft geen spanning</b>: hij werkt als een schakelaar naar <b>GND</b> (open collector). Staat de uitgang aan, dan is de klem (bv. <b>O1</b>) met GND verbonden. Je hebt dus zelf een <b>plus</b> nodig, bijvoorbeeld de <b>5V</b> van je Arduino. Zet je onderdeel tussen die 5V en de klem van de uitgang, en verbind de <b>GND</b> van de Arduino met de <b>GND</b> van de K8055.</p>

@@ -2650,3 +2650,18 @@ msgstr "K8055が接続されていません：スライダーで電圧を設定�
 
 msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A1 or A2."
 msgstr "端子が2つある0〜5 Vの電圧源：上が +、下が -（- レールへ）。\n右クリック：A1かA2を選ぶ。"
+
+msgid "create K8055 analog output (dimmer, 0 to 5 V)"
+msgstr "K8055アナログ出力を作成（調光、0〜5 V）"
+
+msgid "K8055 analog output"
+msgstr "K8055アナログ出力"
+
+msgid "The K8055 is connected: this voltage goes to the real analog output, its LED follows."
+msgstr "K8055が接続されています：この電圧は実物のアナログ出力に送られ、そのLEDが追従します。"
+
+msgid "No K8055 connected: only the LED on the screen."
+msgstr "K8055が接続されていません：画面のLEDだけです。"
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
+msgstr "電圧計のように + と - の間の電圧（0〜5 V）を測り、電流は流しません。\n右クリック：DA1かDA2を選ぶ。"

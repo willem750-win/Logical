@@ -160,7 +160,7 @@ begin
   if FPaneel = nil then Exit;
   for i := 0 to FPaneel.ControlCount - 1 do
     if (FPaneel.Controls[i] is TjanK8055In) or (FPaneel.Controls[i] is TjanK8055Uit) or
-      (FPaneel.Controls[i] is TjanK8055Ana) then
+      (FPaneel.Controls[i] is TjanK8055Ana) or (FPaneel.Controls[i] is TjanK8055DA) then
       Exit(True);
 end;
 
@@ -272,6 +272,8 @@ begin
   begin
     // alle uitgangen uit
     try
+      K8055DA[1] := 0;
+      K8055DA[2] := 0;
       Schrijf(0);
     except
     end;
@@ -310,6 +312,8 @@ begin
   B[0] := 0;          // rapportnummer
   B[1] := 5;          // opdracht: uitgangen en analoge uitgangen zetten
   B[2] := AMasker;
+  B[3] := Byte(K8055DA[1]);   // analoge uitgang DA1 (0..255)
+  B[4] := Byte(K8055DA[2]);   // analoge uitgang DA2
   if FileWrite(FHandle, B, 9) <> 9 then
     if FLeser <> nil then FLeser.Fout := True;
 end;
@@ -357,7 +361,7 @@ begin
   if FPaneel = nil then Exit;
   for i := 0 to FPaneel.ControlCount - 1 do
     if (FPaneel.Controls[i] is TjanK8055In) or (FPaneel.Controls[i] is TjanK8055Uit) or
-      (FPaneel.Controls[i] is TjanK8055Ana) then
+      (FPaneel.Controls[i] is TjanK8055Ana) or (FPaneel.Controls[i] is TjanK8055DA) then
     begin
       TjanVoedingsDeel(FPaneel.Controls[i]).UpdateHintText;
       if AInval then FPaneel.Controls[i].Invalidate;

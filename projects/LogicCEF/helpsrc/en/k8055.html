@@ -23,6 +23,7 @@
       <a href="voeding.html#serie">5&nbsp;V lamp</a> with two terminals. When it lights (e.g. on the output of a gate), Logic
       switches on the <b>real output</b>, and the <b>LED on the board</b> for that output lights.</td></tr>
     <tr><td class="btn"><img src="../img/pal-k8055-ana.png" alt=""></td><td class="name">K8055 analog input</td><td>A <b>voltage source from 0 to 5&nbsp;V</b> with two terminals (+ at the top, &minus; at the bottom). With the board, the voltage follows the <b>knob</b> A1 or A2 on the board (or a sensor on that input); without a board you set it with the slider. Right-click: A1 or A2.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-k8055-da.png" alt=""></td><td class="name">K8055 analog output</td><td>Measures the voltage between + and &minus; (0 to 5&nbsp;V) like a <b>voltmeter</b> and puts it on the analog output <b>DA1</b> or <b>DA2</b> of the board: the <b>LED</b> of that output lights brighter or dimmer. Right-click: DA1 or DA2.</td></tr>
   </table>
   <p>Right-click to choose the input (INP1 to INP5) or the output (OUT1 to OUT8). The two buttons are in the component bar
   at <a href="instellingen.html#niveau">level</a> <b>Advanced</b>, next to those of the <a href="board.html">Arduino board</a>.
@@ -64,6 +65,22 @@
   <div class="tip"><strong>A real sensor:</strong> instead of the knob you can also connect an <b>LDR</b> or an <b>NTC</b> to A1
   (see the K8055 manual for the jumpers). Then Logic really measures light or heat, as in the <a href="les40.html">night
   light</a> and the <a href="les41.html">temperature alarm</a>.</div>
+
+  <h2 id="dimmer">The analog output: a dimmer</h2>
+  <p>The K8055 also has two <b>analog outputs</b>, DA1 and DA2. They give a voltage from 0 to 5&nbsp;V, and the <b>LED</b> for that
+  output on the board lights brighter as the voltage rises. The <b>K8055 analog output</b> in Logic measures the voltage between
+  its + and &minus; like a voltmeter and sends it to the board.</p>
+  <p><a class="open" href="../../panels/k8055-dimmer.lpl">&#9654; Open this example</a></p>
+  <figure>
+    <img src="../img/k8055-dimmer.png" alt="A potentiometer between the 5 V rails with the wiper on the + of a K8055 analog output DA1">
+    <figcaption>The wiper of the <a href="les33.html">potentiometer</a> is at 25&nbsp;%: 3.75&nbsp;V, that is 191 of 255 on DA1.
+    The LED of DA1 on the board lights fairly brightly.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Plug in the K8055, open the example and start the simulation.</li>
+    <li>Slide the potentiometer on the screen: to the left the LED of <b>DA1</b> on the board gets brighter, to the right dimmer.</li>
+    <li>Also try an <a href="#analoog">analog input</a> directly on the analog output: then knob A1 dims the LED of DA1.</li>
+  </ol>
 
   <h2 id="aansluiten">Connecting your own parts to an output</h2>
   <p>An output of the K8055 <b>gives no voltage</b>: it works as a switch to <b>GND</b> (open collector). When the output is on, its terminal (e.g. <b>O1</b>) is connected to GND. So you need a <b>plus</b> yourself, for example the <b>5V</b> of your Arduino. Put your part between that 5V and the output terminal, and connect <b>GND</b> of the Arduino to <b>GND</b> of the K8055.</p>

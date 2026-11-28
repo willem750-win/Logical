@@ -2340,3 +2340,18 @@ msgstr "Nessuna K8055 collegata: imposta la tensione con il cursore."
 
 msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A1 or A2."
 msgstr "Una sorgente di tensione da 0 a 5 V con due morsetti: + in alto, - in basso (alla barra -).\nClic destro: scegli A1 o A2."
+
+msgid "create K8055 analog output (dimmer, 0 to 5 V)"
+msgstr "crea uscita analogica K8055 (dimmer, da 0 a 5 V)"
+
+msgid "K8055 analog output"
+msgstr "Uscita analogica K8055"
+
+msgid "The K8055 is connected: this voltage goes to the real analog output, its LED follows."
+msgstr "La K8055 è collegata: questa tensione va all'uscita analogica reale; il suo LED la segue."
+
+msgid "No K8055 connected: only the LED on the screen."
+msgstr "Nessuna K8055 collegata: solo il LED sullo schermo."
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
+msgstr "Misura come un voltmetro la tensione tra + e - (da 0 a 5 V) e non assorbe corrente.\nClic destro: scegli DA1 o DA2."

@@ -410,6 +410,7 @@ begin
   FHK8055In:='maak K8055-ingang (echte drukknop)';
   FHK8055Uit:='maak K8055-uitgang (echte uitgang)';
   FHK8055Ana:='maak K8055-analoge ingang (draaiknop, 0 tot 5 V)';
+  FHK8055DA:='maak K8055-analoge uitgang (dimmer, 0 tot 5 V)';
   FHLdr:='maak LDR';
   FHNtc:='maak NTC';
   FOutputAantal:=5;
@@ -1501,7 +1502,7 @@ begin
     if (obj[1] = 'TjanBron') or (obj[1] = 'TjanZekering') or (obj[1] = 'TjanAmpMeter') or
        (obj[1] = 'TjanWeerstand') or
        (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanVoltmeter2') or
-       (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') then
+       (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') or (obj[1] = 'TjanK8055DA') then
     begin
       with TStringList.Create do
       try
@@ -1538,6 +1539,7 @@ begin
           else if obj[1] = 'TjanK8055In' then VD := TjanK8055In.Create(Self)
           else if obj[1] = 'TjanK8055Uit' then VD := TjanK8055Uit.Create(Self)
           else if obj[1] = 'TjanK8055Ana' then VD := TjanK8055Ana.Create(Self)
+          else if obj[1] = 'TjanK8055DA' then VD := TjanK8055DA.Create(Self)
           else if obj[1] = 'TjanRelais2' then VD := TjanRelais2.Create(Self)
           else if obj[1] = 'TjanVoltmeter2' then VD := TjanVoltmeter2.Create(Self)
           else if obj[1] = 'TjanLed2' then VD := TjanLed2.Create(Self)
@@ -1630,6 +1632,11 @@ begin
           end
           else if (VD is TjanWeerstand) and (Count >= 5) then
             TjanWeerstand(VD).Soort := StrToIntDef(Trim(Strings[4]), 2)
+          else if VD is TjanK8055DA then
+          begin
+            // TjanK8055DA;h;l;t;w;uitgang;
+            if Count >= 5 then TjanK8055DA(VD).Nr := StrToIntDef(Trim(Strings[4]), 1);
+          end
           else if VD is TjanK8055Ana then
           begin
             // TjanK8055Ana;h;l;t;w;ingang;stand;
@@ -2590,6 +2597,7 @@ begin
     38: D := TjanK8055In.Create(Self);
     39: D := TjanK8055Uit.Create(Self);
     40: D := TjanK8055Ana.Create(Self);
+    41: D := TjanK8055DA.Create(Self);
   else
     D := TjanAmpMeter.Create(Self);
   end;
@@ -3183,7 +3191,7 @@ begin
           Polygon([Point(CX, CY), Point(CX - 9, CY + 3), Point(CX - 5, CY + 8)]);
           Pen.Color := clBlack;
         end;
-      38, 39, 40:
+      38, 39, 40, 41:
         begin
           // Velleman K8055: rood bordje met een pijl naar binnen (ingang)
           // of naar buiten (uitgang)
@@ -3196,7 +3204,17 @@ begin
           TextOut(CX - 2, CY - 6, 'K');
           Pen.Color := clBlack;
           Pen.Width := 2;
-          if AKind = 40 then
+          if AKind = 41 then
+          begin
+            // analoge uitgang: een geel ledje rechts
+            Pen.Width := 1;
+            Brush.Style := bsSolid;
+            Brush.Color := RGBToColor(255, 210, 60);
+            Pen.Color := RGBToColor(120, 80, 0);
+            Ellipse(Rect(R.Right - 11, CY - 5, R.Right - 1, CY + 5));
+            Pen.Color := clBlack;
+          end
+          else           if AKind = 40 then
           begin
             // analoge ingang: een draaiknopje in plaats van de pijl
             Pen.Width := 1;

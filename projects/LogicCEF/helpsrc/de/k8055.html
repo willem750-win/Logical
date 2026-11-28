@@ -23,6 +23,7 @@
       <a href="voeding.html#serie">Lampe für 5&nbsp;V</a> mit zwei Klemmen. Leuchtet sie (z.&nbsp;B. am Ausgang eines Gatters),
       schaltet Logic den <b>echten Ausgang</b> ein, und die <b>LED auf der Platine</b> für diesen Ausgang leuchtet.</td></tr>
     <tr><td class="btn"><img src="../img/pal-k8055-ana.png" alt=""></td><td class="name">Analoger K8055-Eingang</td><td>Eine <b>Spannungsquelle von 0 bis 5&nbsp;V</b> mit zwei Klemmen (+ oben, &minus; unten). Mit der Platine folgt die Spannung dem <b>Drehknopf</b> A1 oder A2 auf der Platine (oder einem Sensor an diesem Eingang); ohne Platine stellen Sie sie mit dem Schieber ein. Rechtsklick: A1 oder A2.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-k8055-da.png" alt=""></td><td class="name">Analoger K8055-Ausgang</td><td>Misst wie ein <b>Voltmeter</b> die Spannung zwischen + und &minus; (0 bis 5&nbsp;V) und legt sie an den analogen Ausgang <b>DA1</b> oder <b>DA2</b> der Platine: Die <b>LED</b> dieses Ausgangs leuchtet heller oder schwächer. Rechtsklick: DA1 oder DA2.</td></tr>
   </table>
   <p>Mit Rechtsklick wählen Sie den Eingang (INP1 bis INP5) oder den Ausgang (OUT1 bis OUT8). Die zwei Knöpfe stehen in der
   Bauteilleiste bei der <a href="instellingen.html#niveau">Stufe</a> <b>Fortgeschritten</b>, neben denen des
@@ -67,6 +68,24 @@
   <div class="tip"><strong>Ein echter Sensor:</strong> Statt des Knopfes können Sie auch einen <b>LDR</b> oder einen <b>NTC</b> an A1
   anschließen (siehe die Anleitung der K8055 für die Jumper). Dann misst Logic wirklich Licht oder Wärme, wie beim
   <a href="les40.html">Nachtlicht</a> und beim <a href="les41.html">Temperaturalarm</a>.</div>
+
+  <h2 id="dimmer">Der analoge Ausgang: ein Dimmer</h2>
+  <p>Die K8055 hat auch zwei <b>analoge Ausgänge</b>, DA1 und DA2. Sie liefern eine Spannung von 0 bis 5&nbsp;V, und die <b>LED</b>
+  dieses Ausgangs auf der Platine leuchtet heller, je höher die Spannung ist. Der <b>analoge K8055-Ausgang</b> in Logic misst wie
+  ein Voltmeter die Spannung zwischen seinem + und &minus; und schickt sie an die Platine.</p>
+  <p><a class="open" href="../../panels/k8055-dimmer.lpl">&#9654; Dieses Beispiel öffnen</a></p>
+  <figure>
+    <img src="../img/k8055-dimmer.png" alt="Ein Potentiometer zwischen den 5-V-Schienen mit dem Schleifer am + eines analogen K8055-Ausgangs DA1">
+    <figcaption>Der Schleifer des <a href="les33.html">Potentiometers</a> steht auf 25&nbsp;%: 3,75&nbsp;V, das sind 191 von 255 an DA1.
+    Die LED von DA1 auf der Platine leuchtet recht hell.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Stecken Sie die K8055 ein, öffnen Sie das Beispiel und starten Sie die Simulation.</li>
+    <li>Verschieben Sie das Potentiometer auf dem Bildschirm: Nach links wird die LED von <b>DA1</b> auf der Platine heller, nach
+      rechts schwächer.</li>
+    <li>Probieren Sie auch einen <a href="#analoog">analogen Eingang</a> direkt am analogen Ausgang: Dann dimmt der Drehknopf A1
+      die LED von DA1.</li>
+  </ol>
 
   <h2 id="aansluiten">Eigene Bauteile an einen Ausgang anschließen</h2>
   <p>Ein Ausgang der K8055 <b>liefert keine Spannung</b>: Er arbeitet als Schalter nach <b>GND</b> (offener Kollektor). Ist der Ausgang an, ist seine Klemme (z.&nbsp;B. <b>O1</b>) mit GND verbunden. Sie brauchen also selbst ein <b>Plus</b>, zum Beispiel die <b>5V</b> Ihres Arduino. Schließen Sie Ihr Bauteil zwischen diese 5V und die Klemme des Ausgangs an, und verbinden Sie <b>GND</b> des Arduino mit <b>GND</b> der K8055.</p>

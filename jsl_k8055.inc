@@ -16,9 +16,12 @@ begin
   Result := (AData shr Bit[ANr]) and 1 = 1;
 end;
 
+// de digitale uitgangen (lampjes TjanK8055Uit) en de analoge uitgangen
+// (TjanK8055DA, in K8055DA) naar het bordje sturen als er iets veranderde
 procedure K8055Bijwerken(P: TWinControl; AltijdSturen: Boolean);
 var
-  i, M: Integer;
+  i, M, Sleutel: Integer;
+  DA: array[1..2] of Integer;
 begin
   if (P = nil) or not K8055Verbonden or not Assigned(K8055Schrijf) then
   begin
@@ -26,13 +29,20 @@ begin
     Exit;
   end;
   M := 0;
+  DA[1] := 0; DA[2] := 0;
   for i := 0 to P.ControlCount - 1 do
     if (P.Controls[i] is TjanK8055Uit) and TjanK8055Uit(P.Controls[i]).Aan then
-      M := M or (1 shl (TjanK8055Uit(P.Controls[i]).Nr - 1));
-  if AltijdSturen or (M <> K8055Laatst) then
+      M := M or (1 shl (TjanK8055Uit(P.Controls[i]).Nr - 1))
+    else if P.Controls[i] is TjanK8055DA then
+      DA[TjanK8055DA(P.Controls[i]).Nr] := TjanK8055DA(P.Controls[i]).Waarde;
+  // een getal voor alles samen: verandert er iets, dan opnieuw sturen
+  Sleutel := M or (DA[1] shl 8) or (DA[2] shl 16);
+  if AltijdSturen or (Sleutel <> K8055Laatst) then
   begin
+    K8055DA[1] := DA[1];
+    K8055DA[2] := DA[2];
     K8055Schrijf(Byte(M));
-    K8055Laatst := M;
+    K8055Laatst := Sleutel;
   end;
 end;
 
@@ -459,5 +469,189 @@ begin
   if not Assigned(FOnStatus) then Exit;
   FOnStatus(Self, Tr(FTaal, 'K8055-analoge ingang', 'K8055 analog input', 'Entrée analogique K8055', 'Analoger K8055-Eingang') + ' > ', 0);
   FOnStatus(Self, 'A' + IntToStr(FNr) + ': ' + FormatFloat('0.00', Emk) + ' V', 1);
+  FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
+end;
+
+{ TjanK8055DA }
+
+const
+  K8055DAW = 150;
+  K8055DAH = 74;
+
+constructor TjanK8055DA.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  Width := K8055DAW;
+  Height := K8055DAH;
+  FNr := 1;
+  HelpKeyword := 'k8055';
+end;
+
+function TjanK8055DA.PinCount: Integer;
+begin
+  Result := 2;
+end;
+
+// links: + boven, - onder
+function TjanK8055DA.PinPos(I: Integer): TPoint;
+begin
+  if I = 0 then Result := Point(1, 10)
+  else Result := Point(1, K8055DAH - 18);
+end;
+
+function TjanK8055DA.Spanning: Double;
+begin
+  Result := FPinV[0] - FPinV[1];
+  if Result < 0 then Result := 0;
+  if Result > 5 then Result := 5;
+end;
+
+function TjanK8055DA.Waarde: Integer;
+begin
+  Result := Round(Spanning / 5 * 255);
+end;
+
+procedure TjanK8055DA.SetNr(const Value: Integer);
+begin
+  if (Value < 1) or (Value > 2) or (Value = FNr) then Exit;
+  FNr := Value;
+  UpdateHintText;
+  Invalidate;
+  if Parent <> nil then K8055Bijwerken(Parent, True);
+end;
+
+procedure TjanK8055DA.NrClick(Sender: TObject);
+begin
+  if not FLock then Nr := TMenuItem(Sender).Tag;
+end;
+
+procedure TjanK8055DA.AddMenuItems(APop: TPopupMenu);
+var
+  Mi, Sub: TMenuItem;
+  i: Integer;
+begin
+  Mi := TMenuItem.Create(APop);
+  Mi.Caption := Tr(FTaal, 'Analoge uitgang van de K8055', 'K8055 analog output', 'Sortie analogique de la K8055',
+    'Analoger Ausgang der K8055');
+  APop.Items.Add(Mi);
+  for i := 1 to 2 do
+  begin
+    Sub := TMenuItem.Create(APop);
+    Sub.Caption := 'DA' + IntToStr(i);
+    Sub.Tag := i;
+    Sub.RadioItem := True;
+    Sub.Checked := i = FNr;
+    Sub.Enabled := not FLock;
+    Sub.OnClick := NrClick;
+    Mi.Add(Sub);
+  end;
+end;
+
+procedure TjanK8055DA.Paint;
+var
+  W, Hx: Integer;
+  F: Double;
+begin
+  W := Waarde;
+  F := W / 255;
+  with Canvas do
+  begin
+    Pen.Style := psSolid;
+    Pen.Width := 1;
+    // draadjes van de klemmen naar het bordje
+    Pen.Color := clBlack;
+    MoveTo(PinPos(0).X + 7, PinPos(0).Y + 3); LineTo(16, PinPos(0).Y + 3);
+    MoveTo(PinPos(1).X + 7, PinPos(1).Y + 3); LineTo(16, PinPos(1).Y + 3);
+    // het bordje (rood)
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(200, 40, 40);
+    Pen.Color := RGBToColor(120, 20, 20);
+    Rectangle(16, 0, K8055DAW, K8055DAH);
+    // het ledje van de uitgang: grijs als het uit is, geel en feller naarmate
+    // de waarde hoger is, met een witte rand zodat het op het rode bordje opvalt
+    if W > 20 then
+    begin
+      // gloed rond het ledje
+      Brush.Color := RGBToColor(230, 120 + Round(100 * F), 60 + Round(60 * F));
+      Pen.Color := Brush.Color;
+      Hx := 2 + Round(5 * F);
+      Ellipse(28 - Hx, 8 - Hx, 54 + Hx, 34 + Hx);
+    end;
+    Brush.Color := RGBToColor(150 + Round(105 * F), 150 + Round(90 * F), 150 - Round(110 * F));
+    Pen.Color := clWhite;
+    Pen.Width := 2;
+    Ellipse(29, 9, 53, 33);
+    Pen.Width := 1;
+    // het glanspuntje
+    Brush.Color := RGBToColor(255, 255, 230);
+    Pen.Color := Brush.Color;
+    Ellipse(35, 13, 40, 18);
+    Brush.Style := bsClear;
+    Font.Name := 'Arial'; Font.Style := [fsBold]; Font.Size := 7;
+    Font.Color := clWhite;
+    TextOut(41 - TextWidth('LED') div 2, 37, 'LED');
+    Brush.Style := bsClear;
+    Font.Name := 'Arial';
+    Font.Style := [fsBold];
+    Font.Size := 7;
+    if K8055Verbonden then Font.Color := clWhite else Font.Color := RGBToColor(255, 200, 200);
+    TextOut(64, 4, 'K8055 DA' + IntToStr(FNr));
+    Font.Size := 11;
+    Font.Color := clWhite;
+    TextOut(64, 18, FormatFloat('0.00', Spanning) + ' V');
+    Font.Size := 7;
+    Font.Style := [];
+    TextOut(64, 38, IntToStr(W) + ' / 255');
+    // een balkje met de waarde
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(240, 220, 220);
+    Pen.Color := RGBToColor(90, 20, 20);
+    Rectangle(26, K8055DAH - 16, K8055DAW - 10, K8055DAH - 9);
+    Brush.Color := RGBToColor(255, 210, 60);
+    if W > 0 then
+      FillRect(Rect(27, K8055DAH - 15, 27 + Round((K8055DAW - 38) * F), K8055DAH - 10));
+    Brush.Style := bsClear;
+    Font.Size := 8; Font.Style := [fsBold];
+    Font.Color := clWhite;
+    TextOut(19, PinPos(0).Y - 4, '+');
+    TextOut(19, PinPos(1).Y - 6, '-');
+  end;
+  PaintPin(PinPos(0).X, PinPos(0).Y, FPinV[0] >= RailMinVolt);
+  PaintPin(PinPos(1).X, PinPos(1).Y, FPinV[1] >= RailMinVolt);
+  PaintSelection;
+end;
+
+procedure TjanK8055DA.UpdateHintText;
+var
+  S: string;
+begin
+  if K8055Verbonden then
+    S := Tr(FTaal, 'De K8055 is verbonden: deze spanning gaat naar de echte analoge uitgang, het ledje brandt mee.',
+      'The K8055 is connected: this voltage goes to the real analog output, its LED follows.',
+      'La K8055 est connectée : cette tension va vers la vraie sortie analogique, sa LED suit.',
+      'Die K8055 ist verbunden: Diese Spannung geht zum echten analogen Ausgang, seine LED folgt.')
+  else
+    S := Tr(FTaal, 'Geen K8055 verbonden: alleen het ledje op het scherm.',
+      'No K8055 connected: only the LED on the screen.',
+      'Aucune K8055 connectée : seulement la LED à l''écran.',
+      'Keine K8055 verbunden: nur die LED auf dem Bildschirm.');
+  Hint := Tr(FTaal, 'K8055-analoge uitgang', 'K8055 analog output', 'Sortie analogique K8055', 'Analoger K8055-Ausgang') +
+    ' DA' + IntToStr(FNr) + ': ' + FormatFloat('0.00', Spanning) + ' V' + #13#10 + S + #13#10 +
+    Tr(FTaal,
+      'Meet zoals een voltmeter de spanning tussen + en - (0 tot 5 V) en neemt geen stroom.' + #13#10 +
+        'Rechtsklik: DA1 of DA2 kiezen.',
+      'Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.' + #13#10 +
+        'Right-click: choose DA1 or DA2.',
+      'Mesure comme un voltmètre la tension entre + et - (0 à 5 V) et ne consomme pas de courant.' + #13#10 +
+        'Clic droit : choisir DA1 ou DA2.',
+      'Misst wie ein Voltmeter die Spannung zwischen + und - (0 bis 5 V) und nimmt keinen Strom auf.' + #13#10 +
+        'Rechtsklick: DA1 oder DA2 wählen.');
+end;
+
+procedure TjanK8055DA.SendStatusToBar;
+begin
+  if not Assigned(FOnStatus) then Exit;
+  FOnStatus(Self, Tr(FTaal, 'K8055-analoge uitgang', 'K8055 analog output', 'Sortie analogique K8055', 'Analoger K8055-Ausgang') + ' > ', 0);
+  FOnStatus(Self, 'DA' + IntToStr(FNr) + ': ' + FormatFloat('0.00', Spanning) + ' V (' + IntToStr(Waarde) + ')', 1);
   FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
 end;

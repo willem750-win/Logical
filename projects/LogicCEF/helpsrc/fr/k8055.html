@@ -23,6 +23,7 @@
       <a href="voeding.html#serie">lampe de 5&nbsp;V</a> à deux bornes. Quand elle brille (par ex. à la sortie d&rsquo;une porte),
       Logic active la <b>vraie sortie</b>, et la <b>LED de la carte</b> pour cette sortie s&rsquo;allume.</td></tr>
     <tr><td class="btn"><img src="../img/pal-k8055-ana.png" alt=""></td><td class="name">Entrée analogique K8055</td><td>Une <b>source de tension de 0 à 5&nbsp;V</b> à deux bornes (+ en haut, &minus; en bas). Avec la carte, la tension suit le <b>bouton rotatif</b> A1 ou A2 de la carte (ou un capteur sur cette entrée)&nbsp;; sans carte, réglez-la avec le curseur. Clic droit&nbsp;: A1 ou A2.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-k8055-da.png" alt=""></td><td class="name">Sortie analogique K8055</td><td>Mesure comme un <b>voltmètre</b> la tension entre + et &minus; (0 à 5&nbsp;V) et la met sur la sortie analogique <b>DA1</b> ou <b>DA2</b> de la carte&nbsp;: la <b>LED</b> de cette sortie brille plus ou moins fort. Clic droit&nbsp;: DA1 ou DA2.</td></tr>
   </table>
   <p>Clic droit pour choisir l&rsquo;entrée (INP1 à INP5) ou la sortie (OUT1 à OUT8). Les deux boutons se trouvent dans la barre
   des composants au <a href="instellingen.html#niveau">niveau</a> <b>Avancé</b>, à côté de ceux de la
@@ -65,6 +66,24 @@
   <div class="tip"><strong>Un vrai capteur&nbsp;:</strong> au lieu du bouton, vous pouvez aussi brancher une <b>LDR</b> ou une
   <b>CTN</b> sur A1 (voir le manuel de la K8055 pour les cavaliers). Logic mesure alors vraiment la lumière ou la chaleur, comme
   dans la <a href="les40.html">veilleuse</a> et l&rsquo;<a href="les41.html">alarme de température</a>.</div>
+
+  <h2 id="dimmer">La sortie analogique&nbsp;: un variateur</h2>
+  <p>La K8055 a aussi deux <b>sorties analogiques</b>, DA1 et DA2. Elles donnent une tension de 0 à 5&nbsp;V, et la <b>LED</b> de
+  cette sortie sur la carte brille plus fort quand la tension augmente. La <b>sortie analogique K8055</b> dans Logic mesure comme
+  un voltmètre la tension entre son + et son &minus; et l&rsquo;envoie à la carte.</p>
+  <p><a class="open" href="../../panels/k8055-dimmer.lpl">&#9654; Ouvrir cet exemple</a></p>
+  <figure>
+    <img src="../img/k8055-dimmer.png" alt="Un potentiomètre entre les rails de 5 V avec le curseur sur le + d'une sortie analogique K8055 DA1">
+    <figcaption>Le curseur du <a href="les33.html">potentiomètre</a> est à 25&nbsp;%&nbsp;: 3,75&nbsp;V, soit 191 sur 255 sur DA1.
+    La LED de DA1 sur la carte brille assez fort.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Branchez la K8055, ouvrez l&rsquo;exemple et lancez la simulation.</li>
+    <li>Faites glisser le potentiomètre à l&rsquo;écran&nbsp;: vers la gauche, la LED de <b>DA1</b> brille plus fort, vers la droite
+      moins fort.</li>
+    <li>Essayez aussi une <a href="#analoog">entrée analogique</a> directement sur la sortie analogique&nbsp;: le bouton A1 règle
+      alors la LED de DA1.</li>
+  </ol>
 
   <h2 id="aansluiten">Brancher vos propres composants sur une sortie</h2>
   <p>Une sortie de la K8055 <b>ne fournit pas de tension</b>&nbsp;: elle fonctionne comme un interrupteur vers <b>GND</b> (collecteur ouvert). Quand la sortie est active, sa borne (par ex. <b>O1</b>) est reliée à GND. Il vous faut donc un <b>plus</b>, par exemple le <b>5V</b> de votre Arduino. Placez votre composant entre ce 5V et la borne de la sortie, et reliez le <b>GND</b> de l&rsquo;Arduino au <b>GND</b> de la K8055.</p>

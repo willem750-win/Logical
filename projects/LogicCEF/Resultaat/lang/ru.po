@@ -2650,3 +2650,18 @@ msgstr "K8055 не подключена: задайте напряжение п�
 
 msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A1 or A2."
 msgstr "Источник напряжения 0–5 В с двумя клеммами: + сверху, - снизу (к шине -).\nПравый щелчок: выбрать A1 или A2."
+
+msgid "create K8055 analog output (dimmer, 0 to 5 V)"
+msgstr "создать аналоговый выход K8055 (диммер, 0–5 В)"
+
+msgid "K8055 analog output"
+msgstr "Аналоговый выход K8055"
+
+msgid "The K8055 is connected: this voltage goes to the real analog output, its LED follows."
+msgstr "K8055 подключена: это напряжение идёт на настоящий аналоговый выход, его светодиод следует за ним."
+
+msgid "No K8055 connected: only the LED on the screen."
+msgstr "K8055 не подключена: только светодиод на экране."
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
+msgstr "Измеряет, как вольтметр, напряжение между + и - (0–5 В) и не потребляет ток.\nПравый щелчок: выбрать DA1 или DA2."

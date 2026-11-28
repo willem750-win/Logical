@@ -1343,6 +1343,10 @@ begin
             G := -Hulp; Off := 0;
           end;
         end
+      else if Parts[k] is TjanK8055DA then
+      begin
+        // analoge uitgang van een K8055: meet alleen, neemt geen stroom
+      end
       else if Parts[k] is TjanK8055Ana then
         // analoge ingang van een K8055: een bron van 0 tot 5 V (+ aan klem 0)
         AddTakE(PinNode(k, 0), PinNode(k, 1), 1 / TjanK8055Ana(Parts[k]).Ri, TjanK8055Ana(Parts[k]).Emk, Parts[k])
@@ -2073,6 +2077,8 @@ begin
   else if C is TjanWeerstand then
     Result := Format('TjanWeerstand;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width,
       TjanWeerstand(C).Soort])
+  else if C is TjanK8055DA then
+    Result := Format('TjanK8055DA;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanK8055DA(C).Nr])
   else if C is TjanK8055Ana then
     Result := Format('TjanK8055Ana;%d;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanK8055Ana(C).Nr,
       TjanK8055Ana(C).Stand])

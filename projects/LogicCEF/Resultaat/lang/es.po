@@ -2645,3 +2645,18 @@ msgstr "Ninguna K8055 conectada: ajusta la tensión con el deslizador."
 
 msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A1 or A2."
 msgstr "Una fuente de tensión de 0 a 5 V con dos bornes: + arriba, - abajo (al riel -).\nClic derecho: elegir A1 o A2."
+
+msgid "create K8055 analog output (dimmer, 0 to 5 V)"
+msgstr "crear salida analógica K8055 (regulador, 0 a 5 V)"
+
+msgid "K8055 analog output"
+msgstr "Salida analógica K8055"
+
+msgid "The K8055 is connected: this voltage goes to the real analog output, its LED follows."
+msgstr "La K8055 está conectada: esta tensión va a la salida analógica real; su LED la sigue."
+
+msgid "No K8055 connected: only the LED on the screen."
+msgstr "Ninguna K8055 conectada: solo el LED de la pantalla."
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter and draws no current.\nRight-click: choose DA1 or DA2."
+msgstr "Mide como un voltímetro la tensión entre + y - (0 a 5 V) y no consume corriente.\nClic derecho: elegir DA1 o DA2."
