@@ -54,4 +54,30 @@
   <div class="tip"><strong>In het echt:</strong> straatlampen, tuinlampjes en nachtlampjes werken zo. Vaak zit er in plaats van
   de vaste weerstand een <a href="les33.html">potentiometer</a>, zodat je het omslagpunt kunt bijregelen.</div>
 
+  <h2 id="k8055">Met een echte K8055</h2>
+  <p>Met een <a href="k8055.html">Velleman K8055</a> maak je het nachtlampje echt. Het draaiknopje <b>A1</b> op het bordje speelt
+  de <b>lichtsterkte</b>: helemaal rechts is veel licht (5&nbsp;V), helemaal links donker (0&nbsp;V). De
+  <a href="k8055.html#analoog">K8055-analoge ingang</a> zet die spanning op een <a href="les03.html">NIET-poort</a>, en de
+  uitgang van de poort laat het ledje van <b>OUT1</b> op het bordje branden.</p>
+  <p><a class="open" href="../../panels/lessen/les40-nachtlampje-k8055.lpl">&#9654; Open de K8055-versie</a></p>
+  <figure>
+    <img src="../img/les40-k8055.png" alt="Een K8055-analoge ingang A1 op 0,98 V aan de ingang van een NIET-poort; de uitgang laat K8055-uitgang OUT1 branden">
+    <figcaption>Het knopje A1 staat op 50 van 255: 0,98&nbsp;V, dus donker. Voor de NIET-poort is dat een 0, de uitgang wordt 1 en
+    het nachtlampje OUT1 brandt.</figcaption>
+  </figure>
+  <h3>Hoe werkt het?</h3>
+  <p>Een ingang van een poort leest een spanning van minstens <b>2&nbsp;V</b> als een <b>1</b>, en minder als een <b>0</b>. Is
+  het licht (2&nbsp;V of meer), dan geeft de NIET-poort een 0 en is het lampje uit. Wordt het donker (minder dan 2&nbsp;V), dan
+  wordt de uitgang 1 en gaat het lampje aan. Die grens van 2&nbsp;V is hier de <b>drempel</b>, zoals de transistor in deze les
+  een drempel heeft bij ongeveer 0,7&nbsp;V op de basis.</p>
+  <ol class="steps">
+    <li>Steek de K8055 in, open de K8055-versie en start de simulatie.</li>
+    <li>Draai het knopje <b>A1</b> naar rechts: veel licht, het lampje is uit.</li>
+    <li>Draai het langzaam naar links. Vanaf ongeveer 100 van 255 (2&nbsp;V) gaat het ledje van <b>OUT1</b> aan: het is donker
+      geworden.</li>
+  </ol>
+  <div class="tip"><strong>Een echte lichtsensor:</strong> in plaats van het knopje kun je een <b>LDR</b> op de analoge ingang
+  A1 van de K8055 aansluiten (zie de handleiding van de K8055). Dan reageert het nachtlampje echt op het licht in de klas: hou
+  je hand boven de LDR en het lampje gaat aan.</div>
+
   <div class="pager"><a href="les39.html">&larr; Les 39: Versterken met een transistor</a><a href="les41.html">Les 41: Een temperatuuralarm met een NTC &rarr;</a></div>

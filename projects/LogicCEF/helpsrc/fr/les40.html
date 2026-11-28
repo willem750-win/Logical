@@ -54,4 +54,30 @@
   <div class="tip"><strong>En vrai&nbsp;:</strong> les lampadaires, les lampes de jardin et les veilleuses fonctionnent ainsi.
   Souvent, un <a href="les33.html">potentiomètre</a> remplace la résistance fixe pour ajuster le point de basculement.</div>
 
+  <h2 id="k8055">Avec une vraie K8055</h2>
+  <p>Avec une <a href="k8055.html">Velleman K8055</a>, la veilleuse devient réelle. Le bouton <b>A1</b> de la carte joue la
+  <b>quantité de lumière</b>&nbsp;: tout à droite, beaucoup de lumière (5&nbsp;V)&nbsp;; tout à gauche, l&rsquo;obscurité (0&nbsp;V).
+  L&rsquo;<a href="k8055.html#analoog">entrée analogique K8055</a> met cette tension sur une <a href="les03.html">porte NON</a>, et la
+  sortie de la porte allume la LED de <b>OUT1</b> sur la carte.</p>
+  <p><a class="open" href="../../panels/lessen/les40-nachtlampje-k8055.lpl">&#9654; Ouvrir la version K8055</a></p>
+  <figure>
+    <img src="../img/les40-k8055.png" alt="Une entrée analogique K8055 A1 à 0,98 V sur l'entrée d'une porte NON ; la sortie allume la sortie K8055 OUT1">
+    <figcaption>Le bouton A1 est à 50 sur 255&nbsp;: 0,98&nbsp;V, il fait donc sombre. Pour la porte NON, c&rsquo;est un 0, la sortie
+    passe à 1 et la veilleuse OUT1 s&rsquo;allume.</figcaption>
+  </figure>
+  <h3>Comment ça marche&nbsp;?</h3>
+  <p>Une entrée de porte lit une tension d&rsquo;au moins <b>2&nbsp;V</b> comme un <b>1</b>, et moins comme un <b>0</b>. Quand il
+  fait clair (2&nbsp;V ou plus), la porte NON donne 0 et la lampe est éteinte. Quand il fait sombre (moins de 2&nbsp;V), la sortie
+  passe à 1 et la lampe s&rsquo;allume. Cette limite de 2&nbsp;V est ici le <b>seuil</b>, comme le transistor de cette leçon a un seuil
+  d&rsquo;environ 0,7&nbsp;V sur la base.</p>
+  <ol class="steps">
+    <li>Branchez la K8055, ouvrez la version K8055 et lancez la simulation.</li>
+    <li>Tournez le bouton <b>A1</b> vers la droite&nbsp;: beaucoup de lumière, la lampe est éteinte.</li>
+    <li>Tournez-le lentement vers la gauche. À partir d&rsquo;environ 100 sur 255 (2&nbsp;V), la LED de <b>OUT1</b> s&rsquo;allume&nbsp;: il
+      fait sombre.</li>
+  </ol>
+  <div class="tip"><strong>Un vrai capteur de lumière&nbsp;:</strong> au lieu du bouton, vous pouvez brancher une <b>LDR</b> sur
+  l&rsquo;entrée analogique A1 de la K8055 (voir le manuel de la K8055). La veilleuse réagit alors vraiment à la lumière de la classe&nbsp;:
+  mettez la main au-dessus de la LDR et la lampe s&rsquo;allume.</div>
+
   <div class="pager"><a href="les39.html">&larr; Leçon 39 : Amplifier avec un transistor</a><a href="les41.html">Leçon 41 : Une alarme de température avec une CTN &rarr;</a></div>

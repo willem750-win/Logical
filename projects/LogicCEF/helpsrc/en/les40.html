@@ -51,4 +51,29 @@
   <div class="tip"><strong>In real life:</strong> street lights, garden lights and night lights work like this. Often a
   <a href="les33.html">potentiometer</a> replaces the fixed resistor, so that you can adjust the switching point.</div>
 
+  <h2 id="k8055">With a real K8055</h2>
+  <p>With a <a href="k8055.html">Velleman K8055</a> you make the night light for real. Knob <b>A1</b> on the board plays the
+  <b>amount of light</b>: fully right is a lot of light (5&nbsp;V), fully left is dark (0&nbsp;V). The
+  <a href="k8055.html#analoog">K8055 analog input</a> puts that voltage on a <a href="les03.html">NOT gate</a>, and the output of
+  the gate lights the LED of <b>OUT1</b> on the board.</p>
+  <p><a class="open" href="../../panels/lessen/les40-nachtlampje-k8055.lpl">&#9654; Open the K8055 version</a></p>
+  <figure>
+    <img src="../img/les40-k8055.png" alt="A K8055 analog input A1 at 0.98 V on the input of a NOT gate; the output lights K8055 output OUT1">
+    <figcaption>Knob A1 is at 50 of 255: 0.98&nbsp;V, so it is dark. For the NOT gate that is a 0, the output becomes 1 and the
+    night light OUT1 lights.</figcaption>
+  </figure>
+  <h3>How does it work?</h3>
+  <p>An input of a gate reads a voltage of at least <b>2&nbsp;V</b> as a <b>1</b>, and less as a <b>0</b>. When it is light
+  (2&nbsp;V or more), the NOT gate gives a 0 and the lamp is off. When it gets dark (less than 2&nbsp;V), the output becomes 1
+  and the lamp switches on. That limit of 2&nbsp;V is the <b>threshold</b> here, just as the transistor in this lesson has a
+  threshold at about 0.7&nbsp;V on the base.</p>
+  <ol class="steps">
+    <li>Plug in the K8055, open the K8055 version and start the simulation.</li>
+    <li>Turn knob <b>A1</b> to the right: a lot of light, the lamp is off.</li>
+    <li>Turn it slowly to the left. From about 100 of 255 (2&nbsp;V) the LED of <b>OUT1</b> switches on: it has become dark.</li>
+  </ol>
+  <div class="tip"><strong>A real light sensor:</strong> instead of the knob you can connect an <b>LDR</b> to analog input A1 of
+  the K8055 (see the K8055 manual). Then the night light really reacts to the light in the classroom: hold your hand above the
+  LDR and the lamp switches on.</div>
+
   <div class="pager"><a href="les39.html">&larr; Lesson 39: Amplifying with a transistor</a><a href="les41.html">Lesson 41: A temperature alarm with an NTC &rarr;</a></div>

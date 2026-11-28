@@ -54,4 +54,29 @@
   <div class="tip"><strong>In Wirklichkeit:</strong> Straßenlaternen, Gartenleuchten und Nachtlichter funktionieren so. Oft sitzt
   statt des festen Widerstands ein <a href="les33.html">Potentiometer</a> darin, damit man den Schaltpunkt nachstellen kann.</div>
 
+  <h2 id="k8055">Mit einer echten K8055</h2>
+  <p>Mit einer <a href="k8055.html">Velleman K8055</a> wird das Nachtlicht echt. Der Drehknopf <b>A1</b> auf der Platine spielt
+  die <b>Lichtmenge</b>: ganz rechts viel Licht (5&nbsp;V), ganz links dunkel (0&nbsp;V). Der
+  <a href="k8055.html#analoog">analoge K8055-Eingang</a> legt diese Spannung an ein <a href="les03.html">NICHT-Gatter</a>, und der
+  Ausgang des Gatters lässt die LED von <b>OUT1</b> auf der Platine leuchten.</p>
+  <p><a class="open" href="../../panels/lessen/les40-nachtlampje-k8055.lpl">&#9654; K8055-Version öffnen</a></p>
+  <figure>
+    <img src="../img/les40-k8055.png" alt="Ein analoger K8055-Eingang A1 mit 0,98 V am Eingang eines NICHT-Gatters; der Ausgang lässt den K8055-Ausgang OUT1 leuchten">
+    <figcaption>Der Knopf A1 steht auf 50 von 255: 0,98&nbsp;V, also dunkel. Für das NICHT-Gatter ist das eine 0, der Ausgang wird 1
+    und das Nachtlicht OUT1 leuchtet.</figcaption>
+  </figure>
+  <h3>Wie funktioniert es?</h3>
+  <p>Ein Eingang eines Gatters liest eine Spannung von mindestens <b>2&nbsp;V</b> als <b>1</b> und weniger als <b>0</b>. Ist es
+  hell (2&nbsp;V oder mehr), liefert das NICHT-Gatter eine 0 und die Lampe ist aus. Wird es dunkel (weniger als 2&nbsp;V), wird der
+  Ausgang 1 und die Lampe geht an. Diese Grenze von 2&nbsp;V ist hier die <b>Schwelle</b>, so wie der Transistor in dieser Lektion
+  eine Schwelle bei etwa 0,7&nbsp;V an der Basis hat.</p>
+  <ol class="steps">
+    <li>Stecken Sie die K8055 ein, öffnen Sie die K8055-Version und starten Sie die Simulation.</li>
+    <li>Drehen Sie den Knopf <b>A1</b> nach rechts: viel Licht, die Lampe ist aus.</li>
+    <li>Drehen Sie ihn langsam nach links. Ab etwa 100 von 255 (2&nbsp;V) geht die LED von <b>OUT1</b> an: Es ist dunkel geworden.</li>
+  </ol>
+  <div class="tip"><strong>Ein echter Lichtsensor:</strong> Statt des Knopfes können Sie einen <b>LDR</b> an den analogen Eingang A1
+  der K8055 anschließen (siehe die Anleitung der K8055). Dann reagiert das Nachtlicht wirklich auf das Licht im Klassenzimmer:
+  Halten Sie die Hand über den LDR, und die Lampe geht an.</div>
+
   <div class="pager"><a href="les39.html">&larr; Lektion 39: Verstärken mit einem Transistor</a><a href="les41.html">Lektion 41: Ein Temperaturalarm mit einem NTC &rarr;</a></div>
