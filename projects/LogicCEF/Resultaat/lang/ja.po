@@ -2671,3 +2671,33 @@ msgstr "Velleman K8055 接続済み。クリック：ヘルプ"
 
 msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
 msgstr "K8055が見つかりません：ボードを差し込んでください（自動で接続します）。クリック：ヘルプ"
+
+msgid "The board is connected: the voltage follows what is on this pin (potentiometer, LDR, NTC ...)."
+msgstr "ボードが接続されています：電圧はこのピンにつないだもの（ポテンショメーター、LDR、NTCなど）に従います。"
+
+msgid "No board connected: set the voltage with the slider."
+msgstr "ボードが接続されていません：スライダーで電圧を設定してください。"
+
+msgid "Arduino analog input"
+msgstr "Arduinoアナログ入力"
+
+msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A0 to A5."
+msgstr "端子が2つある0〜5 Vの電圧源：上が +、下が -（- レールへ）。\n右クリック：A0〜A5を選ぶ。"
+
+msgid "The board is connected: this voltage goes to the pin as PWM; an LED on the pin follows."
+msgstr "ボードが接続されています：この電圧はPWMとしてピンに送られ、ピンのLEDが追従します。"
+
+msgid "No board connected: only the LED on the screen."
+msgstr "ボードが接続されていません：画面のLEDだけです。"
+
+msgid "Arduino PWM output"
+msgstr "Arduino PWM出力"
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
+msgstr "電圧計のように + と - の間の電圧（0〜5 V）を測ります。ピンには220 ΩでGNDへつないだLED。\n右クリック：ピンを選ぶ（~3、~5、~6、~9、~10、~11）。"
+
+msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
+msgstr "Arduinoアナログ入力を作成（A0〜A5、0〜5 V）"
+
+msgid "create Arduino PWM output (dimmer)"
+msgstr "Arduino PWM出力を作成（調光）"

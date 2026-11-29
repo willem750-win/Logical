@@ -1343,6 +1343,13 @@ begin
             G := -Hulp; Off := 0;
           end;
         end
+      else if Parts[k] is TjanBoardAna then
+        // analoge ingang van een Arduino: een bron van 0 tot 5 V (+ aan klem 0)
+        AddTakE(PinNode(k, 0), PinNode(k, 1), 1 / TjanBoardAna(Parts[k]).Ri, TjanBoardAna(Parts[k]).Emk, Parts[k])
+      else if Parts[k] is TjanBoardPWM then
+      begin
+        // PWM-uitgang van een Arduino: meet alleen, neemt geen stroom
+      end
       else if Parts[k] is TjanK8055DA then
       begin
         // analoge uitgang van een K8055: meet alleen, neemt geen stroom
@@ -1708,6 +1715,8 @@ begin
         SetStroom(Parts[k], U * (Koppeling * 0.001 + (1 - Koppeling) / 40) + Hulp * Amp);
         Meet(U, F, Parts[k].FAmp, Amp);
       end
+    else if Parts[k] is TjanBoardAna then
+      SetStroom(Parts[k], (U - TjanBoardAna(Parts[k]).Emk) / TjanBoardAna(Parts[k]).Ri)
     else if Parts[k] is TjanK8055Ana then
       SetStroom(Parts[k], (U - TjanK8055Ana(Parts[k]).Emk) / TjanK8055Ana(Parts[k]).Ri)
     else if Parts[k] is TjanServo then
@@ -1776,7 +1785,8 @@ begin
   // uitgangen van een echt Arduino-board: de pin volgt de lamp
   if BoardVerbonden then
     for k := 0 to NP - 1 do
-      if Parts[k] is TjanBoardUit then TjanBoardUit(Parts[k]).Stuur;
+      if Parts[k] is TjanBoardUit then TjanBoardUit(Parts[k]).Stuur
+      else if Parts[k] is TjanBoardPWM then TjanBoardPWM(Parts[k]).Stuur;
 
   // uitgangen van een Velleman K8055: de uitgang volgt de lamp
   if K8055Verbonden then K8055Bijwerken(P);
@@ -2077,6 +2087,11 @@ begin
   else if C is TjanWeerstand then
     Result := Format('TjanWeerstand;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width,
       TjanWeerstand(C).Soort])
+  else if C is TjanBoardAna then
+    Result := Format('TjanBoardAna;%d;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanBoardAna(C).Nr,
+      TjanBoardAna(C).Stand])
+  else if C is TjanBoardPWM then
+    Result := Format('TjanBoardPWM;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanBoardPWM(C).Pin])
   else if C is TjanK8055DA then
     Result := Format('TjanK8055DA;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanK8055DA(C).Nr])
   else if C is TjanK8055Ana then

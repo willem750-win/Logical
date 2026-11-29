@@ -270,7 +270,7 @@ msgstr ""
 msgid "input O: on = barrier opens, off = barrier closes\nlimit switches Closed and Open (right-click: Place limit switches)"
 msgstr ""
 
-#: jsl_board.inc:58 jsl_board.inc:163
+#: jsl_board.inc:58 jsl_board.inc:163 jsl_board.inc:335
 msgid "Arduino pin"
 msgstr ""
 
@@ -322,295 +322,335 @@ msgstr ""
 msgid "low (0 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:526 jsl_box_bediening.inc:526
+#: jsl_board.inc:448
+msgid "The board is connected: the voltage follows what is on this pin (potentiometer, LDR, NTC ...)."
+msgstr ""
+
+#: jsl_board.inc:453
+msgid "No board connected: set the voltage with the slider."
+msgstr ""
+
+#: jsl_board.inc:456 jsl_board.inc:472
+msgid "Arduino analog input"
+msgstr ""
+
+#: jsl_board.inc:461
+msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A0 to A5."
+msgstr ""
+
+#: jsl_board.inc:636
+msgid "The board is connected: this voltage goes to the pin as PWM; an LED on the pin follows."
+msgstr ""
+
+#: jsl_board.inc:641
+msgid "No board connected: only the LED on the screen."
+msgstr ""
+
+#: jsl_board.inc:644 jsl_board.inc:660
+msgid "Arduino PWM output"
+msgstr ""
+
+#: jsl_board.inc:649
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
+msgstr ""
+
+#: jsl_box_bediening.inc:530 jsl_box_bediening.inc:530
 msgid "create Switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1544 jsl_box_bediening.inc:1544
+#: jsl_box_bediening.inc:1554 jsl_box_bediening.inc:1554
 msgid "create buzzer (two terminals)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1545 jsl_box_bediening.inc:1545
+#: jsl_box_bediening.inc:1555 jsl_box_bediening.inc:1555
 msgid "create Motor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1546 jsl_box_bediening.inc:1546
+#: jsl_box_bediening.inc:1556 jsl_box_bediening.inc:1556
 msgid "create DipSwitsh"
 msgstr ""
 
-#: jsl_box_bediening.inc:1547 jsl_box_bediening.inc:1547
+#: jsl_box_bediening.inc:1557 jsl_box_bediening.inc:1557
 msgid "create 7 segment display"
 msgstr ""
 
-#: jsl_box_bediening.inc:1548 jsl_box_bediening.inc:1548
+#: jsl_box_bediening.inc:1558 jsl_box_bediening.inc:1558
 msgid "create Connection"
 msgstr ""
 
-#: jsl_box_bediening.inc:1549 jsl_box_bediening.inc:1549
+#: jsl_box_bediening.inc:1559 jsl_box_bediening.inc:1559
 msgid "create Push button"
 msgstr ""
 
-#: jsl_box_bediening.inc:1550 jsl_box_bediening.inc:1550
+#: jsl_box_bediening.inc:1560 jsl_box_bediening.inc:1560
 msgid "create logic lamp (5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1551 jsl_box_bediening.inc:1551
+#: jsl_box_bediening.inc:1561 jsl_box_bediening.inc:1561
 msgid "create AND-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1552 jsl_box_bediening.inc:1552
+#: jsl_box_bediening.inc:1562 jsl_box_bediening.inc:1562
 msgid "create NOT-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1553 jsl_box_bediening.inc:1553
+#: jsl_box_bediening.inc:1563 jsl_box_bediening.inc:1563
 msgid "create OR-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1554 jsl_box_bediening.inc:1554
+#: jsl_box_bediening.inc:1564 jsl_box_bediening.inc:1564
 msgid "create NAND-Logic gate (not-and)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1555 jsl_box_bediening.inc:1555
+#: jsl_box_bediening.inc:1565 jsl_box_bediening.inc:1565
 msgid "create NOR-Logic gate (not-or)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1556 jsl_box_bediening.inc:1556
+#: jsl_box_bediening.inc:1566 jsl_box_bediening.inc:1566
 msgid "create XOR-Logic gate (exclusive or)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1557 jsl_box_bediening.inc:1557
+#: jsl_box_bediening.inc:1567 jsl_box_bediening.inc:1567
 msgid "create Memory block"
 msgstr ""
 
-#: jsl_box_bediening.inc:1558 jsl_box_bediening.inc:1558
+#: jsl_box_bediening.inc:1568 jsl_box_bediening.inc:1568
 msgid "create Impuls generator"
 msgstr ""
 
-#: jsl_box_bediening.inc:1559 jsl_box_bediening.inc:1559
+#: jsl_box_bediening.inc:1569 jsl_box_bediening.inc:1569
 msgid "create relay (two-terminal coil, changeover contact)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1560 jsl_box_bediening.inc:1560
+#: jsl_box_bediening.inc:1570 jsl_box_bediening.inc:1570
 msgid "create Switching relay (relay with contact)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1561 jsl_box_bediening.inc:1561
+#: jsl_box_bediening.inc:1571 jsl_box_bediening.inc:1571
 msgid "create Switsh"
 msgstr ""
 
-#: jsl_box_bediening.inc:1562 jsl_box_bediening.inc:1562
+#: jsl_box_bediening.inc:1572 jsl_box_bediening.inc:1572
 msgid "create Light sensor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1563 jsl_box_bediening.inc:1563
+#: jsl_box_bediening.inc:1573 jsl_box_bediening.inc:1573
 msgid "create Counter block"
 msgstr ""
 
-#: jsl_box_bediening.inc:1564 jsl_box_bediening.inc:1564
+#: jsl_box_bediening.inc:1574 jsl_box_bediening.inc:1574
 msgid "create Step counter (counts up to 9999)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1565 jsl_box_bediening.inc:1565
+#: jsl_box_bediening.inc:1575 jsl_box_bediening.inc:1575
 msgid "create Flip-flop (SR, D, JK or T)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1566 jsl_box_bediening.inc:1566
+#: jsl_box_bediening.inc:1576 jsl_box_bediening.inc:1576
 msgid "create Stopwatch (time with end time)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1567 jsl_box_bediening.inc:1567
+#: jsl_box_bediening.inc:1577 jsl_box_bediening.inc:1577
 msgid "create HeatSensor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1568 jsl_box_bediening.inc:1568
+#: jsl_box_bediening.inc:1578 jsl_box_bediening.inc:1578
 msgid "create Voltmeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1569 jsl_box_bediening.inc:1569
+#: jsl_box_bediening.inc:1579 jsl_box_bediening.inc:1579
 msgid "create Person (with limit switches)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1570 jsl_box_bediening.inc:1570
+#: jsl_box_bediening.inc:1580 jsl_box_bediening.inc:1580
 msgid "create Cart (road with posts)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1571 jsl_box_bediening.inc:1571
+#: jsl_box_bediening.inc:1581 jsl_box_bediening.inc:1581
 msgid "create Music box (8 piano keys)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1572 jsl_box_bediening.inc:1572
+#: jsl_box_bediening.inc:1582 jsl_box_bediening.inc:1582
 msgid "create Traffic light (with pedestrian light)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1573 jsl_box_bediening.inc:1573
+#: jsl_box_bediening.inc:1583 jsl_box_bediening.inc:1583
 msgid "create Barrier gate (car park)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1574 jsl_box_bediening.inc:1574
+#: jsl_box_bediening.inc:1584 jsl_box_bediening.inc:1584
 msgid "create + rail (supply)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1575 jsl_box_bediening.inc:1575
+#: jsl_box_bediening.inc:1585 jsl_box_bediening.inc:1585
 msgid "create - rail (ground)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1576 jsl_box_bediening.inc:1576
+#: jsl_box_bediening.inc:1586 jsl_box_bediening.inc:1586
 msgid "create Source (battery, 0 to 12 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1577 jsl_box_bediening.inc:1577
+#: jsl_box_bediening.inc:1587 jsl_box_bediening.inc:1587
 msgid "create Fuse"
 msgstr ""
 
-#: jsl_box_bediening.inc:1578 jsl_box_bediening.inc:1578
+#: jsl_box_bediening.inc:1588 jsl_box_bediening.inc:1588
 msgid "create Milliammeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1579 jsl_box_bediening.inc:1579
+#: jsl_box_bediening.inc:1589 jsl_box_bediening.inc:1589
 msgid "create Wattmeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1580 jsl_box_bediening.inc:1580
+#: jsl_box_bediening.inc:1590 jsl_box_bediening.inc:1590
 msgid "create Resistance (contact, long wire)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1581 jsl_box_bediening.inc:1581
+#: jsl_box_bediening.inc:1591 jsl_box_bediening.inc:1591
 msgid "create Lamp with 2 terminals, for 12 V or 5 V (series and parallel)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1582 jsl_box_bediening.inc:1582
+#: jsl_box_bediening.inc:1592 jsl_box_bediening.inc:1592
 msgid "create Switch with 2 terminals"
 msgstr ""
 
-#: jsl_box_bediening.inc:1583 jsl_box_bediening.inc:1583
+#: jsl_box_bediening.inc:1593 jsl_box_bediening.inc:1593
 msgid "create Changeover switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1584 jsl_box_bediening.inc:1584
+#: jsl_box_bediening.inc:1594 jsl_box_bediening.inc:1594
 msgid "create Pulse generator"
 msgstr ""
 
-#: jsl_box_bediening.inc:1585 jsl_box_bediening.inc:1585
+#: jsl_box_bediening.inc:1595 jsl_box_bediening.inc:1595
 msgid "create DIP switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1586 jsl_box_bediening.inc:1586
+#: jsl_box_bediening.inc:1596 jsl_box_bediening.inc:1596
 msgid "create bar magnet"
 msgstr ""
 
-#: jsl_box_bediening.inc:1587 jsl_box_bediening.inc:1587
+#: jsl_box_bediening.inc:1597 jsl_box_bediening.inc:1597
 msgid "create compass"
 msgstr ""
 
-#: jsl_box_bediening.inc:1588 jsl_box_bediening.inc:1588
+#: jsl_box_bediening.inc:1598 jsl_box_bediening.inc:1598
 msgid "create field line sheet"
 msgstr ""
 
-#: jsl_box_bediening.inc:1589 jsl_box_bediening.inc:1589
+#: jsl_box_bediening.inc:1599 jsl_box_bediening.inc:1599
 msgid "create coil"
 msgstr ""
 
-#: jsl_box_bediening.inc:1590 jsl_box_bediening.inc:1590
+#: jsl_box_bediening.inc:1600 jsl_box_bediening.inc:1600
 msgid "create nail (iron)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1591 jsl_box_bediening.inc:1591
+#: jsl_box_bediening.inc:1601 jsl_box_bediening.inc:1601
 msgid "create relay (open model)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1592 jsl_box_bediening.inc:1592
+#: jsl_box_bediening.inc:1602 jsl_box_bediening.inc:1602
 msgid "create current swing"
 msgstr ""
 
-#: jsl_box_bediening.inc:1593 jsl_box_bediening.inc:1593
+#: jsl_box_bediening.inc:1603 jsl_box_bediening.inc:1603
 msgid "create electric motor (model)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1594 jsl_box_bediening.inc:1594
+#: jsl_box_bediening.inc:1604 jsl_box_bediening.inc:1604
 msgid "create centre-zero meter (galvanometer)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1595 jsl_box_bediening.inc:1595
+#: jsl_box_bediening.inc:1605 jsl_box_bediening.inc:1605
 msgid "create rotating magnet (dynamo)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1596 jsl_box_bediening.inc:1596
+#: jsl_box_bediening.inc:1606 jsl_box_bediening.inc:1606
 msgid "create transformer"
 msgstr ""
 
-#: jsl_box_bediening.inc:1597 jsl_box_bediening.inc:1597
+#: jsl_box_bediening.inc:1607 jsl_box_bediening.inc:1607
 msgid "create Arduino input (real push button)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1598 jsl_box_bediening.inc:1598
+#: jsl_box_bediening.inc:1608 jsl_box_bediening.inc:1608
 msgid "create Arduino output (real pin)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1599 jsl_box_bediening.inc:1599
+#: jsl_box_bediening.inc:1609 jsl_box_bediening.inc:1609
 msgid "create K8055 input (real push button)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1600 jsl_box_bediening.inc:1600
+#: jsl_box_bediening.inc:1610 jsl_box_bediening.inc:1610
 msgid "create K8055 output (real output)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1601 jsl_box_bediening.inc:1601
+#: jsl_box_bediening.inc:1611 jsl_box_bediening.inc:1611
 msgid "create K8055 analog input (knob, 0 to 5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1602 jsl_box_bediening.inc:1602
+#: jsl_box_bediening.inc:1612 jsl_box_bediening.inc:1612
 msgid "create K8055 analog output (dimmer, 0 to 5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1603 jsl_box_bediening.inc:1603
-msgid "create stepper motor"
-msgstr ""
-
-#: jsl_box_bediening.inc:1604 jsl_box_bediening.inc:1604
-msgid "create servo motor"
-msgstr ""
-
-#: jsl_box_bediening.inc:1605 jsl_box_bediening.inc:1605
-msgid "create fan"
-msgstr ""
-
-#: jsl_box_bediening.inc:1606 jsl_box_bediening.inc:1606
-msgid "create Voltmeter with 2 terminals"
-msgstr ""
-
-#: jsl_box_bediening.inc:1607 jsl_box_bediening.inc:1607
-msgid "create LED with 2 terminals (with series resistor)"
-msgstr ""
-
-#: jsl_box_bediening.inc:1608 jsl_box_bediening.inc:1608
-msgid "create Capacitor (charging and discharging)"
-msgstr ""
-
-#: jsl_box_bediening.inc:1609 jsl_box_bediening.inc:1609
-msgid "create Potentiometer (three terminals)"
-msgstr ""
-
-#: jsl_box_bediening.inc:1610 jsl_box_bediening.inc:1610
-msgid "create Diode"
-msgstr ""
-
-#: jsl_box_bediening.inc:1611 jsl_box_bediening.inc:1611
-msgid "create AC voltage source"
-msgstr ""
-
-#: jsl_box_bediening.inc:1612 jsl_box_bediening.inc:1612
-msgid "create Oscilloscope"
-msgstr ""
-
 #: jsl_box_bediening.inc:1613 jsl_box_bediening.inc:1613
-msgid "create Transistor"
+msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
 msgstr ""
 
 #: jsl_box_bediening.inc:1614 jsl_box_bediening.inc:1614
-msgid "create LDR"
+msgid "create Arduino PWM output (dimmer)"
 msgstr ""
 
 #: jsl_box_bediening.inc:1615 jsl_box_bediening.inc:1615
+msgid "create stepper motor"
+msgstr ""
+
+#: jsl_box_bediening.inc:1616 jsl_box_bediening.inc:1616
+msgid "create servo motor"
+msgstr ""
+
+#: jsl_box_bediening.inc:1617 jsl_box_bediening.inc:1617
+msgid "create fan"
+msgstr ""
+
+#: jsl_box_bediening.inc:1618 jsl_box_bediening.inc:1618
+msgid "create Voltmeter with 2 terminals"
+msgstr ""
+
+#: jsl_box_bediening.inc:1619 jsl_box_bediening.inc:1619
+msgid "create LED with 2 terminals (with series resistor)"
+msgstr ""
+
+#: jsl_box_bediening.inc:1620 jsl_box_bediening.inc:1620
+msgid "create Capacitor (charging and discharging)"
+msgstr ""
+
+#: jsl_box_bediening.inc:1621 jsl_box_bediening.inc:1621
+msgid "create Potentiometer (three terminals)"
+msgstr ""
+
+#: jsl_box_bediening.inc:1622 jsl_box_bediening.inc:1622
+msgid "create Diode"
+msgstr ""
+
+#: jsl_box_bediening.inc:1623 jsl_box_bediening.inc:1623
+msgid "create AC voltage source"
+msgstr ""
+
+#: jsl_box_bediening.inc:1624 jsl_box_bediening.inc:1624
+msgid "create Oscilloscope"
+msgstr ""
+
+#: jsl_box_bediening.inc:1625 jsl_box_bediening.inc:1625
+msgid "create Transistor"
+msgstr ""
+
+#: jsl_box_bediening.inc:1626 jsl_box_bediening.inc:1626
+msgid "create LDR"
+msgstr ""
+
+#: jsl_box_bediening.inc:1627 jsl_box_bediening.inc:1627
 msgid "create NTC"
 msgstr ""
 
@@ -2274,51 +2314,51 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: uBoard.pas:567
+#: uBoard.pas:628
 msgid "Arduino board"
 msgstr ""
 
-#: uBoard.pas:570
+#: uBoard.pas:631
 msgid "Connect an Arduino Uno or Nano with the USB cable. First put StandardFirmata on it once (Arduino IDE: File > Examples > Firmata > StandardFirmata, then Upload). Then place an Arduino input or output from the Power group on the panel."
 msgstr ""
 
-#: uBoard.pas:573
+#: uBoard.pas:634
 msgid "Port:"
 msgstr ""
 
-#: uBoard.pas:574
+#: uBoard.pas:635
 msgid "Find ports"
 msgstr ""
 
-#: uBoard.pas:581
+#: uBoard.pas:642
 msgid "Disconnect"
 msgstr ""
 
-#: uBoard.pas:583
+#: uBoard.pas:644
 msgid "Connect"
 msgstr ""
 
-#: uBoard.pas:590
+#: uBoard.pas:651
 msgid "No port found. Plug in the board and click Find ports."
 msgstr ""
 
-#: uBoard.pas:594
+#: uBoard.pas:655
 msgid "Not connected."
 msgstr ""
 
-#: uBoard.pas:598
+#: uBoard.pas:659
 msgid "Connecting to %s... (the board restarts for a moment)"
 msgstr ""
 
-#: uBoard.pas:603
+#: uBoard.pas:664
 msgid "Connected to %s (Firmata %s). The components on the panel now follow the board."
 msgstr ""
 
-#: uBoard.pas:608
+#: uBoard.pas:669
 msgid "Port %s is open, but the board does not answer. Is StandardFirmata on it?"
 msgstr ""
 
-#: uBoard.pas:635
+#: uBoard.pas:696
 msgid "Cannot open port %s. Is it in use (e.g. by the Arduino IDE)?"
 msgstr ""
 

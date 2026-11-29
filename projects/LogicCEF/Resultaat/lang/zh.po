@@ -2671,3 +2671,33 @@ msgstr "Velleman K8055 已连接。点击：帮助"
 
 msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
 msgstr "未找到 K8055：插上电路板（会自动连接）。点击：帮助"
+
+msgid "The board is connected: the voltage follows what is on this pin (potentiometer, LDR, NTC ...)."
+msgstr "电路板已连接：电压跟随这个引脚上接的东西（电位器、LDR、NTC 等）。"
+
+msgid "No board connected: set the voltage with the slider."
+msgstr "未连接电路板：用滑块设定电压。"
+
+msgid "Arduino analog input"
+msgstr "Arduino 模拟输入"
+
+msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A0 to A5."
+msgstr "0 至 5 V 的电压源，两个端子：上 +，下 -（接 - 导轨）。\n右键：选择 A0 至 A5。"
+
+msgid "The board is connected: this voltage goes to the pin as PWM; an LED on the pin follows."
+msgstr "电路板已连接：这个电压以 PWM 方式送到引脚；引脚上的 LED 随之变化。"
+
+msgid "No board connected: only the LED on the screen."
+msgstr "未连接电路板：只有屏幕上的 LED。"
+
+msgid "Arduino PWM output"
+msgstr "Arduino PWM 输出"
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
+msgstr "像电压表一样测量 + 与 - 之间的电压（0 至 5 V）。引脚上：LED 串 220 欧接 GND。\n右键：选择引脚（~3、~5、~6、~9、~10、~11）。"
+
+msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
+msgstr "创建 Arduino 模拟输入（A0 至 A5，0 至 5 V）"
+
+msgid "create Arduino PWM output (dimmer)"
+msgstr "创建 Arduino PWM 输出（调光）"

@@ -411,6 +411,8 @@ begin
   FHK8055Uit:='maak K8055-uitgang (echte uitgang)';
   FHK8055Ana:='maak K8055-analoge ingang (draaiknop, 0 tot 5 V)';
   FHK8055DA:='maak K8055-analoge uitgang (dimmer, 0 tot 5 V)';
+  FHBoardAna:='maak Arduino-analoge ingang (A0 tot A5, 0 tot 5 V)';
+  FHBoardPWM:='maak Arduino-PWM-uitgang (dimmer)';
   FHLdr:='maak LDR';
   FHNtc:='maak NTC';
   FOutputAantal:=5;
@@ -1502,7 +1504,7 @@ begin
     if (obj[1] = 'TjanBron') or (obj[1] = 'TjanZekering') or (obj[1] = 'TjanAmpMeter') or
        (obj[1] = 'TjanWeerstand') or
        (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanVoltmeter2') or
-       (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') or (obj[1] = 'TjanK8055DA') then
+       (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') or (obj[1] = 'TjanK8055DA') or (obj[1] = 'TjanBoardAna') or (obj[1] = 'TjanBoardPWM') then
     begin
       with TStringList.Create do
       try
@@ -1540,6 +1542,8 @@ begin
           else if obj[1] = 'TjanK8055Uit' then VD := TjanK8055Uit.Create(Self)
           else if obj[1] = 'TjanK8055Ana' then VD := TjanK8055Ana.Create(Self)
           else if obj[1] = 'TjanK8055DA' then VD := TjanK8055DA.Create(Self)
+          else if obj[1] = 'TjanBoardAna' then VD := TjanBoardAna.Create(Self)
+          else if obj[1] = 'TjanBoardPWM' then VD := TjanBoardPWM.Create(Self)
           else if obj[1] = 'TjanRelais2' then VD := TjanRelais2.Create(Self)
           else if obj[1] = 'TjanVoltmeter2' then VD := TjanVoltmeter2.Create(Self)
           else if obj[1] = 'TjanLed2' then VD := TjanLed2.Create(Self)
@@ -1632,6 +1636,17 @@ begin
           end
           else if (VD is TjanWeerstand) and (Count >= 5) then
             TjanWeerstand(VD).Soort := StrToIntDef(Trim(Strings[4]), 2)
+          else if VD is TjanBoardAna then
+          begin
+            // TjanBoardAna;h;l;t;w;A-nummer;stand;
+            if Count >= 5 then TjanBoardAna(VD).Nr := StrToIntDef(Trim(Strings[4]), 0);
+            if Count >= 6 then TjanBoardAna(VD).Stand := StrToIntDef(Trim(Strings[5]), 512);
+          end
+          else if VD is TjanBoardPWM then
+          begin
+            // TjanBoardPWM;h;l;t;w;pin;
+            if Count >= 5 then TjanBoardPWM(VD).Pin := StrToIntDef(Trim(Strings[4]), 9);
+          end
           else if VD is TjanK8055DA then
           begin
             // TjanK8055DA;h;l;t;w;uitgang;
@@ -2598,6 +2613,8 @@ begin
     39: D := TjanK8055Uit.Create(Self);
     40: D := TjanK8055Ana.Create(Self);
     41: D := TjanK8055DA.Create(Self);
+    42: D := TjanBoardAna.Create(Self);
+    43: D := TjanBoardPWM.Create(Self);
   else
     D := TjanAmpMeter.Create(Self);
   end;
@@ -3109,7 +3126,7 @@ begin
           // relais: spoel links, contact rechts
           DrawRelaySymbol(Canvas, R.Left + 3, R.Left + 10, CY, 10, R.Right - 6, CY - 9, CY + 9, False);
         end;
-      33, 34:
+      33, 34, 42, 43:
         begin
           // Arduino-board (blauwgroen) met een pijl: naar binnen (ingang)
           // of naar buiten (uitgang)
@@ -3124,7 +3141,28 @@ begin
           end;
           Pen.Color := clBlack;
           Pen.Width := 2;
-          if AKind = 33 then
+          if AKind = 42 then
+          begin
+            // analoge ingang: een draaiknopje links
+            Pen.Width := 1;
+            Brush.Style := bsSolid;
+            Brush.Color := RGBToColor(60, 60, 70);
+            Ellipse(Rect(R.Left + 1, CY - 5, R.Left + 11, CY + 5));
+            Pen.Color := clWhite;
+            MoveTo(R.Left + 6, CY); LineTo(R.Left + 9, CY - 3);
+            Pen.Color := clBlack;
+          end
+          else if AKind = 43 then
+          begin
+            // PWM-uitgang: een geel ledje rechts
+            Pen.Width := 1;
+            Brush.Style := bsSolid;
+            Brush.Color := RGBToColor(255, 210, 60);
+            Pen.Color := RGBToColor(120, 80, 0);
+            Ellipse(Rect(R.Right - 11, CY - 5, R.Right - 1, CY + 5));
+            Pen.Color := clBlack;
+          end
+          else           if AKind = 33 then
           begin
             // ingang: pijl van links naar het board
             MoveTo(R.Left + 2, CY); LineTo(CX - 7, CY);

@@ -2666,3 +2666,33 @@ msgstr "Velleman K8055 conectada. Clic: ayuda"
 
 msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
 msgstr "K8055 no encontrada: conecta la placa (se conecta sola). Clic: ayuda"
+
+msgid "The board is connected: the voltage follows what is on this pin (potentiometer, LDR, NTC ...)."
+msgstr "La placa está conectada: la tensión sigue lo que hay en este pin (potenciómetro, LDR, NTC ...)."
+
+msgid "No board connected: set the voltage with the slider."
+msgstr "Ninguna placa conectada: ajusta la tensión con el deslizador."
+
+msgid "Arduino analog input"
+msgstr "Entrada analógica Arduino"
+
+msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A0 to A5."
+msgstr "Una fuente de tensión de 0 a 5 V con dos bornes: + arriba, - abajo (al riel -).\nClic derecho: elegir A0 a A5."
+
+msgid "The board is connected: this voltage goes to the pin as PWM; an LED on the pin follows."
+msgstr "La placa está conectada: esta tensión va al pin como PWM; un LED en el pin la sigue."
+
+msgid "No board connected: only the LED on the screen."
+msgstr "Ninguna placa conectada: solo el LED de la pantalla."
+
+msgid "Arduino PWM output"
+msgstr "Salida PWM Arduino"
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
+msgstr "Mide como un voltímetro la tensión entre + y - (0 a 5 V). En el pin: un LED con 220 ohm a GND.\nClic derecho: elegir el pin (~3, ~5, ~6, ~9, ~10, ~11)."
+
+msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
+msgstr "crear entrada analógica Arduino (A0 a A5, 0 a 5 V)"
+
+msgid "create Arduino PWM output (dimmer)"
+msgstr "crear salida PWM Arduino (regulador)"

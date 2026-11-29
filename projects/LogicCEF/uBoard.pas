@@ -39,6 +39,7 @@ type
     FUitPort: array[0..2] of Byte; // laatst gestuurde waarden per poort (8 pinnen)
     FInPort: array[0..2] of Integer;  // gelezen waarden per poort, -1 = nog niet
     FModus: array[0..19] of Integer;  // ingestelde modus per pin, -1 = niet
+    FMeldAnaloog: array[0..5] of Boolean;  // melding van A0..A5 aangezet
     // ontvangen bytes ontleden
     FCmd: Byte;
     FData: array[0..1] of Byte;
@@ -54,6 +55,7 @@ type
     procedure Bericht;
     procedure PinnenInstellen;
     procedure IngangenBijwerken;
+    procedure AnaloogBijwerken(AKanaal, AWaarde: Integer);
     procedure Melden;
   public
     constructor Create(AOwner: TComponent; APaneel: TWinControl); reintroduce;
@@ -64,6 +66,8 @@ type
     procedure Schrijf(APin: Integer; AHoog: Boolean);
     // pin in servomodus zetten en de hoek (0..180 graden) sturen
     procedure SchrijfServo(APin, AHoek: Integer);
+    // pin in PWM-modus zetten en de waarde (0..255) sturen
+    procedure SchrijfPWM(APin, AWaarde: Integer);
     property Open: Boolean read FOpen;
     property Klaar: Boolean read FKlaar;
     property Poort: string read FPoort;
@@ -99,6 +103,8 @@ const
   ModusIn = 0;
   ModusUit = 1;
   ModusPullUp = $0B;
+  ModusAnaloog = 2;
+  ModusPWM = 3;
   ModusServo = 4;
 
 { TBoard }
@@ -119,6 +125,7 @@ begin
   FTimer.Interval := 15;
   FTimer.OnTimer := @TimerTick;
   for i := 0 to 19 do FModus[i] := -1;
+  for i := 0 to 5 do FMeldAnaloog[i] := False;
 end;
 
 destructor TBoard.Destroy;
@@ -232,6 +239,7 @@ begin
     FInPort[i] := -1;
   end;
   for i := 0 to 19 do FModus[i] := -1;
+  for i := 0 to 5 do FMeldAnaloog[i] := False;
   FTimer.Enabled := True;
   Result := True;
   Melden;
@@ -266,13 +274,17 @@ begin
     BoardVerbonden := False;
     BoardSchrijf := nil;
     BoardServo := nil;
+    BoardPWM := nil;
     if FPaneel <> nil then
       for i := 0 to FPaneel.ControlCount - 1 do
-        if (FPaneel.Controls[i] is TjanBoardIn) or (FPaneel.Controls[i] is TjanBoardUit) then
+        if (FPaneel.Controls[i] is TjanBoardIn) or (FPaneel.Controls[i] is TjanBoardUit) or
+           (FPaneel.Controls[i] is TjanBoardAna) or (FPaneel.Controls[i] is TjanBoardPWM) then
         begin
           TjanVoedingsDeel(FPaneel.Controls[i]).UpdateHintText;
           FPaneel.Controls[i].Invalidate;
         end;
+      // de analoge ingangen volgen nu weer hun schuif
+      VoedingBijwerken(FPaneel);
   end;
   Melden;
 end;
@@ -354,6 +366,36 @@ begin
   Stuur([$E0 or APin, AHoek and $7F, AHoek shr 7]);
 end;
 
+procedure TBoard.SchrijfPWM(APin, AWaarde: Integer);
+begin
+  if not (FOpen and FKlaar) or (APin < 2) or (APin > 13) then Exit;
+  if AWaarde < 0 then AWaarde := 0;
+  if AWaarde > 255 then AWaarde := 255;
+  if FModus[APin] <> ModusPWM then
+  begin
+    Stuur([$F4, APin, ModusPWM]);
+    FModus[APin] := ModusPWM;
+  end;
+  // analoog bericht: E0 + pin, 7 lage bits, 7 hoge bits
+  Stuur([$E0 or APin, AWaarde and $7F, AWaarde shr 7]);
+end;
+
+// een analoge waarde (0..1023) van A0..A5: bij een verandering van minstens 3
+// (ruis) de kring opnieuw berekenen en de analoge ingangen opnieuw tekenen
+procedure TBoard.AnaloogBijwerken(AKanaal, AWaarde: Integer);
+var
+  i: Integer;
+begin
+  if (AKanaal < 0) or (AKanaal > 5) then Exit;
+  if Abs(AWaarde - BoardAnaloog[AKanaal]) < 3 then Exit;
+  BoardAnaloog[AKanaal] := AWaarde;
+  if FPaneel = nil then Exit;
+  for i := 0 to FPaneel.ControlCount - 1 do
+    if (FPaneel.Controls[i] is TjanBoardAna) and (TjanBoardAna(FPaneel.Controls[i]).Nr = AKanaal) then
+      FPaneel.Controls[i].Invalidate;
+  VoedingBijwerken(FPaneel);
+end;
+
 procedure TBoard.TimerTick(Sender: TObject);
 var
   Buf: array[0..255] of Byte;
@@ -375,6 +417,7 @@ begin
     Stuur([$F9]);        // versie vragen
     BoardSchrijf := @Schrijf;
     BoardServo := @SchrijfServo;
+    BoardPWM := @SchrijfPWM;
     BoardVerbonden := True;
     PinnenInstellen;
     // alle uitgangen meteen sturen, de hints bijwerken
@@ -419,6 +462,22 @@ begin
         Stuur([$F4, P, ModusUit]);
         FModus[P] := ModusUit;
         TjanBoardUit(FPaneel.Controls[i]).Stuur(True);
+      end;
+    end;
+  // analoge ingangen A0..A5: analoge modus en melden (ongeveer elke 19 ms)
+  for i := 0 to FPaneel.ControlCount - 1 do
+    if FPaneel.Controls[i] is TjanBoardAna then
+    begin
+      P := TjanBoardAna(FPaneel.Controls[i]).Nr;
+      if FModus[14 + P] <> ModusAnaloog then
+      begin
+        Stuur([$F4, 14 + P, ModusAnaloog]);
+        FModus[14 + P] := ModusAnaloog;
+      end;
+      if not FMeldAnaloog[P] then
+      begin
+        Stuur([$C0 or P, 1]);
+        FMeldAnaloog[P] := True;
       end;
     end;
   for i := 0 to 2 do
@@ -467,6 +526,8 @@ begin
     FVersie := Format('%d.%d', [FData[0], FData[1]]);
     Melden;
   end
+  else if FCmd and $F0 = $E0 then
+    AnaloogBijwerken(FCmd and $0F, FData[0] or (FData[1] shl 7))
   else if FCmd and $F0 = $90 then
   begin
     P := FCmd and $0F;

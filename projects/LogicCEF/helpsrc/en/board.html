@@ -15,7 +15,7 @@
       the Arduino IDE.</li>
   </ul>
 
-  <h2>The two components</h2>
+  <h2>The components</h2>
   <table>
     <tr><th>Button</th><th>Name</th><th>What is it?</th></tr>
     <tr><td class="btn"><img src="../img/pal-board-in.png" alt=""></td><td class="name">Arduino input</td><td>A
@@ -26,6 +26,8 @@
       <a href="voeding.html#serie">5&nbsp;V lamp</a> with two terminals. When it lights (e.g. on the output of a gate),
       Logic sets the <b>real pin</b> high (5&nbsp;V), otherwise low. Connect an LED with a 220&nbsp;&Omega; resistor to GND
       on the pin (D13 by default). D13 also has a small LED on the board itself.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-ana.png" alt=""></td><td class="name">Arduino analog input</td><td>A <b>voltage source from 0 to 5&nbsp;V</b> with two terminals (+ at the top, &minus; at the bottom). With the board, the voltage follows what is on an analog pin <b>A0 to A5</b>: a potentiometer, an LDR or an NTC. Without a board you set it with the slider.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-pwm.png" alt=""></td><td class="name">Arduino PWM output</td><td>Measures 0 to 5&nbsp;V like a <b>voltmeter</b> and sends it as <b>PWM</b> to a pin <b>~3, ~5, ~6, ~9, ~10</b> or <b>~11</b>: an LED on that pin (with 220&nbsp;&Omega; to GND) lights brighter or dimmer.</td></tr>
   </table>
   <p>With right-click &rsaquo; <b>Arduino pin</b> you choose another pin: D2 to D13 (and for an input also A0 to A5).
   Both components count in the <a href="waarheidstabel.html">truth table</a>.</p>
@@ -135,6 +137,25 @@
   </ol>
   <div class="tip"><strong>Tip:</strong> give each Arduino part its own pin (right-click &rsaquo; <b>Arduino pin</b>).
   You cannot choose pins 0 and 1: the USB connection uses them.</div>
+
+  <h2 id="analoog">The analog input: a potentiometer, LDR or NTC</h2>
+  <p>Pins <b>A0 to A5</b> measure a voltage from 0 to 5&nbsp;V in 1024 small steps (0 to 1023). The <b>Arduino analog input</b>
+  in Logic is a small source that gives exactly that voltage. Connect a sensor as a <a href="les29.html">voltage divider</a>: the
+  sensor between <b>5V</b> and the pin, and a <b>10&nbsp;k&Omega;</b> resistor between the pin and <b>GND</b>. Connect a
+  potentiometer with its outer legs to 5V and GND and the middle one to the pin. See the night light of
+  <a href="les40.html#arduino">lesson 40</a> and the temperature alarm of <a href="les41.html#arduino">lesson 41</a>.</p>
+
+  <h2 id="pwm">The PWM output: a dimmer</h2>
+  <p>An Arduino cannot make a real voltage between 0 and 5&nbsp;V, but it can switch very fast on and off: <b>PWM</b>. The longer
+  the pin is on, the brighter an LED lights. This works on the pins with a <b>~</b>: ~3, ~5, ~6, ~9, ~10 and ~11. The
+  <b>Arduino PWM output</b> in Logic measures the voltage between its + and &minus; and sends it to the pin as PWM. Connect an LED
+  with a 220&nbsp;&Omega; resistor to GND on the pin, as with the <a href="#aansluiten">ordinary output</a>.</p>
+  <p><a class="open" href="../../panels/arduino-dimmer.lpl">&#9654; Open the example</a></p>
+  <figure>
+    <img src="../img/arduino-dimmer.png" alt="A potentiometer between the 5 V rails with the wiper on the + of an Arduino PWM output on pin 10">
+    <figcaption>The wiper is at 25&nbsp;%: 3.75&nbsp;V, that is 191 of 255 on pin <b>~10</b>. Slide the potentiometer: the LED on
+    pin 10 gets brighter or dimmer.</figcaption>
+  </figure>
 
   <h2 id="servo">A real servo</h2>
   <p>A <a href="voeding.html#servo">servo motor</a> on the panel can make a real servo turn along. Right-click the servo, choose <b>Real servo on the Arduino board</b> and a pin (e.g. <b>D9</b>). Connect the servo like this: brown or black to <b>GND</b>, red to <b>5V</b>, orange or yellow to the chosen pin. Logic puts that pin in servo mode and sends the angle of the arm on the screen. See <a href="les44.html">lesson 44</a>.</p>

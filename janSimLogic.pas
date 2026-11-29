@@ -2002,10 +2002,10 @@ type
     // voedingskring: bron (accu), zekering, milliampèremeter (bij KVoeding)
     RBron, RZekering, RAmpMeter, RWattMeter, RWeerstand: TRect;
     RLamp2, RSchak2, RVolt2: TRect;           // lamp, schakelaar, voltmeter met 2 klemmen
-    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RK8055In, RK8055Uit, RK8055Ana, RK8055DA: TRect;                      // led en condensator met 2 klemmen
+    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RK8055In, RK8055Uit, RK8055Ana, RK8055DA, RBoardAna, RBoardPWM: TRect;                      // led en condensator met 2 klemmen
     DBron, DZekering, DAmpMeter, DWattMeter, DWeerstand: Boolean;
     DLamp2, DSchak2, DVolt2: Boolean;
-    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DK8055In, DK8055Uit, DK8055Ana, DK8055DA: Boolean;
+    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DK8055In, DK8055Uit, DK8055Ana, DK8055DA, DBoardAna, DBoardPWM: Boolean;
     FSupplyTimer: TTimer;   // rekent de voeding ook buiten de simulatie uit
 
     FOnEnter: TNotifyEvent;
@@ -2049,7 +2049,7 @@ type
     FHSlagboom:String;
     FHRailPlus: string;   // hint van de knop + rail
     FHRailMin: string;    // hint van de knop - rail
-    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA: string;
+    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA, FHBoardAna, FHBoardPWM: string;
     FVoedingBottom: Integer;  // onderkant van de laatste rij knoppen (PlaatsVoeding)
     FRijFix: Boolean;         // bezig met de hoogte van de balk aan te passen
     FBalkHoogte: Integer;     // hoogte van de balk boven/onder (1 of meer rijen)
@@ -2426,6 +2426,8 @@ type
     property HK8055Uit: string read FHK8055Uit write FHK8055Uit;
     property HK8055Ana: string read FHK8055Ana write FHK8055Ana;
     property HK8055DA: string read FHK8055DA write FHK8055DA;
+    property HBoardAna: string read FHBoardAna write FHBoardAna;
+    property HBoardPWM: string read FHBoardPWM write FHBoardPWM;
     property HVoltmeter2: string read FHVolt2 write FHVolt2;
     property HLed2: string read FHLed2 write FHLed2;
     property HCondensator: string read FHCond write FHCond;
@@ -4416,6 +4418,68 @@ end;
     property Nr: Integer read FNr write SetNr;
   end;
 
+  { TjanBoardAna: een analoge ingang (A0..A5) van een echt Arduino-board als
+    kleine spanningsbron van 0 tot 5 V met twee klemmen rechts: + boven (klem 0)
+    en - onder (klem 1). Met het board volgt de spanning wat er op die pin
+    hangt (een potentiometer, een LDR of een NTC met een weerstand); zonder
+    board stel je ze in met de schuif. }
+  TjanBoardAna = class(TjanVoedingsDeel)
+  private
+    FNr: Integer;           // 0..5 = A0..A5
+    FStand: Integer;        // 0..1023, zoals de Arduino meet
+    FSchuift: Boolean;
+    procedure SetNr(const Value: Integer);
+    procedure SetStand(const Value: Integer);
+    procedure NrClick(Sender: TObject);
+    function SchuifRect: TRect;
+    procedure SchuifNaar(X: Integer);
+  protected
+    function HandleClick(X, Y: Integer): Boolean; override;
+    procedure AddMenuItems(APop: TPopupMenu); override;
+    procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure Paint; override;
+    function PinCount: Integer; override;
+    function PinPos(I: Integer): TPoint; override;
+    function Waarde: Integer;      // 0..1023: gemeten of met de schuif
+    function Emk: Double;          // 0..5 V
+    function Ri: Double;
+    procedure UpdateHintText; override;
+    procedure SendStatusToBar; override;
+  published
+    property Nr: Integer read FNr write SetNr;
+    property Stand: Integer read FStand write SetStand;
+  end;
+
+  { TjanBoardPWM: een PWM-uitgang (~3, ~5, ~6, ~9, ~10, ~11) van een echt
+    Arduino-board. Hij werkt als een voltmeter met twee klemmen links (+ boven,
+    - onder): de gemeten spanning van 0 tot 5 V gaat als PWM (0..255) naar de
+    pin, zodat een led op die pin feller of zwakker brandt. }
+  TjanBoardPWM = class(TjanVoedingsDeel)
+  private
+    FPin: Integer;          // 3, 5, 6, 9, 10 of 11
+    FGestuurd: Integer;     // laatst gestuurde waarde, -1 = nog niets
+    procedure SetPin(const Value: Integer);
+    procedure PinClick(Sender: TObject);
+  protected
+    procedure AddMenuItems(APop: TPopupMenu); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure Paint; override;
+    function PinCount: Integer; override;
+    function PinPos(I: Integer): TPoint; override;
+    function Spanning: Double;     // gemeten spanning, 0..5 V
+    function Waarde: Integer;      // naar het board, 0..255
+    // de pin bijwerken als de waarde veranderd is (na elke berekening)
+    procedure Stuur(AltijdSturen: Boolean = False);
+    procedure UpdateHintText; override;
+    procedure SendStatusToBar; override;
+  published
+    property Pin: Integer read FPin write SetPin;
+  end;
+
   { TjanStappenmotor: stappenmotor met vier spoelen A, B, C en D (klem 0..3,
     links) en een gemeenschappelijke klem (klem 4, linksonder). Elke spoel is
     100 ohm tussen haar klem en de gemeenschappelijke klem; vanaf 20 mA trekt
@@ -4667,6 +4731,10 @@ var
   BoardVerbonden: Boolean = False;
   // BoardServo zet een pin in servomodus en stuurt de hoek (0..180 graden).
   BoardServo: procedure(APin, AHoek: Integer) of object = nil;
+  // BoardPWM zet een pin in PWM-modus en stuurt de waarde (0..255).
+  BoardPWM: procedure(APin, AWaarde: Integer) of object = nil;
+  // laatst gemeten analoge ingangen A0..A5 (0..1023), gezet door uBoard
+  BoardAnaloog: array[0..5] of Integer = (0, 0, 0, 0, 0, 0);
   // Velleman K8055 (uK8055): K8055Schrijf zet de 8 uitgangen (bit 0 = uitgang 1);
   // K8055Verbonden = er is een bordje.
   K8055Schrijf: procedure(AMasker: Byte) of object = nil;

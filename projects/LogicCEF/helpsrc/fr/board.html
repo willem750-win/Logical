@@ -15,7 +15,7 @@
       lui-même&nbsp;; sinon, vous le trouvez avec l&rsquo;Arduino IDE.</li>
   </ul>
 
-  <h2>Les deux composants</h2>
+  <h2>Les composants</h2>
   <table>
     <tr><th>Bouton</th><th>Nom</th><th>Qu&rsquo;est-ce que c&rsquo;est&nbsp;?</th></tr>
     <tr><td class="btn"><img src="../img/pal-board-in.png" alt=""></td><td class="name">Entrée Arduino</td><td>Un
@@ -26,6 +26,8 @@
       <a href="voeding.html#serie">lampe de 5&nbsp;V</a> à deux bornes. Quand elle brille (p.&nbsp;ex. à la sortie
       d&rsquo;une porte), Logic met la <b>vraie broche</b> à l&rsquo;état haut (5&nbsp;V), sinon bas. Branchez sur la
       broche (D13 par défaut) une LED avec une résistance de 220&nbsp;&Omega; vers GND. D13 a aussi une petite LED sur la carte.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-ana.png" alt=""></td><td class="name">Entrée analogique Arduino</td><td>Une <b>source de tension de 0 à 5&nbsp;V</b> à deux bornes (+ en haut, &minus; en bas). Avec la carte, la tension suit ce qui est branché sur une broche analogique <b>A0 à A5</b>&nbsp;: un potentiomètre, une LDR ou une CTN. Sans carte, réglez-la avec le curseur.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-pwm.png" alt=""></td><td class="name">Sortie PWM Arduino</td><td>Mesure comme un <b>voltmètre</b> 0 à 5&nbsp;V et l&rsquo;envoie en <b>PWM</b> vers une broche <b>~3, ~5, ~6, ~9, ~10</b> ou <b>~11</b>&nbsp;: une LED sur cette broche (avec 220&nbsp;&Omega; vers GND) brille plus ou moins fort.</td></tr>
   </table>
   <p>Avec clic droit &rsaquo; <b>Broche de l&rsquo;Arduino</b>, vous choisissez une autre broche&nbsp;: D2 à D13 (et pour
   une entrée aussi A0 à A5). Les deux composants comptent dans la <a href="waarheidstabel.html">table de vérité</a>.</p>
@@ -136,6 +138,27 @@
   </ol>
   <div class="tip"><strong>Astuce&nbsp;:</strong> donnez à chaque composant Arduino sa propre broche (clic droit &rsaquo; <b>Broche de
   l&rsquo;Arduino</b>). Vous ne pouvez pas choisir les broches 0 et 1&nbsp;: la connexion USB les utilise.</div>
+
+  <h2 id="analoog">L&rsquo;entrée analogique&nbsp;: un potentiomètre, une LDR ou une CTN</h2>
+  <p>Les broches <b>A0 à A5</b> mesurent une tension de 0 à 5&nbsp;V en 1024 petits pas (0 à 1023). L&rsquo;<b>entrée analogique
+  Arduino</b> dans Logic est une petite source qui donne exactement cette tension. Branchez un capteur en
+  <a href="les29.html">diviseur de tension</a>&nbsp;: le capteur entre <b>5V</b> et la broche, et une résistance de
+  <b>10&nbsp;k&Omega;</b> entre la broche et <b>GND</b>. Un potentiomètre se branche avec ses pattes extérieures sur 5V et GND et
+  celle du milieu sur la broche. Voir la veilleuse de la <a href="les40.html#arduino">leçon 40</a> et l&rsquo;alarme de température de
+  la <a href="les41.html#arduino">leçon 41</a>.</p>
+
+  <h2 id="pwm">La sortie PWM&nbsp;: un variateur</h2>
+  <p>Un Arduino ne peut pas produire une vraie tension entre 0 et 5&nbsp;V, mais il peut commuter très vite&nbsp;: c&rsquo;est le
+  <b>PWM</b>. Plus la broche reste active, plus une LED brille. Cela fonctionne sur les broches marquées <b>~</b>&nbsp;: ~3, ~5, ~6, ~9,
+  ~10 et ~11. La <b>sortie PWM Arduino</b> dans Logic mesure la tension entre son + et son &minus; et l&rsquo;envoie en PWM vers la broche.
+  Branchez sur la broche une LED avec une résistance de 220&nbsp;&Omega; vers GND, comme pour la <a href="#aansluiten">sortie
+  ordinaire</a>.</p>
+  <p><a class="open" href="../../panels/arduino-dimmer.lpl">&#9654; Ouvrir l&rsquo;exemple</a></p>
+  <figure>
+    <img src="../img/arduino-dimmer.png" alt="Un potentiomètre entre les rails de 5 V avec le curseur sur le + d'une sortie PWM Arduino sur la broche 10">
+    <figcaption>Le curseur est à 25&nbsp;%&nbsp;: 3,75&nbsp;V, soit 191 sur 255 sur la broche <b>~10</b>. Faites glisser le
+    potentiomètre&nbsp;: la LED sur la broche 10 brille plus ou moins fort.</figcaption>
+  </figure>
 
   <h2 id="servo">Un vrai servo</h2>
   <p>Un <a href="voeding.html#servo">servomoteur</a> sur le panneau peut faire tourner un vrai servo. Clic droit sur le servo, choisissez <b>Vrai servo sur la carte Arduino</b> et une broche (par ex. <b>D9</b>). Branchez le servo ainsi&nbsp;: brun ou noir sur <b>GND</b>, rouge sur <b>5V</b>, orange ou jaune sur la broche choisie. Logic met cette broche en mode servo et envoie l&rsquo;angle du bras à l&rsquo;écran. Voir la <a href="les44.html">leçon 44</a>.</p>

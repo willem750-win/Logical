@@ -2671,3 +2671,33 @@ msgstr "Velleman K8055 подключена. Щелчок: справка"
 
 msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
 msgstr "K8055 не найдена: подключите плату (она подключится сама). Щелчок: справка"
+
+msgid "The board is connected: the voltage follows what is on this pin (potentiometer, LDR, NTC ...)."
+msgstr "Плата подключена: напряжение следует за тем, что подключено к этому выводу (потенциометр, LDR, NTC ...)."
+
+msgid "No board connected: set the voltage with the slider."
+msgstr "Плата не подключена: задайте напряжение ползунком."
+
+msgid "Arduino analog input"
+msgstr "Аналоговый вход Arduino"
+
+msgid "A voltage source from 0 to 5 V with two terminals: + at the top, - at the bottom (to the - rail).\nRight-click: choose A0 to A5."
+msgstr "Источник напряжения 0–5 В с двумя клеммами: + сверху, - снизу (к шине -).\nПравый щелчок: выбрать A0–A5."
+
+msgid "The board is connected: this voltage goes to the pin as PWM; an LED on the pin follows."
+msgstr "Плата подключена: это напряжение идёт на вывод как ШИМ; светодиод на выводе следует за ним."
+
+msgid "No board connected: only the LED on the screen."
+msgstr "Плата не подключена: только светодиод на экране."
+
+msgid "Arduino PWM output"
+msgstr "ШИМ-выход Arduino"
+
+msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
+msgstr "Измеряет, как вольтметр, напряжение между + и - (0–5 В). На выводе: светодиод с 220 Ом к GND.\nПравый щелчок: выбрать вывод (~3, ~5, ~6, ~9, ~10, ~11)."
+
+msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
+msgstr "создать аналоговый вход Arduino (A0–A5, 0–5 В)"
+
+msgid "create Arduino PWM output (dimmer)"
+msgstr "создать ШИМ-выход Arduino (диммер)"

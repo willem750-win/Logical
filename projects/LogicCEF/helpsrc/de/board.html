@@ -15,7 +15,7 @@
       Sie ihn bei der Arduino IDE.</li>
   </ul>
 
-  <h2>Die zwei Bauteile</h2>
+  <h2>Die Bauteile</h2>
   <table>
     <tr><th>Taste</th><th>Name</th><th>Was ist das?</th></tr>
     <tr><td class="btn"><img src="../img/pal-board-in.png" alt=""></td><td class="name">Arduino-Eingang</td><td>Ein
@@ -26,6 +26,8 @@
       <a href="voeding.html#serie">5-V-Lampe</a> mit zwei Klemmen. Leuchtet sie (z.&nbsp;B. am Ausgang eines Gatters),
       setzt Logic den <b>echten Pin</b> hoch (5&nbsp;V), sonst niedrig. Schließen Sie am Pin (standardmäßig D13) eine LED
       mit einem Widerstand von 220&nbsp;&Omega; nach GND an. An D13 sitzt auch schon eine kleine LED auf dem Board selbst.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-ana.png" alt=""></td><td class="name">Analoger Arduino-Eingang</td><td>Eine <b>Spannungsquelle von 0 bis 5&nbsp;V</b> mit zwei Klemmen (+ oben, &minus; unten). Mit dem Board folgt die Spannung dem, was an einem analogen Pin <b>A0 bis A5</b> hängt: ein Potentiometer, ein LDR oder ein NTC. Ohne Board stellen Sie sie mit dem Schieber ein.</td></tr>
+    <tr><td class="btn"><img src="../img/pal-board-pwm.png" alt=""></td><td class="name">Arduino-PWM-Ausgang</td><td>Misst wie ein <b>Voltmeter</b> 0 bis 5&nbsp;V und sendet das als <b>PWM</b> an einen Pin <b>~3, ~5, ~6, ~9, ~10</b> oder <b>~11</b>: Eine LED an diesem Pin (mit 220&nbsp;&Omega; nach GND) leuchtet heller oder schwächer.</td></tr>
   </table>
   <p>Mit Rechtsklick &rsaquo; <b>Pin des Arduino</b> wählen Sie einen anderen Pin: D2 bis D13 (und für einen Eingang auch
   A0 bis A5). Beide Bauteile zählen in der <a href="waarheidstabel.html">Wahrheitstabelle</a>.</p>
@@ -135,6 +137,26 @@
   </ol>
   <div class="tip"><strong>Tipp:</strong> Geben Sie jedem Arduino-Bauteil einen eigenen Pin (Rechtsklick &rsaquo; <b>Pin des
   Arduino</b>). Pin 0 und 1 können Sie nicht wählen: Die USB-Verbindung benutzt sie.</div>
+
+  <h2 id="analoog">Der analoge Eingang: ein Potentiometer, LDR oder NTC</h2>
+  <p>Die Pins <b>A0 bis A5</b> messen eine Spannung von 0 bis 5&nbsp;V in 1024 kleinen Schritten (0 bis 1023). Der <b>analoge
+  Arduino-Eingang</b> in Logic ist eine kleine Quelle, die genau diese Spannung liefert. Einen Sensor schließen Sie als
+  <a href="les29.html">Spannungsteiler</a> an: den Sensor zwischen <b>5V</b> und den Pin und einen Widerstand von
+  <b>10&nbsp;k&Omega;</b> zwischen Pin und <b>GND</b>. Ein Potentiometer schließen Sie mit den äußeren Beinen an 5V und GND und mit
+  dem mittleren an den Pin an. Siehe das Nachtlicht in <a href="les40.html#arduino">Lektion 40</a> und den Temperaturalarm in
+  <a href="les41.html#arduino">Lektion 41</a>.</p>
+
+  <h2 id="pwm">Der PWM-Ausgang: ein Dimmer</h2>
+  <p>Ein Arduino kann keine echte Spannung zwischen 0 und 5&nbsp;V erzeugen, aber sehr schnell ein- und ausschalten: <b>PWM</b>. Je
+  länger der Pin an ist, desto heller leuchtet eine LED. Das geht an den Pins mit <b>~</b>: ~3, ~5, ~6, ~9, ~10 und ~11. Der
+  <b>Arduino-PWM-Ausgang</b> in Logic misst die Spannung zwischen seinem + und &minus; und sendet sie als PWM an den Pin. Schließen
+  Sie am Pin eine LED mit einem Widerstand von 220&nbsp;&Omega; nach GND an, wie beim <a href="#aansluiten">gewöhnlichen Ausgang</a>.</p>
+  <p><a class="open" href="../../panels/arduino-dimmer.lpl">&#9654; Beispiel öffnen</a></p>
+  <figure>
+    <img src="../img/arduino-dimmer.png" alt="Ein Potentiometer zwischen den 5-V-Schienen mit dem Schleifer am + eines Arduino-PWM-Ausgangs an Pin 10">
+    <figcaption>Der Schleifer steht auf 25&nbsp;%: 3,75&nbsp;V, das sind 191 von 255 an Pin <b>~10</b>. Verschieben Sie das
+    Potentiometer: Die LED an Pin 10 wird heller oder schwächer.</figcaption>
+  </figure>
 
   <h2 id="servo">Ein echter Servo</h2>
   <p>Ein <a href="voeding.html#servo">Servomotor</a> auf dem Panel kann einen echten Servo mitdrehen lassen. Rechtsklick auf den Servo, wählen Sie <b>Echter Servo am Arduino-Board</b> und einen Pin (z.&nbsp;B. <b>D9</b>). Schließen Sie den Servo so an: braun oder schwarz an <b>GND</b>, rot an <b>5V</b>, orange oder gelb an den gewählten Pin. Logic schaltet diesen Pin in den Servomodus und sendet den Winkel des Arms auf dem Bildschirm. Siehe <a href="les44.html">Lektion 44</a>.</p>
