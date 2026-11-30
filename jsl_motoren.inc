@@ -463,7 +463,7 @@ end;
 
 procedure TjanServo.SetPin(const Value: Integer);
 begin
-  if (Value <> 0) and ((Value < 2) or (Value > 13)) then Exit;
+  if (Value <> 0) and ((Value < 2) or (Value > BoardMegaPinTot) or ((Value > 13) and (Value < BoardMegaPinVan))) then Exit;
   if Value = FPin then Exit;
   FPin := Value;
   FGestuurd := -1;
@@ -504,6 +504,7 @@ begin
     Sub.OnClick := PinClick;
     Mi.Add(Sub);
   end;
+  BoardMenuMega(Mi, FPin, not FLock, PinClick);
 end;
 
 procedure TjanServo.Stuur(AltijdSturen: Boolean);

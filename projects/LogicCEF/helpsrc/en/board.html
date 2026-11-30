@@ -1,6 +1,6 @@
 <!-- titel: Arduino board -->
   <h1 id="board"><img src="../img/pal-board-uit.png" class="ico" alt="">A real Arduino board</h1>
-  <p class="lead">Logic can drive a real <b>Arduino Uno</b> (or Nano) through the USB cable. A real push button on the board
+  <p class="lead">Logic can drive a real <b>Arduino Uno</b> (or Nano, or a Mega 2560) through the USB cable. A real push button on the board
   then operates a circuit in Logic, and Logic lights a real LED on the board. You build a circuit on the screen first and
   then see it really work.</p>
   <p><b>All examples at a glance: see <a href="arduino-panelen.html">Arduino panels</a>.</b></p>
@@ -214,6 +214,43 @@
     <figcaption>How to connect a servo to an Arduino Uno: <b>orange</b> (signal) to pin <b>~9</b> at the top, <b>red</b> to <b>5V</b> and <b>brown</b> to <b>GND</b> at the bottom by POWER. Use the 5V next to 3.3V. Unplug the USB cable before you connect wires.</figcaption>
   </figure>
   <p>A small servo (such as the SG90 from a starter kit) may use the 5V of the board. A bigger servo gets its own supply; then connect the GND of that supply to the GND of the board.</p>
+
+  <h2 id="mega">An Arduino Mega 2560</h2>
+  <p>An <b>Arduino Mega 2560</b> works too, with many more pins: handy when you build buttons, LEDs and sensors in permanently, for
+  example in a box. Put StandardFirmata on it as on the Uno (in the Arduino IDE first choose <i>Tools &rsaquo; Board &rsaquo; Arduino Mega
+  or Mega 2560</i>). Logic recognises the board when connecting: it then says <i>Firmata 2.5, Arduino Mega</i>, and the components show
+  <b>MEGA</b> instead of UNO.</p>
+  <ul>
+    <li>Pins 2 to 13, 5V, GND and A0 to A5 are in the same place as on a Uno: all diagrams and lessons work as they are.</li>
+    <li>Choose the extra pins with right-click &rsaquo; <i>Arduino pin</i> &rsaquo; <b>Arduino Mega</b>: <b>D22 to D53</b> for inputs,
+      outputs and servos, <b>A6 to A15</b> for the analog input, and for the PWM output also <b>~2, ~4, ~7, ~8, ~12, ~13, ~44, ~45</b>
+      and <b>~46</b>.</li>
+    <li>Pins 14 to 21 cannot be chosen: the Mega uses them for serial connections and I2C.</li>
+    <li>A panel with Mega pins still works on the screen with a Uno; Logic just does not drive those pins.</li>
+  </ul>
+  <div class="tip"><strong>A fixed setup:</strong> build the Mega into a box with push buttons, LEDs, a buzzer, a few potentiometers
+  and sensors on fixed pins, and label each one with its pin. Students then do not need to wire anything: in Logic they just choose
+  the right pin.</div>
+
+  <h3 id="mega-paneel">A first panel for the Mega</h3>
+  <p>This panel uses only pins a Uno does not have: two push buttons (D22, D23) go to an AND gate (LED on D30) and an OR gate (LED on
+  D31), and a potentiometer on A8 dims an LED on ~12 and turns a servo on D40.</p>
+  <p><a class="open" href="../../panels/arduino-mega.lpl">&#9654; Open this example</a></p>
+  <figure>
+    <img src="../img/arduino-mega.png" alt="Two Mega inputs D22 and D23 to an AND gate and an OR gate with LEDs on D30 and D31; an analog input A8 to a PWM output ~12 and to the S input of a servo on D40">
+    <figcaption>Both buttons are pressed: the AND gate and the OR gate light their LEDs. A8 is at 2.5&nbsp;V: the LED on ~12 is half
+    lit and the servo stands at 90&deg;.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Component</th><th>Connect on the Mega</th></tr>
+    <tr><td>Push buttons A and B</td><td>between <b>22</b> and GND, and between <b>23</b> and GND</td></tr>
+    <tr><td>AND LED and OR LED</td><td>from <b>30</b> and from <b>31</b> through 220&nbsp;&Omega; to the long leg, the short leg to GND</td></tr>
+    <tr><td>Potentiometer</td><td>outer legs to 5V and GND, the middle one to <b>A8</b></td></tr>
+    <tr><td>Dimmable LED</td><td>from <b>~12</b> through 220&nbsp;&Omega; to the LED, to GND</td></tr>
+    <tr><td>Servo</td><td>orange to <b>40</b>, red to 5V, brown to GND</td></tr>
+  </table>
+  <p>Note: a servo on a Mega uses the same timer as PWM pins ~44, ~45 and ~46. With a servo on the panel those three pins no longer
+  dim; use another PWM pin, such as ~12.</p>
 
   <h2>Not working?</h2>
   <ul>

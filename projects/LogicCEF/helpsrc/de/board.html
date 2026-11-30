@@ -1,6 +1,6 @@
 <!-- titel: Arduino-Board -->
   <h1 id="board"><img src="../img/pal-board-uit.png" class="ico" alt="">Ein echtes Arduino-Board</h1>
-  <p class="lead">Logic kann einen echten <b>Arduino Uno</b> (oder Nano) über das USB-Kabel steuern. Ein echter Taster auf
+  <p class="lead">Logic kann einen echten <b>Arduino Uno</b> (oder Nano, oder einen Mega 2560) über das USB-Kabel steuern. Ein echter Taster auf
   dem Board bedient dann eine Schaltung in Logic, und Logic lässt eine echte LED auf dem Board leuchten. So bauen Sie eine
   Schaltung zuerst auf dem Bildschirm und sehen sie danach wirklich arbeiten.</p>
   <p><b>Alle Beispiele auf einen Blick: siehe <a href="arduino-panelen.html">Arduino-Panels</a>.</b></p>
@@ -215,6 +215,43 @@
     <figcaption>So schließen Sie einen Servo an einen Arduino Uno an: <b>orange</b> (Signal) an Pin <b>~9</b> oben, <b>rot</b> an <b>5V</b> und <b>braun</b> an <b>GND</b> unten bei POWER. Nehmen Sie die 5V neben 3.3V. Ziehen Sie das USB-Kabel ab, bevor Sie Drähte verbinden.</figcaption>
   </figure>
   <p>Ein kleiner Servo (wie der SG90 aus einem Starterkit) darf an den 5V des Boards. Ein größerer Servo bekommt eine eigene Versorgung; verbinden Sie dann den GND dieser Versorgung mit dem GND des Boards.</p>
+
+  <h2 id="mega">Ein Arduino Mega 2560</h2>
+  <p>Ein <b>Arduino Mega 2560</b> funktioniert auch, mit viel mehr Pins: praktisch, wenn Sie Taster, LEDs und Sensoren fest einbauen,
+  zum Beispiel in ein Gehäuse. Spielen Sie StandardFirmata wie beim Uno auf (in der Arduino IDE zuerst <i>Werkzeuge &rsaquo; Board
+  &rsaquo; Arduino Mega or Mega 2560</i> wählen). Logic erkennt das Board beim Verbinden: Dann steht dort <i>Firmata 2.5, Arduino
+  Mega</i>, und auf den Bauteilen steht <b>MEGA</b> statt UNO.</p>
+  <ul>
+    <li>Pin 2 bis 13, 5V, GND und A0 bis A5 liegen an derselben Stelle wie beim Uno: Alle Schaltpläne und Lektionen funktionieren so.</li>
+    <li>Die zusätzlichen Pins wählen Sie mit Rechtsklick &rsaquo; <i>Pin des Arduino</i> &rsaquo; <b>Arduino Mega</b>: <b>D22 bis D53</b>
+      für Eingänge, Ausgänge und Servos, <b>A6 bis A15</b> für den analogen Eingang, und für den PWM-Ausgang auch <b>~2, ~4, ~7, ~8,
+      ~12, ~13, ~44, ~45</b> und <b>~46</b>.</li>
+    <li>Pin 14 bis 21 kann man nicht wählen: Der Mega braucht sie für serielle Verbindungen und I2C.</li>
+    <li>Ein Panel mit Mega-Pins funktioniert mit einem Uno weiter auf dem Bildschirm; Logic steuert diese Pins dann einfach nicht.</li>
+  </ul>
+  <div class="tip"><strong>Ein fester Aufbau:</strong> Bauen Sie den Mega mit Tastern, LEDs, einem Summer, einigen Potentiometern und
+  Sensoren an festen Pins in ein Gehäuse ein, und schreiben Sie zu jedem Bauteil den Pin. Die Schüler müssen dann nichts verdrahten:
+  In Logic wählen sie nur den richtigen Pin.</div>
+
+  <h3 id="mega-paneel">Ein erstes Panel für den Mega</h3>
+  <p>Dieses Panel benutzt nur Pins, die ein Uno nicht hat: Zwei Taster (D22, D23) gehen an ein UND-Gatter (LED an D30) und ein
+  ODER-Gatter (LED an D31), und ein Potentiometer an A8 dimmt eine LED an ~12 und dreht einen Servo an D40.</p>
+  <p><a class="open" href="../../panels/arduino-mega.lpl">&#9654; Dieses Beispiel öffnen</a></p>
+  <figure>
+    <img src="../img/arduino-mega.png" alt="Zwei Mega-Eingänge D22 und D23 an einem UND- und einem ODER-Gatter mit LEDs an D30 und D31; ein analoger Eingang A8 an einem PWM-Ausgang ~12 und am Eingang S eines Servos an D40">
+    <figcaption>Beide Taster sind gedrückt: Das UND- und das ODER-Gatter lassen ihre LED leuchten. A8 steht auf 2,5&nbsp;V: Die LED an
+    ~12 leuchtet halb und der Servo steht auf 90&deg;.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Bauteil</th><th>Anschluss am Mega</th></tr>
+    <tr><td>Taster A und B</td><td>zwischen <b>22</b> und GND, und zwischen <b>23</b> und GND</td></tr>
+    <tr><td>LED UND und LED ODER</td><td>von <b>30</b> und von <b>31</b> über 220&nbsp;&Omega; zum langen Bein, das kurze an GND</td></tr>
+    <tr><td>Potentiometer</td><td>äußere Beine an 5V und GND, das mittlere an <b>A8</b></td></tr>
+    <tr><td>Dimmbare LED</td><td>von <b>~12</b> über 220&nbsp;&Omega; zur LED, an GND</td></tr>
+    <tr><td>Servo</td><td>orange an <b>40</b>, rot an 5V, braun an GND</td></tr>
+  </table>
+  <p>Achtung: Ein Servo am Mega benutzt denselben Timer wie die PWM-Pins ~44, ~45 und ~46. Mit einem Servo auf dem Panel dimmen diese
+  drei Pins nicht mehr; nehmen Sie dann einen anderen PWM-Pin, zum Beispiel ~12.</p>
 
   <h2>Klappt es nicht?</h2>
   <ul>

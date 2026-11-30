@@ -4,11 +4,52 @@
   (seriële poort, Firmata) zit in het programma: zie BoardSchrijf en
   BoardVerbonden, en uBoard.pas in projects/LogicCEF. }
 
-// naam van een pin van een Arduino Uno: 2..13 = D2..D13, 14..19 = A0..A5
+// naam van een pin: 2..13 = D2..D13, 14..19 = A0..A5 (zoals op een Uno; uBoard
+// zet A0..A5 om naar de echte pin van het board), 22..53 = D22..D53 (Mega)
 function BoardPinNaam(APin: Integer): string;
 begin
-  if APin >= 14 then Result := 'A' + IntToStr(APin - 14)
+  if (APin >= 14) and (APin <= 19) then Result := 'A' + IntToStr(APin - 14)
   else Result := 'D' + IntToStr(APin);
+end;
+
+const
+  BoardMegaPinVan = 22;   // extra digitale pinnen van een Arduino Mega
+  BoardMegaPinTot = 53;
+
+// UNO of MEGA voor het opschrift van een onderdeel; een pin die alleen een
+// Mega heeft, toont altijd MEGA
+function BoardKort(AAlleenMega: Boolean): string;
+begin
+  if BoardMega or AAlleenMega then Result := 'MEGA' else Result := 'UNO';
+end;
+
+// een keuze in een pinmenu
+procedure BoardMenuPin(AOuder: TMenuItem; const ACaption: string; ATag: Integer;
+  AChecked, AEnabled: Boolean; AClick: TNotifyEvent);
+var
+  Sub: TMenuItem;
+begin
+  Sub := TMenuItem.Create(AOuder);
+  Sub.Caption := ACaption;
+  Sub.Tag := ATag;
+  Sub.RadioItem := True;
+  Sub.Checked := AChecked;
+  Sub.Enabled := AEnabled;
+  Sub.OnClick := AClick;
+  AOuder.Add(Sub);
+end;
+
+// het submenu "Arduino Mega" met D22..D53
+procedure BoardMenuMega(AOuder: TMenuItem; APin: Integer; AEnabled: Boolean; AClick: TNotifyEvent);
+var
+  Mega: TMenuItem;
+  i: Integer;
+begin
+  Mega := TMenuItem.Create(AOuder);
+  Mega.Caption := 'Arduino Mega';
+  AOuder.Add(Mega);
+  for i := BoardMegaPinVan to BoardMegaPinTot do
+    BoardMenuPin(Mega, BoardPinNaam(i), i, i = APin, AEnabled, AClick);
 end;
 
 { TjanBoardIn }
@@ -23,7 +64,8 @@ end;
 
 procedure TjanBoardIn.SetPin(const Value: Integer);
 begin
-  if (Value < 2) or (Value > 19) or (Value = FPin) then Exit;
+  if (Value < 2) or (Value > BoardMegaPinTot) or ((Value > 19) and (Value < BoardMegaPinVan)) or
+     (Value = FPin) then Exit;
   FPin := Value;
   UpdateHintText;
   Invalidate;
@@ -58,16 +100,8 @@ begin
   Mi.Caption := Tr(FTaal, 'Pin van de Arduino', 'Arduino pin', 'Broche de l''Arduino', 'Pin des Arduino');
   APop.Items.Add(Mi);
   for i := 2 to 19 do
-  begin
-    Sub := TMenuItem.Create(APop);
-    Sub.Caption := BoardPinNaam(i);
-    Sub.Tag := i;
-    Sub.RadioItem := True;
-    Sub.Checked := i = FPin;
-    Sub.Enabled := not FLock;
-    Sub.OnClick := PinClick;
-    Mi.Add(Sub);
-  end;
+    BoardMenuPin(Mi, BoardPinNaam(i), i, i = FPin, not FLock, PinClick);
+  BoardMenuMega(Mi, FPin, not FLock, PinClick);
 end;
 
 procedure TjanBoardIn.Paint;
@@ -133,12 +167,13 @@ end;
 
 function TjanBoardUit.LampLabel: string;
 begin
-  Result := 'UNO ' + BoardPinNaam(FPin);
+  Result := BoardKort(FPin >= BoardMegaPinVan) + ' ' + BoardPinNaam(FPin);
 end;
 
 procedure TjanBoardUit.SetPin(const Value: Integer);
 begin
-  if (Value < 2) or (Value > 13) or (Value = FPin) then Exit;
+  if (Value < 2) or (Value > BoardMegaPinTot) or ((Value > 13) and (Value < BoardMegaPinVan)) or
+     (Value = FPin) then Exit;
   // de oude pin laag zetten, de nieuwe meteen sturen
   if BoardVerbonden and Assigned(BoardSchrijf) and (FGestuurd = 1) then
     BoardSchrijf(FPin, False);
@@ -163,16 +198,8 @@ begin
   Mi.Caption := Tr(FTaal, 'Pin van de Arduino', 'Arduino pin', 'Broche de l''Arduino', 'Pin des Arduino');
   APop.Items.Add(Mi);
   for i := 2 to 13 do
-  begin
-    Sub := TMenuItem.Create(APop);
-    Sub.Caption := BoardPinNaam(i);
-    Sub.Tag := i;
-    Sub.RadioItem := True;
-    Sub.Checked := i = FPin;
-    Sub.Enabled := not FLock;
-    Sub.OnClick := PinClick;
-    Mi.Add(Sub);
-  end;
+    BoardMenuPin(Mi, BoardPinNaam(i), i, i = FPin, not FLock, PinClick);
+  BoardMenuMega(Mi, FPin, not FLock, PinClick);
 end;
 
 procedure TjanBoardUit.Stuur(AltijdSturen: Boolean);
@@ -236,6 +263,8 @@ const
   BoardAnaW = 150;
   BoardAnaH = 74;
   BoardPWMPinnen: array[0..5] of Integer = (3, 5, 6, 9, 10, 11);
+  // een Mega kan PWM op alle pinnen van 2 tot 13 en op 44, 45 en 46
+  BoardPWMMega: array[0..8] of Integer = (2, 4, 7, 8, 12, 13, 44, 45, 46);
 
 // het blauwgroene bordje met de naam, de spanning en de waarde
 procedure TekenBoardKastje(C: TCanvas; X0, W, H: Integer; const Naam, Volt, Waarde: string; Verbonden: Boolean);
@@ -301,7 +330,7 @@ end;
 
 procedure TjanBoardAna.SetNr(const Value: Integer);
 begin
-  if (Value < 0) or (Value > 5) or (Value = FNr) then Exit;
+  if (Value < 0) or (Value > 15) or (Value = FNr) then Exit;
   FNr := Value;
   UpdateHintText;
   Invalidate;
@@ -335,16 +364,13 @@ begin
   Mi.Caption := Tr(FTaal, 'Pin van de Arduino', 'Arduino pin', 'Broche de l''Arduino', 'Pin des Arduino');
   APop.Items.Add(Mi);
   for i := 0 to 5 do
-  begin
-    Sub := TMenuItem.Create(APop);
-    Sub.Caption := 'A' + IntToStr(i);
-    Sub.Tag := i;
-    Sub.RadioItem := True;
-    Sub.Checked := i = FNr;
-    Sub.Enabled := not FLock;
-    Sub.OnClick := NrClick;
-    Mi.Add(Sub);
-  end;
+    BoardMenuPin(Mi, 'A' + IntToStr(i), i, i = FNr, not FLock, NrClick);
+  // een Mega heeft ook A6..A15
+  Sub := TMenuItem.Create(APop);
+  Sub.Caption := 'Arduino Mega';
+  Mi.Add(Sub);
+  for i := 6 to 15 do
+    BoardMenuPin(Sub, 'A' + IntToStr(i), i, i = FNr, not FLock, NrClick);
 end;
 
 function TjanBoardAna.SchuifRect: TRect;
@@ -401,7 +427,7 @@ var
   A: Double;
 begin
   W := Waarde;
-  TekenBoardKastje(Canvas, 0, BoardAnaW - 16, BoardAnaH, 'UNO A' + IntToStr(FNr),
+  TekenBoardKastje(Canvas, 0, BoardAnaW - 16, BoardAnaH, BoardKort(FNr >= 6) + ' A' + IntToStr(FNr),
     FormatFloat('0.00', Emk) + ' V', IntToStr(W) + ' / 1023', BoardVerbonden);
   with Canvas do
   begin
@@ -524,6 +550,16 @@ begin
   FGestuurd := V;
 end;
 
+// is dit een PWM-pin die alleen een Mega heeft?
+function BoardPWMAlleenMega(APin: Integer): Boolean;
+var
+  i: Integer;
+begin
+  Result := True;
+  for i := Low(BoardPWMPinnen) to High(BoardPWMPinnen) do
+    if BoardPWMPinnen[i] = APin then Result := False;
+end;
+
 procedure TjanBoardPWM.SetPin(const Value: Integer);
 var
   i: Integer;
@@ -532,6 +568,8 @@ begin
   Goed := False;
   for i := Low(BoardPWMPinnen) to High(BoardPWMPinnen) do
     if BoardPWMPinnen[i] = Value then Goed := True;
+  for i := Low(BoardPWMMega) to High(BoardPWMMega) do
+    if BoardPWMMega[i] = Value then Goed := True;
   if not Goed or (Value = FPin) then Exit;
   // de oude pin uit, de nieuwe meteen sturen
   if BoardVerbonden and Assigned(BoardPWM) then BoardPWM(FPin, 0);
@@ -556,16 +594,13 @@ begin
   Mi.Caption := Tr(FTaal, 'Pin van de Arduino', 'Arduino pin', 'Broche de l''Arduino', 'Pin des Arduino');
   APop.Items.Add(Mi);
   for i := Low(BoardPWMPinnen) to High(BoardPWMPinnen) do
-  begin
-    Sub := TMenuItem.Create(APop);
-    Sub.Caption := '~' + IntToStr(BoardPWMPinnen[i]);
-    Sub.Tag := BoardPWMPinnen[i];
-    Sub.RadioItem := True;
-    Sub.Checked := BoardPWMPinnen[i] = FPin;
-    Sub.Enabled := not FLock;
-    Sub.OnClick := PinClick;
-    Mi.Add(Sub);
-  end;
+    BoardMenuPin(Mi, '~' + IntToStr(BoardPWMPinnen[i]), BoardPWMPinnen[i], BoardPWMPinnen[i] = FPin, not FLock, PinClick);
+  // een Mega kan PWM op nog meer pinnen
+  Sub := TMenuItem.Create(APop);
+  Sub.Caption := 'Arduino Mega';
+  Mi.Add(Sub);
+  for i := Low(BoardPWMMega) to High(BoardPWMMega) do
+    BoardMenuPin(Sub, '~' + IntToStr(BoardPWMMega[i]), BoardPWMMega[i], BoardPWMMega[i] = FPin, not FLock, PinClick);
 end;
 
 procedure TjanBoardPWM.Paint;
@@ -583,7 +618,7 @@ begin
     MoveTo(PinPos(0).X + 7, PinPos(0).Y + 3); LineTo(16, PinPos(0).Y + 3);
     MoveTo(PinPos(1).X + 7, PinPos(1).Y + 3); LineTo(16, PinPos(1).Y + 3);
   end;
-  TekenBoardKastje(Canvas, 16, BoardAnaW - 16, BoardAnaH, 'UNO ~' + IntToStr(FPin),
+  TekenBoardKastje(Canvas, 16, BoardAnaW - 16, BoardAnaH, BoardKort(BoardPWMAlleenMega(FPin)) + ' ~' + IntToStr(FPin),
     FormatFloat('0.00', Spanning) + ' V', IntToStr(W) + ' / 255', BoardVerbonden);
   with Canvas do
   begin

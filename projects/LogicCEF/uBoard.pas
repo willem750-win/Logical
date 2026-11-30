@@ -1,6 +1,6 @@
 unit uBoard;
 
-{ Een echt Arduino-board (Uno, Nano) via USB, met het Firmata-protocol
+{ Een echt Arduino-board (Uno, Nano, Mega 2560) via USB, met het Firmata-protocol
   (StandardFirmata, 57600 baud). Op het paneel staan de onderdelen
   TjanBoardIn (een echte drukknop op een pin, met interne pull-up) en
   TjanBoardUit (een lamp van 5 V die een echte pin hoog of laag zet).
@@ -17,6 +17,10 @@ uses
   Classes, SysUtils, Forms, Controls, StdCtrls, ExtCtrls, Graphics,
   {$IFDEF WINDOWS}Windows, Registry,{$ELSE}BaseUnix, termio,{$ENDIF}
   janSimLogic, uLangPo;
+
+const
+  MaxPin = 127;     // hoogste pinnummer (een Mega heeft er 70)
+  MaxPoort = 15;    // hoogste poort van 8 pinnen
 
 type
 
@@ -36,15 +40,22 @@ type
     FStart: QWord;                 // moment van openen (het board herstart)
     FKlaar: Boolean;               // na het herstarten: pinnen ingesteld
     FVersie: string;               // Firmata-versie die het board meldt
-    FUitPort: array[0..2] of Byte; // laatst gestuurde waarden per poort (8 pinnen)
-    FInPort: array[0..2] of Integer;  // gelezen waarden per poort, -1 = nog niet
-    FModus: array[0..19] of Integer;  // ingestelde modus per pin, -1 = niet
-    FMeldAnaloog: array[0..5] of Boolean;  // melding van A0..A5 aangezet
+    FUitPort: array[0..MaxPoort] of Byte; // laatst gestuurde waarden per poort (8 pinnen)
+    FInPort: array[0..MaxPoort] of Integer;  // gelezen waarden per poort, -1 = nog niet
+    FModus: array[0..MaxPin] of Integer;  // ingestelde modus per pin, -1 = niet
+    FMeldAnaloog: array[0..15] of Boolean;  // melding van A0..A15 aangezet
+    // welk board: de echte pin van A0 (Uno 14, Mega 54), het aantal pinnen;
+    // FKaart = het board heeft zijn pinnen gemeld (analog mapping)
+    FAnaBase, FAantalPinnen: Integer;
+    FKaart, FKaartGevraagd: Boolean;
+    FKaartTijd: QWord;
     // ontvangen bytes ontleden
     FCmd: Byte;
     FData: array[0..1] of Byte;
     FNData, FNodig: Integer;
     FInSysex: Boolean;
+    FSysex: array[0..127] of Byte;
+    FNSysex: Integer;
     FFout: Boolean;                // schrijven mislukt: de timer verbreekt
     FTel: Integer;                 // tikken van de timer
     FOnStatus: TNotifyEvent;
@@ -57,6 +68,10 @@ type
     procedure IngangenBijwerken;
     procedure AnaloogBijwerken(AKanaal, AWaarde: Integer);
     procedure Melden;
+    procedure SysexBericht;
+    function Fys(APin: Integer): Integer;
+    procedure SchrijfAnaloog(APin, AWaarde: Integer);
+    function GetVersie: string;
   public
     constructor Create(AOwner: TComponent; APaneel: TWinControl); reintroduce;
     destructor Destroy; override;
@@ -71,7 +86,7 @@ type
     property Open: Boolean read FOpen;
     property Klaar: Boolean read FKlaar;
     property Poort: string read FPoort;
-    property Versie: string read FVersie;
+    property Versie: string read GetVersie;
     property OnStatus: TNotifyEvent read FOnStatus write FOnStatus;
   end;
 
@@ -124,8 +139,23 @@ begin
   FTimer.Enabled := False;
   FTimer.Interval := 15;
   FTimer.OnTimer := @TimerTick;
-  for i := 0 to 19 do FModus[i] := -1;
-  for i := 0 to 5 do FMeldAnaloog[i] := False;
+  for i := 0 to MaxPin do FModus[i] := -1;
+  for i := 0 to 15 do FMeldAnaloog[i] := False;
+  FAnaBase := 14;
+end;
+
+// de echte pin op het board: A0..A5 (14..19 in Logic, zoals op een Uno)
+// liggen op een Mega op 54..59
+function TBoard.Fys(APin: Integer): Integer;
+begin
+  if (APin >= 14) and (APin <= 19) then Result := FAnaBase + APin - 14
+  else Result := APin;
+end;
+
+function TBoard.GetVersie: string;
+begin
+  Result := FVersie;
+  if (Result <> '') and BoardMega then Result := Result + ', Arduino Mega';
 end;
 
 destructor TBoard.Destroy;
@@ -232,14 +262,19 @@ begin
   FStart := GetTickCount64;
   FKlaar := False;
   FVersie := '';
-  FNData := 0; FNodig := 0; FInSysex := False; FCmd := 0;
-  for i := 0 to 2 do
+  FNData := 0; FNodig := 0; FInSysex := False; FCmd := 0; FNSysex := 0;
+  for i := 0 to MaxPoort do
   begin
     FUitPort[i] := 0;
     FInPort[i] := -1;
   end;
-  for i := 0 to 19 do FModus[i] := -1;
-  for i := 0 to 5 do FMeldAnaloog[i] := False;
+  for i := 0 to MaxPin do FModus[i] := -1;
+  for i := 0 to 15 do FMeldAnaloog[i] := False;
+  FAnaBase := 14;
+  FAantalPinnen := MaxPin + 1;   // tot het board zijn pinnen meldt
+  FKaart := False;
+  FKaartGevraagd := False;
+  BoardMega := False;
   FTimer.Enabled := True;
   Result := True;
   Melden;
@@ -253,7 +288,7 @@ begin
   if FOpen and FKlaar then
   begin
     // alle uitgangen laag, zodat er niets blijft branden
-    for i := 0 to 2 do
+    for i := 0 to MaxPoort do
       if FUitPort[i] <> 0 then
       begin
         FUitPort[i] := 0;
@@ -272,6 +307,7 @@ begin
   if BoardVerbonden then
   begin
     BoardVerbonden := False;
+    BoardMega := False;
     BoardSchrijf := nil;
     BoardServo := nil;
     BoardPWM := nil;
@@ -336,7 +372,9 @@ var
   P: Integer;
   Oud: Byte;
 begin
-  if not (FOpen and FKlaar) or (APin < 0) or (APin > 19) then Exit;
+  if not (FOpen and FKlaar) then Exit;
+  APin := Fys(APin);
+  if (APin < 0) or (APin > MaxPin) or (APin >= FAantalPinnen) or (APin div 8 > MaxPoort) then Exit;
   if FModus[APin] <> ModusUit then
   begin
     Stuur([$F4, APin, ModusUit]);
@@ -354,7 +392,7 @@ end;
 
 procedure TBoard.SchrijfServo(APin, AHoek: Integer);
 begin
-  if not (FOpen and FKlaar) or (APin < 2) or (APin > 13) then Exit;
+  if not (FOpen and FKlaar) or (APin < 2) or (APin > MaxPin) then Exit;
   if AHoek < 0 then AHoek := 0;
   if AHoek > 180 then AHoek := 180;
   if FModus[APin] <> ModusServo then
@@ -362,13 +400,12 @@ begin
     Stuur([$F4, APin, ModusServo]);
     FModus[APin] := ModusServo;
   end;
-  // analoog bericht: E0 + pin, 7 lage bits, 7 hoge bits
-  Stuur([$E0 or APin, AHoek and $7F, AHoek shr 7]);
+  SchrijfAnaloog(APin, AHoek);
 end;
 
 procedure TBoard.SchrijfPWM(APin, AWaarde: Integer);
 begin
-  if not (FOpen and FKlaar) or (APin < 2) or (APin > 13) then Exit;
+  if not (FOpen and FKlaar) or (APin < 2) or (APin > MaxPin) then Exit;
   if AWaarde < 0 then AWaarde := 0;
   if AWaarde > 255 then AWaarde := 255;
   if FModus[APin] <> ModusPWM then
@@ -376,8 +413,18 @@ begin
     Stuur([$F4, APin, ModusPWM]);
     FModus[APin] := ModusPWM;
   end;
-  // analoog bericht: E0 + pin, 7 lage bits, 7 hoge bits
-  Stuur([$E0 or APin, AWaarde and $7F, AWaarde shr 7]);
+  SchrijfAnaloog(APin, AWaarde);
+end;
+
+// een waarde naar een pin in PWM- of servomodus: pin 0..15 met het gewone
+// analoge bericht (E0 + pin, 7 lage bits, 7 hoge bits), hogere pinnen (Mega)
+// met het sysex-bericht "extended analog" (F0 6F pin lage hoge F7)
+procedure TBoard.SchrijfAnaloog(APin, AWaarde: Integer);
+begin
+  if APin <= 15 then
+    Stuur([$E0 or APin, AWaarde and $7F, (AWaarde shr 7) and $7F])
+  else
+    Stuur([$F0, $6F, APin, AWaarde and $7F, (AWaarde shr 7) and $7F, $F7]);
 end;
 
 // een analoge waarde (0..1023) van A0..A5: bij een verandering van minstens 3
@@ -386,7 +433,7 @@ procedure TBoard.AnaloogBijwerken(AKanaal, AWaarde: Integer);
 var
   i: Integer;
 begin
-  if (AKanaal < 0) or (AKanaal > 5) then Exit;
+  if (AKanaal < 0) or (AKanaal > 15) then Exit;
   if Abs(AWaarde - BoardAnaloog[AKanaal]) < 3 then Exit;
   BoardAnaloog[AKanaal] := AWaarde;
   if FPaneel = nil then Exit;
@@ -413,18 +460,36 @@ begin
   begin
     // het board herstart bij het openen van de poort: even wachten
     if GetTickCount64 - FStart < 2200 then Exit;
+    // welk board? versie en pinnen vragen (analog mapping), en even wachten
+    // op het antwoord: een Mega heeft A0 op pin 54 in plaats van 14
+    if not FKaartGevraagd then
+    begin
+      FKaartGevraagd := True;
+      FKaartTijd := GetTickCount64;
+      Stuur([$F9]);                // versie vragen
+      Stuur([$F0, $69, $F7]);      // analog mapping vragen
+      Exit;
+    end;
+    if not FKaart and (GetTickCount64 - FKaartTijd < 1000) then Exit;
     FKlaar := True;
-    Stuur([$F9]);        // versie vragen
     BoardSchrijf := @Schrijf;
     BoardServo := @SchrijfServo;
     BoardPWM := @SchrijfPWM;
     BoardVerbonden := True;
     PinnenInstellen;
-    // alle uitgangen meteen sturen, de hints bijwerken
+    // alle uitgangen meteen sturen, de hints en opschriften (UNO of MEGA) bijwerken
     if FPaneel <> nil then
       for i := 0 to FPaneel.ControlCount - 1 do
+      begin
         if FPaneel.Controls[i] is TjanBoardUit then
           TjanBoardUit(FPaneel.Controls[i]).Stuur(True);
+        if (FPaneel.Controls[i] is TjanBoardIn) or (FPaneel.Controls[i] is TjanBoardUit) or
+           (FPaneel.Controls[i] is TjanBoardAna) or (FPaneel.Controls[i] is TjanBoardPWM) then
+        begin
+          TjanVoedingsDeel(FPaneel.Controls[i]).UpdateHintText;
+          FPaneel.Controls[i].Invalidate;
+        end;
+      end;
     IngangenBijwerken;
     Melden;
     Exit;
@@ -439,14 +504,15 @@ end;
 procedure TBoard.PinnenInstellen;
 var
   i, P: Integer;
-  MeldPoort: array[0..2] of Boolean;
+  MeldPoort: array[0..MaxPoort] of Boolean;
 begin
   if not (FOpen and FKlaar) or (FPaneel = nil) then Exit;
-  for i := 0 to 2 do MeldPoort[i] := False;
+  for i := 0 to MaxPoort do MeldPoort[i] := False;
   for i := 0 to FPaneel.ControlCount - 1 do
     if FPaneel.Controls[i] is TjanBoardIn then
     begin
-      P := TjanBoardIn(FPaneel.Controls[i]).Pin;
+      P := Fys(TjanBoardIn(FPaneel.Controls[i]).Pin);
+      if (P >= FAantalPinnen) or (P > MaxPin) then Continue;   // die pin heeft dit board niet
       if FModus[P] <> ModusPullUp then
       begin
         Stuur([$F4, P, ModusPullUp]);
@@ -456,7 +522,8 @@ begin
     end
     else if FPaneel.Controls[i] is TjanBoardUit then
     begin
-      P := TjanBoardUit(FPaneel.Controls[i]).Pin;
+      P := Fys(TjanBoardUit(FPaneel.Controls[i]).Pin);
+      if (P >= FAantalPinnen) or (P > MaxPin) then Continue;
       if FModus[P] <> ModusUit then
       begin
         Stuur([$F4, P, ModusUit]);
@@ -464,15 +531,16 @@ begin
         TjanBoardUit(FPaneel.Controls[i]).Stuur(True);
       end;
     end;
-  // analoge ingangen A0..A5: analoge modus en melden (ongeveer elke 19 ms)
+  // analoge ingangen A0..A15: analoge modus en melden (ongeveer elke 19 ms)
   for i := 0 to FPaneel.ControlCount - 1 do
     if FPaneel.Controls[i] is TjanBoardAna then
     begin
       P := TjanBoardAna(FPaneel.Controls[i]).Nr;
-      if FModus[14 + P] <> ModusAnaloog then
+      if (FAnaBase + P >= FAantalPinnen) or (FAnaBase + P > MaxPin) then Continue;
+      if FModus[FAnaBase + P] <> ModusAnaloog then
       begin
-        Stuur([$F4, 14 + P, ModusAnaloog]);
-        FModus[14 + P] := ModusAnaloog;
+        Stuur([$F4, FAnaBase + P, ModusAnaloog]);
+        FModus[FAnaBase + P] := ModusAnaloog;
       end;
       if not FMeldAnaloog[P] then
       begin
@@ -480,7 +548,7 @@ begin
         FMeldAnaloog[P] := True;
       end;
     end;
-  for i := 0 to 2 do
+  for i := 0 to MaxPoort do
     if MeldPoort[i] then
       Stuur([$D0 or i, 1]);    // deze poort melden bij elke verandering
 end;
@@ -489,7 +557,16 @@ procedure TBoard.Ontvang(B: Byte);
 begin
   if FInSysex then
   begin
-    if B = $F7 then FInSysex := False;
+    if B = $F7 then
+    begin
+      FInSysex := False;
+      SysexBericht;
+    end
+    else if FNSysex <= High(FSysex) then
+    begin
+      FSysex[FNSysex] := B;
+      Inc(FNSysex);
+    end;
     Exit;
   end;
   if B >= $80 then
@@ -499,6 +576,7 @@ begin
     if B = $F0 then
     begin
       FInSysex := True;
+      FNSysex := 0;
       FNodig := 0;
     end
     else if (B and $F0 = $90) or (B and $F0 = $E0) or (B = $F9) then
@@ -531,12 +609,33 @@ begin
   else if FCmd and $F0 = $90 then
   begin
     P := FCmd and $0F;
-    if P <= 2 then
+    if P <= MaxPoort then
     begin
       FInPort[P] := FData[0] or (FData[1] shl 7);
       IngangenBijwerken;
     end;
   end;
+end;
+
+// een sysex-bericht van het board: alleen het antwoord op "analog mapping"
+// (6A, per pin het analoge kanaal of 127) is nodig: zo weten we welke pin A0
+// is en hoeveel pinnen het board heeft (Uno 20, Mega 70)
+procedure TBoard.SysexBericht;
+var
+  i: Integer;
+begin
+  if (FNSysex < 1) or (FSysex[0] <> $6A) then Exit;
+  FAantalPinnen := FNSysex - 1;
+  FAnaBase := 14;
+  for i := 1 to FNSysex - 1 do
+    if FSysex[i] = 0 then
+    begin
+      FAnaBase := i - 1;
+      Break;
+    end;
+  BoardMega := FAantalPinnen > 40;
+  FKaart := True;
+  Melden;
 end;
 
 // de onderdelen TjanBoardIn volgen de gelezen pinnen; ingedrukt = laag (pull-up)
@@ -549,7 +648,8 @@ begin
   for i := 0 to FPaneel.ControlCount - 1 do
     if FPaneel.Controls[i] is TjanBoardIn then
     begin
-      P := TjanBoardIn(FPaneel.Controls[i]).Pin;
+      P := Fys(TjanBoardIn(FPaneel.Controls[i]).Pin);
+      if (P > MaxPin) or (P div 8 > MaxPoort) then Continue;
       if FInPort[P div 8] < 0 then Continue;
       Laag := (FInPort[P div 8] shr (P mod 8)) and 1 = 0;
       if TjanBoardIn(FPaneel.Controls[i]).Aan <> Laag then

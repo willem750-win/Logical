@@ -4733,8 +4733,10 @@ var
   BoardServo: procedure(APin, AHoek: Integer) of object = nil;
   // BoardPWM zet een pin in PWM-modus en stuurt de waarde (0..255).
   BoardPWM: procedure(APin, AWaarde: Integer) of object = nil;
-  // laatst gemeten analoge ingangen A0..A5 (0..1023), gezet door uBoard
-  BoardAnaloog: array[0..5] of Integer = (0, 0, 0, 0, 0, 0);
+  // laatst gemeten analoge ingangen A0..A15 (0..1023), gezet door uBoard
+  BoardAnaloog: array[0..15] of Integer = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+  // True als het verbonden board een Arduino Mega is (gezet door uBoard)
+  BoardMega: Boolean = False;
   // Velleman K8055 (uK8055): K8055Schrijf zet de 8 uitgangen (bit 0 = uitgang 1);
   // K8055Verbonden = er is een bordje.
   K8055Schrijf: procedure(AMasker: Byte) of object = nil;

@@ -1,6 +1,6 @@
 <!-- titel: Carte Arduino -->
   <h1 id="board"><img src="../img/pal-board-uit.png" class="ico" alt="">Une vraie carte Arduino</h1>
-  <p class="lead">Logic peut commander une vraie <b>Arduino Uno</b> (ou Nano) par le câble USB. Un vrai bouton-poussoir sur
+  <p class="lead">Logic peut commander une vraie <b>Arduino Uno</b> (ou Nano, ou une Mega 2560) par le câble USB. Un vrai bouton-poussoir sur
   la carte commande alors un circuit dans Logic, et Logic allume une vraie LED sur la carte. Vous construisez d&rsquo;abord
   un circuit à l&rsquo;écran, puis vous le voyez fonctionner pour de vrai.</p>
   <p><b>Tous les exemples d&rsquo;un coup d&rsquo;œil&nbsp;: voir <a href="arduino-panelen.html">Panneaux Arduino</a>.</b></p>
@@ -217,6 +217,43 @@
     <figcaption>Brancher un servo sur un Arduino Uno : <b>orange</b> (signal) vers la broche <b>~9</b> en haut, <b>rouge</b> vers <b>5V</b> et <b>brun</b> vers <b>GND</b> en bas près de POWER. Prenez le 5V à côté de 3.3V. Débranchez le câble USB avant de brancher des fils.</figcaption>
   </figure>
   <p>Un petit servo (comme le SG90 d&rsquo;un kit de démarrage) peut utiliser le 5V de la carte. Un servo plus gros reçoit sa propre alimentation&nbsp;; reliez alors le GND de cette alimentation au GND de la carte.</p>
+
+  <h2 id="mega">Une Arduino Mega 2560</h2>
+  <p>Une <b>Arduino Mega 2560</b> fonctionne aussi, avec beaucoup plus de broches&nbsp;: pratique pour installer à demeure des boutons,
+  des LED et des capteurs, par exemple dans un boîtier. Chargez StandardFirmata comme sur la Uno (dans l&rsquo;Arduino IDE, choisissez
+  d&rsquo;abord <i>Outils &rsaquo; Type de carte &rsaquo; Arduino Mega or Mega 2560</i>). Logic reconnaît la carte à la connexion&nbsp;: il
+  affiche alors <i>Firmata 2.5, Arduino Mega</i>, et les composants indiquent <b>MEGA</b> au lieu de UNO.</p>
+  <ul>
+    <li>Les broches 2 à 13, 5V, GND et A0 à A5 sont au même endroit que sur une Uno&nbsp;: tous les schémas et leçons fonctionnent tels quels.</li>
+    <li>Choisissez les broches supplémentaires avec clic droit &rsaquo; <i>Broche de l&rsquo;Arduino</i> &rsaquo; <b>Arduino Mega</b>&nbsp;:
+      <b>D22 à D53</b> pour les entrées, sorties et servos, <b>A6 à A15</b> pour l&rsquo;entrée analogique, et pour la sortie PWM aussi
+      <b>~2, ~4, ~7, ~8, ~12, ~13, ~44, ~45</b> et <b>~46</b>.</li>
+    <li>Les broches 14 à 21 ne peuvent pas être choisies&nbsp;: la Mega les utilise pour les liaisons série et l&rsquo;I2C.</li>
+    <li>Un panneau avec des broches Mega fonctionne toujours à l&rsquo;écran avec une Uno&nbsp;; Logic ne commande simplement pas ces broches.</li>
+  </ul>
+  <div class="tip"><strong>Un montage fixe&nbsp;:</strong> installez la Mega dans un boîtier avec des boutons-poussoirs, des LED, un
+  buzzer, quelques potentiomètres et capteurs sur des broches fixes, et notez la broche à côté de chacun. Les élèves n&rsquo;ont alors
+  rien à câbler&nbsp;: dans Logic, ils choisissent seulement la bonne broche.</div>
+
+  <h3 id="mega-paneel">Un premier panneau pour la Mega</h3>
+  <p>Ce panneau n&rsquo;utilise que des broches qu&rsquo;une Uno n&rsquo;a pas&nbsp;: deux boutons-poussoirs (D22, D23) vont vers une porte
+  ET (LED sur D30) et une porte OU (LED sur D31), et un potentiomètre sur A8 règle une LED sur ~12 et tourne un servo sur D40.</p>
+  <p><a class="open" href="../../panels/arduino-mega.lpl">&#9654; Ouvrir cet exemple</a></p>
+  <figure>
+    <img src="../img/arduino-mega.png" alt="Deux entrées Mega D22 et D23 vers une porte ET et une porte OU avec des LED sur D30 et D31 ; une entrée analogique A8 vers une sortie PWM ~12 et vers l&rsquo;entrée S d&rsquo;un servo sur D40">
+    <figcaption>Les deux boutons sont enfoncés&nbsp;: la porte ET et la porte OU allument leur LED. A8 est à 2,5&nbsp;V&nbsp;: la LED sur
+    ~12 brille à moitié et le servo est à 90&deg;.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Composant</th><th>Branchement sur la Mega</th></tr>
+    <tr><td>Boutons-poussoirs A et B</td><td>entre <b>22</b> et GND, et entre <b>23</b> et GND</td></tr>
+    <tr><td>LED ET et LED OU</td><td>de <b>30</b> et de <b>31</b> par 220&nbsp;&Omega; vers la patte longue, la courte vers GND</td></tr>
+    <tr><td>Potentiomètre</td><td>pattes extérieures sur 5V et GND, celle du milieu sur <b>A8</b></td></tr>
+    <tr><td>LED réglable</td><td>de <b>~12</b> par 220&nbsp;&Omega; vers la LED, vers GND</td></tr>
+    <tr><td>Servo</td><td>orange sur <b>40</b>, rouge sur 5V, marron sur GND</td></tr>
+  </table>
+  <p>Attention&nbsp;: sur une Mega, un servo utilise le même timer que les broches PWM ~44, ~45 et ~46. Avec un servo sur le panneau,
+  ces trois broches ne règlent plus rien&nbsp;; prenez une autre broche PWM, comme ~12.</p>
 
   <h2>Ça ne marche pas&nbsp;?</h2>
   <ul>

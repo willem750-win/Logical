@@ -1,6 +1,6 @@
 <!-- titel: Arduino-board -->
   <h1 id="board"><img src="../img/pal-board-uit.png" class="ico" alt="">Een echt Arduino-board</h1>
-  <p class="lead">Logic kan een echt <b>Arduino Uno</b> (of Nano) sturen via de USB-kabel. Een echte drukknop op het board
+  <p class="lead">Logic kan een echt <b>Arduino Uno</b> (of Nano, of een Mega 2560) sturen via de USB-kabel. Een echte drukknop op het board
   bedient dan een schakeling in Logic, en Logic laat een echte led op het board branden. Zo bouw je een schakeling eerst
   op het scherm en zie je ze daarna echt werken.</p>
   <p><b>Alle voorbeelden op een rij: zie <a href="arduino-panelen.html">Arduino-panelen</a>.</b></p>
@@ -214,6 +214,43 @@
     <figcaption>Zo sluit je een servo aan op een Arduino Uno: <b>oranje</b> (signaal) naar pin <b>~9</b> bovenaan, <b>rood</b> naar <b>5V</b> en <b>bruin</b> naar <b>GND</b> onderaan bij POWER. Neem de 5V naast 3.3V. Trek de USB-kabel uit voor je draden verbindt.</figcaption>
   </figure>
   <p>Een kleine servo (zoals de SG90 uit een starterkit) mag op de 5V van het board. Een grotere servo krijgt een eigen voeding; verbind dan de GND van die voeding met de GND van het board.</p>
+
+  <h2 id="mega">Een Arduino Mega 2560</h2>
+  <p>Een <b>Arduino Mega 2560</b> werkt ook, met veel meer pinnen: handig als je knoppen, leds en sensoren vast inbouwt, bijvoorbeeld in
+  een kastje. Zet er StandardFirmata op zoals bij de Uno (kies in de Arduino IDE eerst <i>Hulpmiddelen &rsaquo; Board &rsaquo; Arduino Mega
+  or Mega 2560</i>). Logic herkent het board bij het verbinden: er staat dan <i>Firmata 2.5, Arduino Mega</i> en op de onderdelen
+  <b>MEGA</b> in plaats van UNO.</p>
+  <ul>
+    <li>Pin 2 tot 13, 5V, GND en A0 tot A5 zitten op dezelfde plaats als op een Uno: alle schema's en lessen werken zo.</li>
+    <li>Extra pinnen kies je met rechtsklik &rsaquo; <i>Pin van de Arduino</i> &rsaquo; <b>Arduino Mega</b>: <b>D22 tot D53</b> voor
+      ingangen, uitgangen en servo's, <b>A6 tot A15</b> voor de analoge ingang, en voor de PWM-uitgang ook <b>~2, ~4, ~7, ~8, ~12,
+      ~13, ~44, ~45</b> en <b>~46</b>.</li>
+    <li>Pin 14 tot 21 kun je niet kiezen: die gebruikt de Mega voor seriële verbindingen en I2C.</li>
+    <li>Een paneel met Mega-pinnen werkt op een Uno gewoon op het scherm; die pinnen stuurt Logic dan niet.</li>
+  </ul>
+  <div class="tip"><strong>Een vaste opstelling:</strong> bouw de Mega in een kastje met drukknoppen, leds, een zoemer, een paar
+  potentiometers en sensoren op vaste pinnen, en schrijf bij elk onderdeel de pin. Leerlingen hoeven dan niets te bedraden: ze
+  kiezen in Logic alleen de juiste pin.</div>
+
+  <h3 id="mega-paneel">Een eerste paneel voor de Mega</h3>
+  <p>Dit paneel gebruikt alleen pinnen die een Uno niet heeft: twee drukknoppen (D22, D23) gaan naar een EN-poort (led op D30) en
+  een OF-poort (led op D31), en een potentiometer op A8 dimt een led op ~12 en draait een servo op D40.</p>
+  <p><a class="open" href="../../panels/arduino-mega.lpl">&#9654; Open dit voorbeeld</a></p>
+  <figure>
+    <img src="../img/arduino-mega.png" alt="Twee Mega-ingangen D22 en D23 aan een EN-poort en een OF-poort met leds op D30 en D31; een analoge ingang A8 aan een PWM-uitgang ~12 en aan de ingang S van een servo op D40">
+    <figcaption>Beide knoppen zijn ingedrukt: de EN-poort en de OF-poort laten hun led branden. A8 staat op 2,5&nbsp;V: de led op ~12
+    brandt half en de servo staat op 90&deg;.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Onderdeel</th><th>Aansluiten op de Mega</th></tr>
+    <tr><td>Drukknop A en B</td><td>tussen <b>22</b> en GND, en tussen <b>23</b> en GND</td></tr>
+    <tr><td>Led EN en led OF</td><td>van <b>30</b> en van <b>31</b> door 220&nbsp;&Omega; naar het lange pootje, het korte naar GND</td></tr>
+    <tr><td>Potentiometer</td><td>buitenste pootjes aan 5V en GND, het middelste aan <b>A8</b></td></tr>
+    <tr><td>Dimbare led</td><td>van <b>~12</b> door 220&nbsp;&Omega; naar de led, naar GND</td></tr>
+    <tr><td>Servo</td><td>oranje aan <b>40</b>, rood aan 5V, bruin aan GND</td></tr>
+  </table>
+  <p>Let op: een servo op een Mega gebruikt dezelfde timer als de PWM-pinnen ~44, ~45 en ~46. Met een servo op het paneel dimmen die
+  drie pinnen niet meer; neem dan een andere PWM-pin, zoals ~12.</p>
 
   <h2>Lukt het niet?</h2>
   <ul>
