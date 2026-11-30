@@ -1,0 +1,97 @@
+<!-- titel: Les 22 met Arduino - Een slagboom met een echte servo -->
+  <h1>Een slagboom met een echte servo</h1>
+  <p class="kop">Les 22 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>een servo (drie draden) en een drukknop op de Arduino aansluiten;</li>
+      <li>uitleggen hoe een stopwatch en een NIET-poort samen de boom na een tijd weer sluiten;</li>
+      <li>de openingstijd aanpassen en een tweede knop toevoegen met een OF-poort.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 20 (schakelen op tijd, de stopwatch) en les 22 op het scherm.</li>
+    <li>De kennismaking met de Arduino; les 5 (OF-poort) voor vraag 5.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Een servo SG90 per groepje, met een ijsstokje of rietje en wat plakband als slagboom.</li>
+    <li>Een kleine servo mag op de 5V van het board. Gebruik geen grotere servo zonder eigen voeding.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Servo SG90 (met armpje)</td><td>1</td></tr>
+    <tr><td>Drukknop en breadboard</td><td>1 + 1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>5</td></tr>
+    <tr><td>IJsstokje of rietje, plakband</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 22: slagboom</i> (Arduino-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>5 min</td><td>Start: hoe weet een slagboom op een parking wanneer hij moet sluiten?</td></tr>
+    <tr><td>15 min</td><td>Aansluiten en testen (stappen 1 tot 3).</td></tr>
+    <tr><td>15 min</td><td>Vragen 1 tot 3: hoe werkt het?</td></tr>
+    <tr><td>10 min</td><td>Opdrachten 4 en 5.</td></tr>
+    <tr><td>5 min</td><td>Afronden: trappenhuisverlichting werkt op dezelfde manier.</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les22#arduino -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. De ticketknop tussen pin 2 en GND. De servo: oranje naar pin ~9, rood naar 5V, bruin naar GND.
+      Plak het stokje op het armpje.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 22: slagboom</i> (Arduino-versie), verbind het board en start de simulatie.
+      Zet de schakelaar op het scherm aan: de parking is open.</li>
+    <li>Druk op de echte ticketknop en kijk naar de echte en de getekende slagboom.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-lijnen="3">
+    <p><b>1.</b> Wat doet een druk op de ticketknop met de stopwatch?</p>
+    <div class="antw">Hij zet de stopwatch terug op 00:00. De tijd begint te lopen tot de eindtijd 00:05.</div>
+  </div>
+  <div class="vraag" data-tabel="1">
+    <p><b>2.</b> Vul in.</p>
+    <table class="invul">
+      <tr><th></th><th>Uitgang Q van de stopwatch</th><th>Uitgang van de NIET-poort</th><th>Slagboom</th></tr>
+      <tr><td>Tijd loopt (00:00 tot 00:05)</td><td><span class="antw-in">0</span></td><td><span class="antw-in">1</span></td><td><span class="antw-in">open (180&deg;)</span></td></tr>
+      <tr><td>Eindtijd bereikt (00:05)</td><td><span class="antw-in">1</span></td><td><span class="antw-in">0</span></td><td><span class="antw-in">dicht (0&deg;)</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Druk nog eens op de knop terwijl de boom dichtgaat. Wat gebeurt er? Waarom is dat belangrijk?</p>
+    <div class="antw">De boom gaat meteen weer open, want de stopwatch begint opnieuw bij 00:00. Zo wordt een auto die onder de
+      boom staat nooit geraakt.</div>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>4. Opdracht.</b> Een vrachtwagen heeft meer tijd nodig. Laat de boom 10 seconden openstaan. Wat verander je?</p>
+    <div class="antw">Stop de simulatie, ontgrendel de stopwatch en kies met de rechtermuisknop <i>Tot 00:10</i>.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>5. Opdracht.</b> Aan de uitrit komt een tweede echte knop, op pin 3. Ook die moet de boom openen. Wat zet je op het
+      scherm? Bouw het en test het.</p>
+    <div class="antw">Een tweede Arduino-ingang (pin D3) en een OF-poort. Beide ingangen gaan naar de OF-poort, de uitgang van de
+      OF-poort naar R van de stopwatch. Op het breadboard: de tweede knop tussen pin 3 en GND.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>De servo trilt of draait niet:</b> de rode draad zit niet op 5V, of de bruine niet op GND. Of de oranje zit niet op
+      pin 9 (de servo op het scherm is ingesteld op D9: rechtsklik &rsaquo; <i>Echte servo op het Arduino-board</i>).</li>
+    <li><b>Het board valt uit (USB-geluidje):</b> de servo trekt te veel stroom, bv. als het armpje geblokkeerd is. Hou het
+      armpje vrij.</li>
+    <li><b>De boom gaat niet open:</b> de schakelaar op het scherm (S van de stopwatch) staat uit.</li>
+  </ul>
+  </div>

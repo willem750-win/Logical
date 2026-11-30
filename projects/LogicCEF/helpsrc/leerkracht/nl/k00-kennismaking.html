@@ -1,0 +1,95 @@
+<!-- titel: K8055 - Kennismaking: de knopjes en ledjes van het bordje -->
+  <h1>Kennismaking met de K8055</h1>
+  <p class="kop">Velleman K8055 &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>de ingangen, uitgangen en analoge aansluitingen van de K8055 aanwijzen;</li>
+      <li>een schakeling in Logic laten werken met de knopjes en ledjes van het bordje;</li>
+      <li>de waarheidstabel van een poort meten met echte knopjes;</li>
+      <li>uitleggen dat een uitgang van de K8055 als schakelaar naar GND werkt.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 2 tot 5 op het scherm: NIET-, EN- en OF-poort.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Kijk of de jumpers SK5 en SK6 dicht zijn (kaart 0).</li>
+    <li>Steek het bordje in één pc en kijk of bovenaan een groen vakje <b>K8055</b> verschijnt.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Velleman K8055 of VM8055 met USB-kabel</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>EN-poort</i> (K8055-panelen)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Rondleiding op het bordje: 5 digitale ingangen (3 met een drukknopje), 8 uitgangen met een ledje, 2 analoge
+      ingangen met een draaiknopje, 2 analoge uitgangen met een ledje.</td></tr>
+    <tr><td>15 min</td><td>EN-poort testen (stappen 1 tot 3, vraag 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Zelf een OF- en een NIET-poort bouwen (vraag 3 en 4).</td></tr>
+    <tr><td>10 min</td><td>Vraag 5: hoe werkt een uitgang?</td></tr>
+  </table>
+  </div>
+
+  <h2>Een eerste proef</h2>
+  <figure>
+    <img src="../img/k8055-voorbeeld.png" alt="Twee K8055-ingangen INP1 en INP2 aan een EN-poort; de uitgang stuurt K8055-uitgang OUT1">
+    <figcaption>Het paneel <i>EN-poort</i>: INP1 en INP2 samen laten het ledje van OUT1 branden.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in de USB-poort. Bovenaan verschijnt een groen vakje <b>K8055</b>.</li>
+    <li>Open het paneel <i>EN-poort</i> (help &rsaquo; <i>K8055-panelen</i>) en start de simulatie.</li>
+    <li>Druk op de knopjes <b>INP1</b> en <b>INP2</b> op het bordje, apart en samen. Kijk naar het ledje bij <b>OUT1</b>.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Vul de waarheidstabel in door te proberen.</p>
+    <table class="invul">
+      <tr><th>INP1</th><th>INP2</th><th>OUT1</th></tr>
+      <tr><td>0</td><td>0</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>0</td><td>1</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>1</td><td>0</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>1</td><td>1</td><td><span class="antw-in">1</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> Trek de USB-kabel uit terwijl de simulatie loopt. Wat gebeurt er met het vakje bovenaan en met de schakeling?</p>
+    <div class="antw">Het vakje wordt grijs. De schakeling werkt gewoon verder op het scherm: je drukt dan met de muis op de
+      knoppen. Steek je het bordje terug in, dan verbindt het vanzelf.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3. Opdracht.</b> Maak er een OF-poort van: OUT1 brandt met INP1 of INP2. Wat verander je?</p>
+    <div class="antw">Zet een OF-poort in de plaats van de EN-poort en verbind de draden opnieuw.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4. Opdracht.</b> Laat het ledje van <b>OUT2</b> branden zolang <b>INP3</b> <i>niet</i> ingedrukt is. Welke onderdelen zet je
+      erbij? Hoe kies je INP3 en OUT2?</p>
+    <div class="antw">Een K8055-ingang, een NIET-poort en een K8055-uitgang. Met rechtsklik op de ingang kies je INP3, met
+      rechtsklik op de uitgang OUT2.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5.</b> Een uitgang van de K8055 geeft geen spanning, maar verbindt de klem met GND als hij aan staat. Wat heb je dan nodig om
+      er zelf een led op aan te sluiten?</p>
+    <div class="antw">Een eigen plus, bv. de 5V van een Arduino: 5V &rarr; weerstand 220&nbsp;&Omega; &rarr; led &rarr; klem O1, en de
+      GND van de Arduino aan de GND van de K8055. Zie de help, <i>Velleman K8055 &rsaquo; Zelf iets aansluiten</i>.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Vakje blijft grijs:</b> het power-ledje op het bordje brandt niet, of het bordje zit in een USB-hub zonder stroom.</li>
+    <li><b>Ledje reageert niet:</b> de simulatie staat niet aan.</li>
+  </ul>
+  </div>

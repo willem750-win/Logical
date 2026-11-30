@@ -1,0 +1,92 @@
+<!-- titel: K8055 - De analoge uitgang: een dimmer -->
+  <h1>De analoge uitgang: een dimmer</h1>
+  <p class="kop">Velleman K8055 &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen wat een analoge uitgang doet: een spanning van 0 tot 5&nbsp;V maken;</li>
+      <li>met een potentiometer als spanningsdeler een ledje dimmen;</li>
+      <li>een analoge ingang rechtstreeks met een analoge uitgang verbinden.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 33 (de potentiometer); de K8055-les over de analoge ingang.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Niets extra: alles zit op het bordje (de ledjes bij DA1 en DA2).</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Velleman K8055 met USB-kabel</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Dimmer</i> (K8055-panelen)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Herhaling: een potentiometer is een spanningsdeler.</td></tr>
+    <tr><td>15 min</td><td>Proef (stappen 1 tot 3, vragen 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Opdrachten 3 en 4.</td></tr>
+    <tr><td>10 min</td><td>Afronden: vraag 5, waar zie je dimmers?</td></tr>
+  </table>
+  </div>
+
+  <h2>Proef</h2>
+  <figure>
+    <img src="../img/k8055-dimmer.png" alt="Een potentiometer tussen de + en de &minus; rail; de loper gaat naar de K8055-analoge uitgang DA1">
+    <figcaption>Het paneel <i>Dimmer</i>: de potentiometer geeft 0 tot 5&nbsp;V aan de K8055-analoge uitgang DA1.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open het paneel <i>Dimmer</i> (K8055-panelen) en start de simulatie.</li>
+    <li>Schuif de potentiometer op het scherm.</li>
+    <li>Kijk naar het ledje bij <b>DA1</b> op het bordje en naar het getal bij de analoge uitgang.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Vul in.</p>
+    <table class="invul">
+      <tr><th>Potentiometer</th><th>Spanning</th><th>Getal (0 tot 255)</th><th>Ledje DA1</th></tr>
+      <tr><td>0 %</td><td><span class="antw-in">5 V</span></td><td><span class="antw-in">255</span></td><td><span class="antw-in">fel</span></td></tr>
+      <tr><td>25 %</td><td><span class="antw-in">3,75 V</span></td><td><span class="antw-in">191</span></td><td><span class="antw-in">vrij fel</span></td></tr>
+      <tr><td>75 %</td><td><span class="antw-in">1,25 V</span></td><td><span class="antw-in">64</span></td><td><span class="antw-in">zwak</span></td></tr>
+      <tr><td>100 %</td><td><span class="antw-in">0 V</span></td><td><span class="antw-in">0</span></td><td><span class="antw-in">uit</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> Wat is het verschil tussen een analoge uitgang (DA1) en een gewone uitgang (OUT1)?</p>
+    <div class="antw">Een gewone uitgang is aan of uit. Een analoge uitgang kan elke waarde tussen 0 en 5&nbsp;V maken (in 256
+      stapjes), dus ook half.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3. Opdracht.</b> Dim het ledje van <b>DA2</b> in plaats van DA1. Wat verander je?</p>
+    <div class="antw">Rechtsklik op de K8055-analoge uitgang en kies DA2.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>4. Opdracht.</b> Laat het draaiknopje <b>A1</b> van het bordje het ledje van DA1 dimmen, zonder potentiometer op het scherm.
+      Welk onderdeel zet je erbij en hoe verbind je het?</p>
+    <div class="antw">Een K8055-analoge ingang (A1). Verbind zijn + met de + van de analoge uitgang en zijn &minus; met de &minus;. Dan
+      volgt de uitgang de spanning van het knopje.</div>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>5.</b> Noem twee toestellen waarin een dimmer of iets gelijkaardigs zit.</p>
+    <div class="antw">Bv. een dimschakelaar voor lampen, de helderheid van een scherm, het volume van een radio, de snelheid van een
+      ventilator.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Het ledje bij DA1 blijft uit:</b> de simulatie staat niet aan, of de uitgang staat op DA2.</li>
+    <li><b>Leerlingen verwachten dat 25&nbsp;% zwak is:</b> bij deze potentiometer geeft een hoger percentage een lagere spanning.
+      Laat hen dat zelf ontdekken met de tabel.</li>
+  </ul>
+  </div>

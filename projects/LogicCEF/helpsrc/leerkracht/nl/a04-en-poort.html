@@ -1,0 +1,97 @@
+<!-- titel: Les 4 met Arduino - De EN-poort: een tweehandsbediening -->
+  <h1>De EN-poort: een echte tweehandsbediening</h1>
+  <p class="kop">Les 4 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>twee drukknoppen en een led op de Arduino aansluiten;</li>
+      <li>de waarheidstabel van een EN-poort opstellen door te meten;</li>
+      <li>uitleggen waarom een tweehandsbediening veilig is.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>De kennismaking met de Arduino (board verbinden, drukknop en led aansluiten).</li>
+    <li>Les 4 op het scherm (EN-poort), of geef die in het eerste kwartier.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Zoek een filmpje of foto van een tweehandsbediening (pers, papiersnijmachine) om de les te starten.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>Drukknoppen</td><td>2</td></tr>
+    <tr><td>Led en weerstand 220&nbsp;&Omega;</td><td>1 + 1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>6</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 4: EN-poort</i> (Arduino-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>5 min</td><td>Start: een pers of papiersnijmachine werkt alleen als je met twee handen tegelijk drukt. Waarom?</td></tr>
+    <tr><td>15 min</td><td>Aansluiten (stappen 1 tot 3).</td></tr>
+    <tr><td>15 min</td><td>Waarheidstabel meten (vraag 1 en 2).</td></tr>
+    <tr><td>10 min</td><td>Vragen 3 en 4.</td></tr>
+    <tr><td>5 min</td><td>Afronden: andere voorbeelden van EN in het dagelijks leven.</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les04#arduino -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. Sluit de twee drukknoppen en de led aan zoals op het schema: knop A tussen pin 2 en GND, knop B
+      tussen pin 3 en GND, de led met 220&nbsp;&Omega; tussen pin 13 en GND.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 4: EN-poort</i> (Arduino-versie), verbind het board en start de simulatie.</li>
+    <li>Druk op één knop, dan op de andere, dan op beide samen.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Vul de waarheidstabel in door te proberen. 1 = ingedrukt of aan, 0 = niet ingedrukt of uit.</p>
+    <table class="invul">
+      <tr><th>Knop A (pin 2)</th><th>Knop B (pin 3)</th><th>Led (pin 13)</th></tr>
+      <tr><td>0</td><td>0</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>0</td><td>1</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>1</td><td>0</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>1</td><td>1</td><td><span class="antw-in">1</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> Vergelijk met de waarheidstabel in Logic (knop <b>Waarheidstabel</b> in de titelbalk). Klopt ze met jouw tabel?</p>
+    <div class="antw">Ja: de uitgang is alleen 1 als A en B allebei 1 zijn. De Arduino-ingangen en -uitgang tellen mee in de
+      waarheidstabel van Logic.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Waarom is een tweehandsbediening veilig voor de persoon die de machine bedient?</p>
+    <div class="antw">Zolang je met beide handen een knop indrukt, kan geen hand onder het mes of de pers zitten. De machine
+      werkt pas als beide knoppen samen ingedrukt zijn: EN.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4. Opdracht.</b> Een leerling plakt één knop vast met plakband en bedient de machine met één hand. Wat zou je in de
+      schakeling kunnen toevoegen om dat te voorkomen? (Je hoeft het niet te bouwen.)</p>
+    <div class="antw">Bijvoorbeeld: de machine mag alleen starten als beide knoppen <i>kort na elkaar</i> ingedrukt worden, met
+      een stopwatch of teller die meet hoe lang de eerste knop al ingedrukt is. Echte machines doen dat ook. Elk redelijk idee
+      is goed; het gaat om het nadenken over veiligheid.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Een knop werkt altijd:</b> de knop staat met twee pootjes die altijd verbonden zijn; draai hem een kwartslag.</li>
+    <li><b>Beide knoppen doen hetzelfde:</b> twee draadjes in dezelfde pin; pin 2 en pin 3 apart.</li>
+  </ul>
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Zet een NEN-poort in de plaats van de EN-poort. Wat verandert er in de tabel?</li>
+    <li>Ga verder met les 5: dezelfde opstelling met een OF-poort en een zoemer.</li>
+  </ul>
+  </div>

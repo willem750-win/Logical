@@ -1,0 +1,105 @@
+<!-- titel: Les 5 met Arduino - De OF-poort: een deurbel met een echte zoemer -->
+  <h1>De OF-poort: een echte deurbel</h1>
+  <p class="kop">Les 5 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>een actieve zoemer op een uitgang van de Arduino aansluiten;</li>
+      <li>de waarheidstabel van een OF-poort opstellen door te meten;</li>
+      <li>het verschil tussen een EN-poort en een OF-poort uitleggen met een voorbeeld;</li>
+      <li>een actieve en een passieve zoemer uit elkaar houden.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 4 met Arduino (twee drukknoppen aansluiten). De drukknoppen mogen blijven staan: alleen knop B verhuist van pin 3
+      naar pin 4.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Leg de actieve en passieve zoemers apart, of laat de leerlingen ze zelf herkennen (vraag 4).</li>
+    <li>Een klas vol zoemers is luid: spreek af dat er alleen gezoemd wordt tijdens het testen. In Logic zet rechtsklik op
+      de zoemer &rsaquo; <i>Geluid</i> het geluid van de luidsprekers uit; de echte zoemer blijft werken.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>Drukknoppen</td><td>2</td></tr>
+    <tr><td>Actieve zoemer (5&nbsp;V)</td><td>1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>6</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 5: deurbel</i> (Arduino-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>5 min</td><td>Start: een huis met een voordeur en een achterdeur, maar één bel. Welke poort hebben we nodig?</td></tr>
+    <tr><td>15 min</td><td>Zoemer herkennen en aansluiten (stappen 1 tot 3).</td></tr>
+    <tr><td>15 min</td><td>Waarheidstabel meten (vraag 1 en 2).</td></tr>
+    <tr><td>10 min</td><td>Vragen 3 tot 5.</td></tr>
+    <tr><td>5 min</td><td>Afronden: EN of OF? (zie vraag 3)</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les05#arduino -->
+  <ol class="steps">
+    <li>Neem de <b>actieve</b> zoemer: stickertje bovenop, dichte onderkant. Het langste pootje is de +.</li>
+    <li>Trek de USB-kabel uit. Knop A tussen pin 2 en GND, knop B tussen pin 4 en GND. De zoemer: + naar pin 8, het andere
+      pootje naar GND. Een weerstand is niet nodig.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 5: deurbel</i> (Arduino-versie), verbind het board en start de simulatie.
+      Druk op de knoppen.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Vul de waarheidstabel in door te proberen.</p>
+    <table class="invul">
+      <tr><th>Knop A (pin 2)</th><th>Knop B (pin 4)</th><th>Zoemer (pin 8)</th></tr>
+      <tr><td>0</td><td>0</td><td><span class="antw-in">0</span></td></tr>
+      <tr><td>0</td><td>1</td><td><span class="antw-in">1</span></td></tr>
+      <tr><td>1</td><td>0</td><td><span class="antw-in">1</span></td></tr>
+      <tr><td>1</td><td>1</td><td><span class="antw-in">1</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> Wat zoemt er nog behalve de echte zoemer?</p>
+    <div class="antw">De zoemer op het scherm: Logic laat hem ook via de luidsprekers van de computer zoemen.</div>
+  </div>
+  <div class="vraag" data-tabel="1">
+    <p><b>3.</b> EN of OF? Schrijf achter elke situatie welke poort past.</p>
+    <table class="invul">
+      <tr><th>Situatie</th><th>EN of OF?</th></tr>
+      <tr><td>De lift vertrekt als de deur dicht is en er op een knop gedrukt is.</td><td><span class="antw-in">EN</span></td></tr>
+      <tr><td>Het alarm gaat af als een raam of de deur opengaat.</td><td><span class="antw-in">OF</span></td></tr>
+      <tr><td>Het licht in de gang gaat aan met de knop beneden of de knop boven.</td><td><span class="antw-in">OF</span></td></tr>
+      <tr><td>De auto start als de sleutel omgedraaid is en de rem ingedrukt is.</td><td><span class="antw-in">EN</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> In je kit zitten twee zoemers die op elkaar lijken. Hoe herken je de actieve zoemer? Wat gebeurt er als je de
+      passieve gebruikt?</p>
+    <div class="antw">De actieve zoemer heeft een stickertje bovenop en een dichte (zwarte) onderkant; de passieve heeft een
+      groen printje onderaan. De actieve zoemt vanzelf op 5&nbsp;V. De passieve heeft een wisselspanning nodig en maakt hier
+      alleen een tikje bij het aan- en uitzetten.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Er komt een derde deur bij: een knop op pin 7. Wat moet je op het scherm toevoegen?</p>
+    <div class="antw">Een derde Arduino-ingang (rechtsklik &rsaquo; <i>Pin van de Arduino</i> &rsaquo; D7) en een tweede OF-poort:
+      de uitgang van de eerste OF-poort en de nieuwe knop gaan naar de tweede OF-poort, en die stuurt de zoemer en pin 8.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Alleen een tikje:</b> de passieve zoemer is gebruikt.</li>
+    <li><b>Zoemer zwijgt:</b> pootjes omgewisseld (+ naar pin 8), of knop B nog op pin 3 uit les 4.</li>
+  </ul>
+  </div>

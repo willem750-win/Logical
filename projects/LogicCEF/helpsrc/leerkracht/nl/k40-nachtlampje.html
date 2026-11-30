@@ -1,0 +1,86 @@
+<!-- titel: Les 40 met K8055 - Een nachtlampje met een drempel -->
+  <h1>Een nachtlampje met de K8055</h1>
+  <p class="kop">Les 40 &middot; Velleman K8055 &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen dat een poortingang een spanning van minstens 2&nbsp;V als 1 leest en minder als 0: de drempel;</li>
+      <li>met een NIET-poort een lampje laten aangaan als de spanning onder de drempel zakt;</li>
+      <li>de drempel omrekenen naar een getal van 0 tot 255.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 3 (NIET-poort), het eerste deel van les 40 op het scherm (LDR en transistor).</li>
+    <li>De K8055-les over de analoge ingang.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Het draaiknopje A1 speelt de lichtsterkte. Wie verder wil, sluit een echte LDR aan op A1 (zie de handleiding van de K8055).</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Velleman K8055 met USB-kabel</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 40: nachtlampje</i> (K8055-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Herhaling: het nachtlampje op het scherm, met een transistor als drempel (0,7&nbsp;V).</td></tr>
+    <tr><td>15 min</td><td>Proef: de drempel zoeken (stappen 1 tot 3, vragen 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Rekenen en vergelijken (vragen 3 en 4).</td></tr>
+    <tr><td>10 min</td><td>Opdracht 5 en afronden.</td></tr>
+  </table>
+  </div>
+
+  <h2>Proef</h2>
+  <figure>
+    <img src="../img/les40-k8055.png" alt="Een K8055-analoge ingang A1 aan de ingang van een NIET-poort; de uitgang laat K8055-uitgang OUT1 branden">
+    <figcaption>Het knopje A1 is het licht. De spanning gaat naar een NIET-poort, en die stuurt het nachtlampje OUT1.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open het paneel <i>Les 40: nachtlampje</i> (K8055-versie) en start de simulatie.</li>
+    <li>Draai het knopje <b>A1</b> naar rechts: veel licht. Het ledje bij OUT1 is uit.</li>
+    <li>Draai het heel langzaam naar links tot het ledje bij <b>OUT1</b> aangaat. Lees het getal en de spanning af.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-lijnen="2">
+    <p><b>1.</b> Bij welk getal en welke spanning gaat het nachtlampje aan?</p>
+    <div class="antw">Rond 100 van 255, dat is ongeveer 2&nbsp;V.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>2.</b> Leg uit waarom het lampje juist daar aangaat.</p>
+    <div class="antw">Een poortingang leest minstens 2&nbsp;V als een 1 en minder als een 0. Onder 2&nbsp;V (donker) krijgt de NIET-poort
+      een 0, haar uitgang wordt 1 en OUT1 gaat aan.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Reken uit: welk getal van 0 tot 255 hoort precies bij 2&nbsp;V?</p>
+    <div class="antw">2 / 5 &times; 255 = 102.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> In het nachtlampje op het scherm (les 40) zat een transistor. Bij welke spanning op de basis begon die te geleiden?
+      Wat hebben de transistor en de poort gemeen?</p>
+    <div class="antw">Bij ongeveer 0,7&nbsp;V. Beide hebben een <b>drempel</b>: onder de drempel gebeurt er niets, erboven schakelen
+      ze. Bij de poort is de drempel 2&nbsp;V, bij de transistor 0,7&nbsp;V.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Laat bij donker ook een tweede ledje branden, bij <b>OUT2</b>. Wat zet je erbij?</p>
+    <div class="antw">Een tweede K8055-uitgang (rechtsklik &rsaquo; OUT2), aangesloten op de uitgang van dezelfde NIET-poort, zoals
+      de eerste.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Met een echte LDR op A1 reageert het nachtlampje op het licht in de klas: hou je hand boven de LDR.</li>
+    <li>Wil je het omslagpunt verschuiven? Zet een potentiometer tussen de analoge ingang en de poort (zoals in les 41 met Arduino).</li>
+  </ul>
+  </div>

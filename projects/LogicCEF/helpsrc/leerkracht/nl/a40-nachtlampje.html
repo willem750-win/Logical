@@ -1,0 +1,137 @@
+<!-- titel: Les 40 met Arduino - Een nachtlampje met een echte LDR -->
+<!-- bord: arduino -->
+<!-- tijd: 50 minuten -->
+<!-- help: les40.html#arduino -->
+  <h1>Een nachtlampje met een echte LDR</h1>
+  <p class="kop">Les 40 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen dat een LDR een weerstand is die kleiner wordt als er meer licht op valt;</li>
+      <li>een LDR en een weerstand van 10&nbsp;k&Omega; als spanningsdeler aansluiten op pin A0;</li>
+      <li>uitleggen waarom de NIET-poort het lampje aanzet als de spanning onder 2&nbsp;V zakt;</li>
+      <li>met een berekening voorspellen bij welke weerstand van de LDR het lampje aangaat.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 3 (de NIET-poort) en les 29 (de spanningsdeler).</li>
+    <li>Het eerste deel van les 40: het nachtlampje met LDR en transistor op het scherm. Doe dat bij voorkeur in een les vooraf.</li>
+    <li>Een Arduino verbinden met Logic (zie de help, pagina <i>Arduino-board</i>).</li>
+  </ul>
+
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Zet StandardFirmata op elk board (Arduino IDE: <i>Bestand &rsaquo; Voorbeelden &rsaquo; Firmata &rsaquo; StandardFirmata</i>,
+      <i>Uploaden</i>). Dat hoeft maar één keer; het blijft op het board staan.</li>
+    <li>Installeer Logic 1.17.0 of later op de pc's. Logic vraagt bij het openen van het paneel zelf om het niveau
+      <i>Gevorderden</i>.</li>
+    <li>Probeer de opstelling vooraf op één pc: zo weet je welke COM-poort het board krijgt.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno (of kloon) met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>LDR (lichtgevoelige weerstand)</td><td>1</td></tr>
+    <tr><td>Weerstand 10&nbsp;k&Omega; (bruin &ndash; zwart &ndash; oranje)</td><td>1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>3</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 40: nachtlampje</i> (Arduino-versie)</td><td>1</td></tr>
+    <tr><td>Zaklamp of gsm-lampje (niet verplicht)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Herhaling: de LDR en de spanningsdeler op het scherm (les 40, eerste deel). Vraag: wat gebeurt er met de
+      spanning over de LDR als het donker wordt?</td></tr>
+    <tr><td>10 min</td><td>Aansluiten volgens het schema (stappen 1 en 2 op het werkblad). Laat de USB-kabel uit tot alles vastzit.</td></tr>
+    <tr><td>15 min</td><td>Proeven en metingen (stappen 3 tot 5, vragen 1 tot 3).</td></tr>
+    <tr><td>10 min</td><td>Rekenen en de opdracht (vragen 4 tot 6).</td></tr>
+    <tr><td>5 min</td><td>Afronden: waar zie je dit in het echt? (straatlampen, tuinlampjes, automatische koplampen).</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les40#arduino -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. Zet de LDR en de weerstand van 10&nbsp;k&Omega; op het breadboard.</li>
+    <li>Verbind de LDR met <b>5V</b> en met <b>A0</b>, de weerstand met <b>A0</b> en met <b>GND</b>, zoals op het schema.</li>
+    <li>Steek de USB-kabel in. Open in Logic het paneel <i>Les 40: nachtlampje</i> (Arduino-versie), klik op
+      <b>Arduino-board</b>, kies de poort en klik op <b>Verbinden</b>.</li>
+    <li>Start de simulatie. Het blokje <b>UNO A0</b> toont de spanning op A0 en een getal van 0 tot 1023.</li>
+    <li>Hou je hand boven de LDR en kijk naar het ledje <b>L</b> op het board.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-lijnen="2">
+    <p><b>1.</b> Hou je hand boven de LDR. Wordt de weerstand van de LDR groter of kleiner? Hoe zie je dat aan de spanning op A0?</p>
+    <div class="antw">Groter: er valt minder licht op. Over de LDR komt dan meer spanning te staan en op A0 (over de
+      10&nbsp;k&Omega;) minder: de spanning op A0 zakt.</div>
+  </div>
+
+  <div class="vraag" data-tabel="1">
+    <p><b>2.</b> Meet de spanning op A0 en noteer of het ledje L brandt.</p>
+    <table class="invul">
+      <tr><th>Situatie</th><th>Spanning op A0</th><th>Ledje L aan of uit?</th></tr>
+      <tr><td>Gewoon licht in de klas</td><td><span class="antw-in">bv. 3,5 V</span></td><td><span class="antw-in">uit</span></td></tr>
+      <tr><td>Hand boven de LDR</td><td><span class="antw-in">bv. 1,2 V</span></td><td><span class="antw-in">aan</span></td></tr>
+      <tr><td>LDR helemaal afgedekt (vinger)</td><td><span class="antw-in">bv. 0,2 V</span></td><td><span class="antw-in">aan</span></td></tr>
+      <tr><td>Zaklamp op de LDR</td><td><span class="antw-in">bv. 4,6 V</span></td><td><span class="antw-in">uit</span></td></tr>
+    </table>
+    <div class="alleen-lk antw">De spanningen hangen af van de LDR en van het licht in de klas. Wat moet kloppen: hoe meer licht,
+      hoe hoger de spanning, en het ledje brandt alleen onder 2&nbsp;V.</div>
+  </div>
+
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Bij welke spanning op A0 gaat het ledje aan? Waarom juist daar?</p>
+    <div class="antw">Onder 2&nbsp;V. Een ingang van een poort leest minstens 2&nbsp;V als een 1 en minder als een 0. Onder
+      2&nbsp;V krijgt de NIET-poort een 0, haar uitgang wordt 1 en Logic zet pin D13 hoog: het ledje L brandt.</div>
+  </div>
+
+  <div class="vraag" data-lijnen="4">
+    <p><b>4.</b> De spanning op A0 is <span class="formula">U<sub>A0</sub> = 5&nbsp;V &times; 10&nbsp;k&Omega; / (10&nbsp;k&Omega; + R<sub>LDR</sub>)</span>.
+      Bereken U<sub>A0</sub> als de LDR 10&nbsp;k&Omega; heeft (half licht). Brandt het ledje?</p>
+    <div class="antw">U<sub>A0</sub> = 5 &times; 10 / 20 = 2,5&nbsp;V. Dat is meer dan 2&nbsp;V: de poort leest een 1, de NIET-poort
+      geeft een 0 en het ledje is uit.</div>
+  </div>
+
+  <div class="vraag" data-lijnen="4">
+    <p><b>5.</b> Bij welke weerstand van de LDR is U<sub>A0</sub> precies 2&nbsp;V? Is het dan lichter of donkerder dan in vraag 4?</p>
+    <div class="antw">5 &times; 10 / (10 + R) = 2, dus 10 + R = 25 en R = 15&nbsp;k&Omega;. Een grotere weerstand betekent minder
+      licht: het is dan donkerder dan in vraag 4.</div>
+  </div>
+
+  <div class="vraag" data-lijnen="4">
+    <p><b>6. Opdracht.</b> Trek de USB-kabel uit en wissel de LDR en de weerstand van plaats (LDR tussen A0 en GND, weerstand
+      tussen 5V en A0). Probeer opnieuw. Wat doet het lampje nu? Hoe maak je er in Logic weer een nachtlampje van, zonder de
+      draadjes op het breadboard te veranderen?</p>
+    <div class="antw">Het werkt omgekeerd: in het donker wordt de LDR groot en staat er veel spanning op A0, dus brandt het ledje
+      bij licht. Zet in Logic een tweede NIET-poort achter de eerste. Twee keer omkeren geeft weer een nachtlampje.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Spanning op A0 blijft 0 of 5&nbsp;V:</b> een draadje zit niet in de juiste rij van het breadboard, of de LDR zit tussen
+      A0 en GND in plaats van tussen 5V en A0.</li>
+    <li><b>Het ledje reageert nauwelijks:</b> een weerstand van 1&nbsp;k&Omega; (bruin &ndash; zwart &ndash; rood) in plaats van
+      10&nbsp;k&Omega;. Dan zakt de spanning pas onder 2&nbsp;V als het echt donker is.</li>
+    <li><b>Het blokje UNO A0 reageert niet:</b> het board is niet verbonden (bovenaan staat geen <i>Verbonden</i>) of de simulatie
+      staat niet aan.</li>
+    <li><b>Geen poort in de lijst:</b> de USB-kabel is een laadkabel zonder datadraden, of de CH340-driver ontbreekt.</li>
+  </ul>
+
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Sluit een echte rode led met 220&nbsp;&Omega; aan op pin 12 en kies met rechtsklik op <b>UNO D13</b> &rsaquo; <i>Pin van de Arduino</i> pin D12.</li>
+    <li>Vervang de LDR door een potentiometer (loper op A0): zo kan een leerling het omslagpunt precies zoeken.</li>
+    <li>In het echt zit er vaak een potentiometer in plaats van de vaste weerstand, om het omslagpunt bij te regelen. Laat de
+      leerlingen uitleggen waarom dat werkt (verband met vraag 5).</li>
+  </ul>
+  </div>

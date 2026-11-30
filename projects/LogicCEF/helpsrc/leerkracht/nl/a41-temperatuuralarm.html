@@ -1,0 +1,108 @@
+<!-- titel: Les 41 met Arduino - Een temperatuuralarm met een echte NTC -->
+  <h1>Een temperatuuralarm met een echte NTC</h1>
+  <p class="kop">Les 41 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen dat een NTC een weerstand is die kleiner wordt als hij warmer wordt;</li>
+      <li>een NTC en een weerstand van 10&nbsp;k&Omega; als spanningsdeler aansluiten op pin A1;</li>
+      <li>met een potentiometer de alarmtemperatuur instellen, zoals bij een thermostaat;</li>
+      <li>berekenen bij welke spanning op A1 het alarm afgaat.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 40 met Arduino (spanningsdeler op een analoge ingang, drempel van 2&nbsp;V).</li>
+    <li>Les 33 (de potentiometer) en het eerste deel van les 41 op het scherm.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Een NTC van 10&nbsp;k&Omega; (bij 25&nbsp;&deg;C) per groepje. In starterkits heet hij vaak <i>thermistor</i>.</li>
+    <li>Niet verplicht: een kop warm water of een haardroger (op de laagste stand) om de NTC op te warmen. De vingers volstaan
+      meestal.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>NTC 10&nbsp;k&Omega; (thermistor)</td><td>1</td></tr>
+    <tr><td>Weerstand 10&nbsp;k&Omega; (bruin &ndash; zwart &ndash; oranje)</td><td>1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>3</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 41: temperatuuralarm</i> (Arduino-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Herhaling: de NTC op het scherm (les 41, eerste deel). Vergelijk met de LDR van les 40.</td></tr>
+    <tr><td>10 min</td><td>Aansluiten (stappen 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Opwarmen en meten (stappen 3 en 4, vragen 1 tot 3).</td></tr>
+    <tr><td>10 min</td><td>De thermostaat instellen en rekenen (vragen 4 en 5).</td></tr>
+    <tr><td>5 min</td><td>Afronden: koelkast, computerventilator, batterijlader.</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les41#arduino -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. De NTC tussen <b>5V</b> en <b>A1</b>, de weerstand van 10&nbsp;k&Omega; tussen <b>A1</b> en
+      <b>GND</b>.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 41: temperatuuralarm</i> (Arduino-versie), verbind het board en start de
+      simulatie. Het blokje <b>UNO A1</b> toont de spanning op A1.</li>
+    <li>Hou de NTC tussen je vingers en kijk naar de spanning, het ledje <b>L</b> en de zoemer.</li>
+    <li>Laat de NTC los en wacht tot het alarm stopt.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Meet de spanning op A1.</p>
+    <table class="invul">
+      <tr><th>Situatie</th><th>Spanning op A1</th><th>Alarm aan of uit?</th></tr>
+      <tr><td>NTC in de lucht</td><td><span class="antw-in">ongeveer 2,5 V</span></td><td><span class="antw-in">uit</span></td></tr>
+      <tr><td>NTC 30 seconden tussen je vingers</td><td><span class="antw-in">bv. 2,9 V</span></td><td><span class="antw-in">aan</span></td></tr>
+    </table>
+    <div class="alleen-lk antw">Bij 25&nbsp;&deg;C hebben de NTC en de weerstand allebei 10&nbsp;k&Omega;, dus staat er de helft van
+      5&nbsp;V op A1. De andere waarden hangen af van hoe warm de vingers zijn.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>2.</b> De NTC wordt warm. Wordt zijn weerstand groter of kleiner? Waarom stijgt de spanning op A1?</p>
+    <div class="antw">Kleiner. Over de NTC staat dan minder spanning, dus over de weerstand van 10&nbsp;k&Omega; (dat is A1) meer.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Vergelijk met het nachtlampje van les 40. Daar zat de LDR ook tussen 5V en de pin. Waarom is er hier geen
+      NIET-poort nodig?</p>
+    <div class="antw">Bij het nachtlampje moest het lampje aan bij een <i>lage</i> spanning (donker), dus keerde de NIET-poort om.
+      Hier moet het alarm aan bij een <i>hoge</i> spanning (warm): de poort mag gewoon doorgeven.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>4.</b> De potentiometer staat op 25&nbsp;%: de loper geeft dan 75&nbsp;% van de spanning op A1 door naar de OF-poort.
+      Vanaf welke spanning op A1 gaat het alarm af?</p>
+    <div class="antw">De poort heeft 2&nbsp;V nodig: 0,75 &times; U<sub>A1</sub> = 2&nbsp;V, dus U<sub>A1</sub> = 2,67&nbsp;V. Dat is
+      ongeveer 28&nbsp;&deg;C: net boven kamertemperatuur, je vingers zijn warm genoeg.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Schuif de potentiometer naar een hoger percentage. Gaat het alarm nu vroeger of later af? Probeer het
+      met je vingers.</p>
+    <div class="antw">Later. Bij een hoger percentage geeft de loper een kleiner deel van de spanning door, dus moet de NTC warmer
+      worden voor de poort 2&nbsp;V krijgt. Zo stel je de alarmtemperatuur hoger in, zoals bij een thermostaat.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Spanning op A1 daalt bij opwarmen:</b> NTC en weerstand omgewisseld.</li>
+    <li><b>Spanning staat vast op 0&nbsp;V:</b> de NTC zit op A0 in plaats van A1. Of kies met rechtsklik op <b>UNO A1</b> de pin A0.</li>
+    <li><b>Alarm gaat niet af:</b> vingers te koud, of potentiometer te hoog. Zet hem op 10&nbsp;% om te testen.</li>
+  </ul>
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Zet een echte actieve zoemer op een vrije pin met een tweede Arduino-uitgang, aan de uitgang van de OF-poort.</li>
+    <li>Gebruik de vrije ingang van de OF-poort voor een tweede alarm, bv. een drukknop op pin 2 als noodknop.</li>
+  </ul>
+  </div>

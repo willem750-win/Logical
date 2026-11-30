@@ -105,6 +105,14 @@ try {
     Copy-Item $pdf.FullName (Join-Path $OutDir ($pdf.Name -replace '^Logic-help-', "Logic-$Version-help-"))
   }
 
+  # Lesmateriaal voor de leerkracht (handleiding en werkbladen, voorlopig alleen nl):
+  # help\Logic-leerkracht-nl.pdf en help\Logic-werkbladen-nl.pdf, ook los naast de zip
+  & powershell -ExecutionPolicy Bypass -File (Join-Path $proj 'helpsrc\make-leerkracht.ps1') -Out (Join-Path $stage 'help') -Version $Version
+  if ($LASTEXITCODE -ne 0) { throw "make-leerkracht.ps1 faalde ($LASTEXITCODE)" }
+  foreach ($pdf in Get-ChildItem (Join-Path $stage 'help') -Filter 'Logic-*.pdf' | Where-Object { $_.Name -match '^Logic-(leerkracht|werkbladen)-' }) {
+    Copy-Item $pdf.FullName (Join-Path $OutDir ($pdf.Name -replace '^Logic-', "Logic-$Version-"))
+  }
+
   Remove-Item (Join-Path $stage 'ini\comboColor.ini') -ErrorAction SilentlyContinue
   Get-ChildItem $stage -Recurse -Include *.bak, *.log | Remove-Item -Force
 

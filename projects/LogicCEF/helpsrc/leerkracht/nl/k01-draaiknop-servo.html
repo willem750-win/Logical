@@ -1,0 +1,88 @@
+<!-- titel: K8055 - De analoge ingang: een draaiknop stuurt een servo -->
+  <h1>De analoge ingang: een draaiknop stuurt een servo</h1>
+  <p class="kop">Velleman K8055 &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen wat een analoge ingang meet: een spanning van 0 tot 5&nbsp;V in 256 stapjes;</li>
+      <li>een getal van 0 tot 255 omrekenen naar een spanning en omgekeerd;</li>
+      <li>met de draaiknop de hoek van een servo kiezen.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>De kennismaking met de K8055; les 44 op het scherm (de servomotor).</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Niet verplicht: een Arduino met een servo op pin 9 per groepje. Dan draait ook een echte servo mee (de K8055 en een
+      Arduino mogen samen).</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Velleman K8055 met USB-kabel</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Draaiknop stuurt servo</i> (K8055-panelen)</td><td>1</td></tr>
+    <tr><td>Niet verplicht: Arduino met servo op pin 9</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Klassikaal: digitaal (0 of 1) tegenover analoog (alles tussen 0 en 5&nbsp;V).</td></tr>
+    <tr><td>15 min</td><td>Proef en metingen (stappen 1 tot 3, vragen 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Rekenen (vragen 3 en 4).</td></tr>
+    <tr><td>10 min</td><td>Opdracht 5 en afronden.</td></tr>
+  </table>
+  </div>
+
+  <h2>Proef</h2>
+  <figure>
+    <img src="../img/k8055-servo.png" alt="Een K8055-analoge ingang A1 aan de ingang S van een servomotor">
+    <figcaption>Het paneel <i>Draaiknop stuurt servo</i>: de spanning van het knopje A1 gaat naar S van de servo.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open het paneel <i>Draaiknop stuurt servo</i> en start de simulatie.</li>
+    <li>Draai aan het knopje <b>A1</b> op het bordje. Kijk naar de spanning, het getal en de servo op het scherm.</li>
+    <li>Draai het knopje helemaal links en helemaal rechts.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Meet en vul in.</p>
+    <table class="invul">
+      <tr><th>Knopje A1</th><th>Getal (0 tot 255)</th><th>Spanning</th><th>Hoek van de servo</th></tr>
+      <tr><td>helemaal links</td><td><span class="antw-in">0</span></td><td><span class="antw-in">0 V</span></td><td><span class="antw-in">0&deg;</span></td></tr>
+      <tr><td>ongeveer in het midden</td><td><span class="antw-in">bv. 128</span></td><td><span class="antw-in">bv. 2,5 V</span></td><td><span class="antw-in">bv. 90&deg;</span></td></tr>
+      <tr><td>helemaal rechts</td><td><span class="antw-in">255</span></td><td><span class="antw-in">5 V</span></td><td><span class="antw-in">180&deg;</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> Waarom gaat het getal tot 255 en niet tot 100 of 1000?</p>
+    <div class="antw">De K8055 meet in 256 stapjes (8 bit): 0 tot 255. Een Arduino meet in 1024 stapjes (10 bit): 0 tot 1023.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Hoeveel volt is één stapje? Welke spanning hoort bij het getal 104?</p>
+    <div class="antw">5&nbsp;V / 255 &asymp; 0,0196&nbsp;V, ongeveer 20&nbsp;mV per stapje. 104 &times; 5 / 255 &asymp; 2,04&nbsp;V.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> Bij welk getal staat de servo op 45&deg;?</p>
+    <div class="antw">45&deg; is een kwart van 180&deg;, dus een kwart van 5&nbsp;V: 1,25&nbsp;V. Dat is 1,25 / 5 &times; 255 &asymp; 64.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Gebruik het knopje <b>A2</b> in plaats van A1. Wat verander je?</p>
+    <div class="antw">Rechtsklik op de K8055-analoge ingang en kies A2.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Met een Arduino en een servo op pin 9: verbind ook het Arduino-board. De servo op het scherm is al gekoppeld aan D9, dus het knopje van de K8055 draait dan een echte servo.</li>
+    <li>Een LDR of NTC op A1 aansluiten in plaats van het knopje: zie de handleiding van de K8055 voor de jumpers.</li>
+  </ul>
+  </div>

@@ -1,0 +1,103 @@
+<!-- titel: Les 21 met Arduino - Een verkeerslicht met voetgangersknop -->
+  <h1>Een echt verkeerslicht met voetgangersknop</h1>
+  <p class="kop">Les 21 &middot; Arduino &middot; 2 &times; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>vijf leds met elk een eigen weerstand en een drukknop op de Arduino aansluiten;</li>
+      <li>het programma van een verkeerslicht in LogicRun lezen: welke stap, welke lichten, hoe lang;</li>
+      <li>een stap in LogicRun aanpassen (tijd, lichten) en het resultaat op de echte leds controleren;</li>
+      <li>uitleggen waarom er tussen twee groene fasen altijd een tijd alles rood is.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 19 tot 21 op het scherm: LogicRun, stappen, wachten op een ingang. Geef les 21 op het scherm in het eerste lesuur
+      als dat nog niet gebeurd is.</li>
+    <li>De kennismaking met de Arduino.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Vijf leds per groepje in de juiste kleuren (2 rood, 1 oranje of geel, 2 groen), elk met een weerstand van 220&nbsp;&Omega;.</li>
+    <li>Het bedraden is het meeste werk: reken op 20 minuten. Wie snel klaar is, helpt een ander groepje.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>Leds: 2 rood, 1 oranje (of geel), 2 groen</td><td>5</td></tr>
+    <tr><td>Weerstanden 220&nbsp;&Omega;</td><td>5</td></tr>
+    <tr><td>Drukknop</td><td>1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>8</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 21: verkeerslicht</i> (Arduino-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>Les 1</td><td>Les 21 op het scherm (help), daarna starten met bedraden (stap 1).</td></tr>
+    <tr><td>Les 2, 15 min</td><td>Bedraden afwerken en testen (stappen 2 en 3).</td></tr>
+    <tr><td>Les 2, 15 min</td><td>Het programma lezen (vraag 1 en 2).</td></tr>
+    <tr><td>Les 2, 15 min</td><td>Het programma aanpassen (vraag 3 en 4).</td></tr>
+    <tr><td>Les 2, 5 min</td><td>Afronden: vraag 5, veiligheid bij een echt kruispunt.</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: les21#arduino -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. Zet de leds met hun weerstand op pin 12 (rood), 11 (oranje), 10 (groen) voor de auto's en
+      pin 9 (rood), 8 (groen) voor de voetgangers. Zet alle korte pootjes op de lange blauwe rij en verbind die rij met GND.
+      De drukknop tussen pin 2 en GND.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 21: verkeerslicht</i> (Arduino-versie), verbind het board en start de
+      simulatie. Zet de schakelaar op het scherm aan.</li>
+    <li>Druk op de echte knop en volg de leds.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Dubbelklik op het LogicRun-blok en lees het programma. Vul in welke leds branden.</p>
+    <table class="invul">
+      <tr><th>Stap</th><th>Auto's</th><th>Voetgangers</th><th>Hoe lang?</th></tr>
+      <tr><td>1</td><td><span class="antw-in">groen</span></td><td><span class="antw-in">rood</span></td><td><span class="antw-in">tot de knop ingedrukt wordt</span></td></tr>
+      <tr><td>2</td><td><span class="antw-in">oranje</span></td><td><span class="antw-in">rood</span></td><td><span class="antw-in">3 s</span></td></tr>
+      <tr><td>3</td><td><span class="antw-in">rood</span></td><td><span class="antw-in">rood</span></td><td><span class="antw-in">1 s</span></td></tr>
+      <tr><td>4</td><td><span class="antw-in">rood</span></td><td><span class="antw-in">groen</span></td><td><span class="antw-in">8 s</span></td></tr>
+      <tr><td>5</td><td><span class="antw-in">rood</span></td><td><span class="antw-in">rood</span></td><td><span class="antw-in">2 s</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>2.</b> De tijd van een stap staat in LogicRun als een aantal keer 500&nbsp;ms. Welk getal staat bij stap 4?</p>
+    <div class="antw">16, want 16 &times; 500&nbsp;ms = 8 seconden.</div>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>3. Opdracht.</b> Geef de voetgangers 12 seconden groen. Wat verander je? Controleer met de echte leds.</p>
+    <div class="antw">Bij stap 4 de tijd op 24 zetten: 24 &times; 500&nbsp;ms = 12 seconden.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>4. Opdracht.</b> Laat het groene mannetje 3 keer knipperen voor het rood wordt. Beschrijf welke stappen je toevoegt.</p>
+    <div class="antw">Maak stap 4 korter (bv. 10) en voeg zes stappen van 1 &times; 500&nbsp;ms toe die afwisselend rood voor de
+      auto's met groen mannetje (UIT0 + UIT4) en alleen rood voor de auto's (UIT0) aanzetten. Daarna volgt de stap met alles
+      rood.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5.</b> Waarom staan in stap 3 en 5 alle lichten op rood?</p>
+    <div class="antw">Zodat het kruispunt leeg is voor de andere groep groen krijgt: een auto die nog net door oranje reed, of
+      een voetganger die nog oversteekt, wordt niet geraakt. Zet je groen voor auto's en voetgangers samen aan, dan toont Logic
+      GEVAAR.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>Een led brandt nooit:</b> verkeerd om, of het korte pootje zit niet op de GND-rij.</li>
+    <li><b>De kleuren kloppen niet:</b> leds op de verkeerde pin. Laat leerlingen pin per pin nakijken met het schema.</li>
+    <li><b>Er gebeurt niets bij de knop:</b> de schakelaar op het scherm (DIN1) staat uit.</li>
+  </ul>
+  </div>

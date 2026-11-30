@@ -1,0 +1,108 @@
+<!-- titel: Arduino - Kennismaking: een echte knop en een echte led -->
+  <h1>Kennismaking met de Arduino</h1>
+  <p class="kop">Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>een Arduino met Logic verbinden en de simulatie starten;</li>
+      <li>een drukknop op een ingang en een led met weerstand op een uitgang aansluiten;</li>
+      <li>uitleggen wat een ingang en een uitgang van het board doen;</li>
+      <li>met de NIET-poort voorspellen wanneer de led brandt.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 1 tot 3: schakelaar, drukknop, lamp en de NIET-poort op het scherm.</li>
+    <li>Geen voorkennis over de Arduino nodig.</li>
+  </ul>
+
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>StandardFirmata op elk board (zie de inleiding).</li>
+    <li>Probeer het paneel <i>NIET-poort</i> (help &rsaquo; <i>Arduino-panelen</i>) vooraf op één pc.</li>
+    <li>Toon bij de start één board met de klas: waar zitten pin 2, pin 13, GND en het ledje L?</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>Drukknop</td><td>1</td></tr>
+    <tr><td>Led (rood) en weerstand 220&nbsp;&Omega; (rood &ndash; rood &ndash; bruin)</td><td>1 + 1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>4</td></tr>
+    <tr><td>Pc met Logic, paneel <i>NIET-poort</i> (Arduino-panelen)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Klassikaal: wat is een Arduino? Een ingang luistert (is de knop ingedrukt?), een uitgang doet iets (led aan).
+      Logic beslist met de schakeling op het scherm wat de uitgang doet.</td></tr>
+    <tr><td>10 min</td><td>Proef zonder onderdelen (stappen 1 tot 3): alleen het ledje L en een draadje.</td></tr>
+    <tr><td>15 min</td><td>Drukknop en led aansluiten (stappen 4 tot 6), vragen 1 tot 3.</td></tr>
+    <tr><td>10 min</td><td>Vragen 4 en 5: een andere pin en een andere poort.</td></tr>
+    <tr><td>5 min</td><td>Afronden: waar zit een ingang en uitgang in een toestel thuis? (wasmachine, lift, deurbel)</td></tr>
+  </table>
+  </div>
+
+  <h2>Een proef zonder onderdelen</h2>
+  <ol class="steps">
+    <li>Steek het board in de USB-poort. Open het paneel <i>NIET-poort</i>. Klik bovenaan op <b>Arduino-board</b>, kies de poort
+      en klik op <b>Verbinden</b>. Na twee seconden staat er <i>Verbonden</i>.</li>
+    <li>Start de simulatie. Kijk naar het ledje <b>L</b> op het board.</li>
+    <li>Steek een draadje met het ene eind in pin <b>2</b> en het andere in <b>GND</b>. Kijk naar het ledje L en naar het scherm.</li>
+  </ol>
+
+  <h2>Een echte knop en een echte led</h2>
+  <!-- schema: board#aansluiten -->
+  <ol class="steps" start="4">
+    <li>Trek de USB-kabel uit. Zet de drukknop tussen pin 2 en GND. Zet de led met de weerstand tussen pin 13 en GND: het lange
+      pootje van de led naar de weerstand, het korte naar GND.</li>
+    <li>Steek de kabel terug in, verbind het board opnieuw en start de simulatie.</li>
+    <li>Druk op de knop en laat los. Kijk naar de led, het ledje L en het scherm.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-lijnen="2">
+    <p><b>1.</b> Het ledje L brandt al voor je iets doet. Waarom?</p>
+    <div class="antw">De knop is niet ingedrukt: de ingang is 0. De NIET-poort keert dat om en geeft een 1, dus zet Logic pin 13
+      hoog en brandt het ledje.</div>
+  </div>
+  <div class="vraag" data-tabel="1">
+    <p><b>2.</b> Vul de tabel in.</p>
+    <table class="invul">
+      <tr><th>Knop</th><th>Ingang (0 of 1)</th><th>Uitgang (0 of 1)</th><th>Led aan of uit?</th></tr>
+      <tr><td>niet ingedrukt</td><td><span class="antw-in">0</span></td><td><span class="antw-in">1</span></td><td><span class="antw-in">aan</span></td></tr>
+      <tr><td>ingedrukt</td><td><span class="antw-in">1</span></td><td><span class="antw-in">0</span></td><td><span class="antw-in">uit</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>3.</b> Waarom staat er een weerstand van 220&nbsp;&Omega; voor de led?</p>
+    <div class="antw">Om de stroom te beperken. Zonder weerstand loopt er te veel stroom door de led en de pin: de led of het board
+      kan stuk gaan. Met 220&nbsp;&Omega; loopt er ongeveer 13&nbsp;mA.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> Zet de led op pin 12. Wat moet je in Logic veranderen zodat ze weer werkt?</p>
+    <div class="antw">Rechtsklik op het onderdeel <b>UNO D13</b> (de Arduino-uitgang) &rsaquo; <i>Pin van de Arduino</i> &rsaquo; D12.
+      Het ledje L op het board blijft dan uit, want dat zit vast op pin 13.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Laat de led alleen branden als je de knop <b>wel</b> indrukt. Wat verander je op het scherm?</p>
+    <div class="antw">Zet een tweede NIET-poort achter de eerste. Twee keer omkeren: de led volgt nu de knop.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>De drukknop doet niets:</b> een drukknop met vier pootjes heeft twee paren die altijd verbonden zijn. Zet de knop
+      over de gleuf in het midden van het breadboard en gebruik twee pootjes schuin tegenover elkaar.</li>
+    <li><b>De led brandt nooit:</b> ze staat verkeerd om (lang pootje naar de weerstand), of ze zit niet in dezelfde rij als de
+      weerstand.</li>
+    <li><b>Draadje in pin 2 doet niets:</b> de simulatie staat niet aan, of het board is niet verbonden.</li>
+  </ul>
+  </div>

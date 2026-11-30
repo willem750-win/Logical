@@ -174,6 +174,20 @@ for L in nl en fr de; do
     "https://github.com/willem750-win/Logical/releases/download/v$VERSION/Logic-$VERSION-help-$L.pdf" \
     || { rm -f "$PDF"; echo "LET OP: Logic-$VERSION-help-$L.pdf niet gevonden op GitHub; PDF ontbreekt."; }
 done
+# Lesmateriaal voor de leerkracht (handleiding en werkbladen, voorlopig alleen nl),
+# op dezelfde manier: uit Resultaat/help of van de GitHub-release.
+for D in leerkracht-nl werkbladen-nl; do
+  PDF="$DST/help/Logic-$D.pdf"
+  [ -f "$PDF" ] && continue
+  if [ -f "$SRC/help/Logic-$VERSION-$D.pdf" ]; then
+    cp "$SRC/help/Logic-$VERSION-$D.pdf" "$PDF"
+    echo "PDF uit Resultaat/help: Logic-$VERSION-$D.pdf"
+    continue
+  fi
+  curl -fsSL -o "$PDF" \
+    "https://github.com/willem750-win/Logical/releases/download/v$VERSION/Logic-$VERSION-$D.pdf" \
+    || { rm -f "$PDF"; echo "LET OP: Logic-$VERSION-$D.pdf niet gevonden op GitHub; PDF ontbreekt."; }
+done
 find "$DST" \( -name '*.bak' -o -name '*.log' \) -exec rm -f {} +
 cp "$REPO/LICENSE" "$REPO/README.md" "$DST/"
 

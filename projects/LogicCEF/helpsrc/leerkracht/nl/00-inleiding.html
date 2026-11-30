@@ -1,0 +1,93 @@
+<!-- titel: Inleiding: werken met echte hardware -->
+<!-- geen-werkblad -->
+  <h1>Werken met echte hardware</h1>
+  <p class="lead">In deze lessen bouwen leerlingen een schakeling op het scherm in Logic en laten ze die werken met echte
+  knoppen, leds, een zoemer, een servo en sensoren. Logic praat via USB met een <b>Arduino Uno</b> of een <b>Velleman
+  K8055</b>. Er wordt niet geprogrammeerd: de schakeling in Logic <i>is</i> het programma.</p>
+
+  <h2>Overzicht van de lessen</h2>
+  <table>
+    <tr><th>Les</th><th>Bord</th><th>Wat leren ze?</th><th>Tijd</th></tr>
+    <tr><td>Kennismaking</td><td>Arduino</td><td>Board verbinden, ingang en uitgang, NIET-poort</td><td>50 min</td></tr>
+    <tr><td>Les 4</td><td>Arduino</td><td>EN-poort: tweehandsbediening</td><td>50 min</td></tr>
+    <tr><td>Les 5</td><td>Arduino</td><td>OF-poort: deurbel met een echte zoemer</td><td>50 min</td></tr>
+    <tr><td>Les 21</td><td>Arduino</td><td>LogicRun: verkeerslicht met voetgangersknop</td><td>2 &times; 50 min</td></tr>
+    <tr><td>Les 22</td><td>Arduino</td><td>Stopwatch en NIET-poort: slagboom met een servo</td><td>50 min</td></tr>
+    <tr><td>Les 40</td><td>Arduino</td><td>LDR en spanningsdeler: nachtlampje</td><td>50 min</td></tr>
+    <tr><td>Les 41</td><td>Arduino</td><td>NTC en drempel: temperatuuralarm</td><td>50 min</td></tr>
+    <tr><td>Les 44</td><td>Arduino</td><td>Servomotor: een spanning kiest de hoek</td><td>50 min</td></tr>
+    <tr><td>Dimmer</td><td>Arduino</td><td>PWM: een led feller en zwakker</td><td>50 min</td></tr>
+    <tr><td>Kennismaking</td><td>K8055</td><td>Bordje verbinden, EN-poort met de knopjes</td><td>50 min</td></tr>
+    <tr><td>Draaiknop en servo</td><td>K8055</td><td>Analoge ingang: 0 tot 255</td><td>50 min</td></tr>
+    <tr><td>Dimmer</td><td>K8055</td><td>Analoge uitgang</td><td>50 min</td></tr>
+    <tr><td>Les 40</td><td>K8055</td><td>Nachtlampje met een drempel van 2&nbsp;V</td><td>50 min</td></tr>
+    <tr><td>Les 41</td><td>K8055</td><td>Temperatuuralarm met een transistor</td><td>50 min</td></tr>
+  </table>
+  <p>Begin met de kennismaking van het bord dat je hebt. Daarna mag je de lessen in een andere volgorde geven. Elke les
+  heeft een werkblad voor de leerling (zie <i>Logic-werkbladen-nl.pdf</i>); in deze handleiding staan ook de oplossingen.
+  Wat de leerlingen op het scherm doen, staat uitgebreider in de help van Logic bij de les met hetzelfde nummer.</p>
+
+  <h2>Wat heb je nodig voor de hele klas?</h2>
+  <p>Werk in groepjes van twee: één bord per groepje is genoeg.</p>
+  <table>
+    <tr><th>Per groepje</th><th>Voor</th></tr>
+    <tr><td>Arduino Uno (of goedkope kloon) met USB-kabel</td><td>alle Arduino-lessen</td></tr>
+    <tr><td>Breadboard en 10 verbindingsdraadjes (man-man)</td><td>alle Arduino-lessen</td></tr>
+    <tr><td>2 drukknoppen (4 pootjes)</td><td>kennismaking, les 4, 5, 21, 22</td></tr>
+    <tr><td>5 leds (2 rood, 1 oranje of geel, 2 groen) en 5 weerstanden van 220&nbsp;&Omega;</td><td>les 4, 21, dimmer</td></tr>
+    <tr><td>Actieve zoemer (5&nbsp;V)</td><td>les 5, 41</td></tr>
+    <tr><td>Servo SG90</td><td>les 22, 44, K8055 draaiknop</td></tr>
+    <tr><td>LDR, NTC 10&nbsp;k&Omega; en 2 weerstanden van 10&nbsp;k&Omega;</td><td>les 40, 41</td></tr>
+    <tr><td>Velleman K8055 of VM8055 met USB-kabel (niet verplicht)</td><td>de K8055-lessen</td></tr>
+  </table>
+  <div class="tip">Een <b>Arduino-starterkit</b> (ongeveer 30 tot 50 euro) bevat bijna alles: board, breadboard, draadjes,
+  drukknoppen, leds, weerstanden, actieve en passieve zoemer, LDR, NTC en een servo. Let op dat de kit een <b>actieve</b>
+  zoemer heeft (stickertje bovenop, dichte onderkant).</div>
+
+  <h2>De Arduino's klaarzetten (één keer)</h2>
+  <ol class="steps">
+    <li>Installeer de gratis Arduino IDE op een pc (arduino.cc).</li>
+    <li>Sluit een board aan en kies <i>Hulpmiddelen &rsaquo; Board &rsaquo; Arduino Uno</i> en de juiste poort.</li>
+    <li>Open <i>Bestand &rsaquo; Voorbeelden &rsaquo; Firmata &rsaquo; StandardFirmata</i> en klik op <i>Uploaden</i>.</li>
+    <li>Herhaal voor elk board. StandardFirmata blijft op het board staan, ook zonder stroom. Op de pc's van de leerlingen
+      is de Arduino IDE daarna niet nodig.</li>
+  </ol>
+  <p>Goedkope klonen hebben vaak een <b>CH340</b>-chip voor de USB. Windows 10 en 11 installeren de driver meestal zelf. Zie je
+  geen poort in Logic, installeer dan de CH340-driver. Een USB-kabel die alleen oplaadt (zonder datadraden) werkt niet: dat
+  is een vaak vergeten oorzaak.</p>
+
+  <h2>De K8055 klaarzetten</h2>
+  <p>Er is niets te installeren: steek het bordje in en Logic vindt het binnen twee seconden (groen vakje <b>K8055</b> bovenaan).
+  Laat de jumpers SK5 en SK6 dicht (kaart 0). Onder Linux is één regel nodig, zie de help, pagina <i>Velleman K8055</i>.</p>
+
+  <h2>De pc's</h2>
+  <ul>
+    <li>Installeer Logic 1.17.0 of later. Onder Windows kan dat zonder beheerdersrechten (per gebruiker).</li>
+    <li>De hardware-onderdelen staan in het niveau <b>Gevorderden</b>. Open je een hardware-paneel, dan vraagt Logic zelf om dat
+      niveau; leerlingen hoeven niets in te stellen.</li>
+    <li>Alle panelen vind je in de help onder <i>Echte hardware &rsaquo; Arduino-panelen</i> en <i>K8055-panelen</i>, met een
+      knop <b>Open</b>.</li>
+    <li>Onder Linux moet de gebruiker lid zijn van de groep <code>dialout</code> om de Arduino te gebruiken.</li>
+  </ul>
+
+  <h2>Veiligheid en zorg voor het materiaal</h2>
+  <ul>
+    <li>Laat leerlingen altijd <b>eerst de USB-kabel uittrekken</b> voor ze draadjes verplaatsen.</li>
+    <li>Een pin van de Arduino geeft hoogstens ongeveer 20&nbsp;mA: een led altijd met een weerstand. Een lamp, motor of relais
+      gaat via een transistor of relaismodule (les 42).</li>
+    <li>Een uitgang van de K8055 mag hoogstens 100&nbsp;mA schakelen.</li>
+    <li>Nooit 230&nbsp;V aansluiten. Alles in deze lessen werkt op 5&nbsp;V van de USB-poort.</li>
+    <li>Een led die verkeerd om staat, brandt niet, maar gaat niet kapot. Kortsluiting tussen 5V en GND kan de USB-poort
+      laten uitvallen: dan het board uittrekken en de draadjes nakijken.</li>
+  </ul>
+
+  <h2>Als het niet lukt</h2>
+  <table>
+    <tr><th>Probleem</th><th>Oplossing</th></tr>
+    <tr><td>Geen poort in de lijst</td><td>Board opnieuw insteken, <i>Zoek poorten</i>; een andere USB-kabel; CH340-driver.</td></tr>
+    <tr><td>Kan de poort niet openen</td><td>De Arduino IDE of de seriële monitor staat nog open: sluiten.</td></tr>
+    <tr><td>Board antwoordt niet</td><td>StandardFirmata opnieuw uploaden.</td></tr>
+    <tr><td>Niets beweegt op het bord</td><td>Is de simulatie gestart? Staat bovenaan <i>Verbonden</i>?</td></tr>
+    <tr><td>Verkeerde pin</td><td>Rechtsklik op het onderdeel &rsaquo; <i>Pin van de Arduino</i>.</td></tr>
+    <tr><td>K8055-vakje blijft grijs</td><td>Brandt het power-ledje op het bordje? Opnieuw insteken.</td></tr>
+  </table>

@@ -1,0 +1,101 @@
+<!-- titel: Arduino - Een dimmer met PWM -->
+  <h1>Een dimmer met PWM</h1>
+  <p class="kop">Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen dat een Arduino-pin alleen aan of uit kan, en hoe PWM toch een led kan dimmen;</li>
+      <li>een led met weerstand op een PWM-pin (~) aansluiten;</li>
+      <li>een spanning van 0 tot 5&nbsp;V omrekenen naar een getal van 0 tot 255.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 33 (de potentiometer) en de kennismaking met de Arduino.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Het paneel <i>Dimmer</i> staat in de help bij <i>Arduino-panelen</i>.</li>
+    <li>Niet verplicht: een gsm met slow-motion-camera. Film de led bij een lage stand: dan zie je hem knipperen.</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Breadboard</td><td>1</td></tr>
+    <tr><td>Led en weerstand 220&nbsp;&Omega;</td><td>1 + 1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>2</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Dimmer</i> (Arduino-panelen)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Klassikaal: een pin is aan (5&nbsp;V) of uit (0&nbsp;V). Hoe kan een led dan half branden? Laat leerlingen
+      raden, en toon dan het idee van PWM: heel snel aan en uit.</td></tr>
+    <tr><td>10 min</td><td>Aansluiten en testen (stappen 1 tot 3).</td></tr>
+    <tr><td>20 min</td><td>Vragen 1 tot 4.</td></tr>
+    <tr><td>10 min</td><td>Opdracht 5 en afronden: waar zie je PWM? (led-lampen met dimmer, snelheid van een motor, schermhelderheid)</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <figure>
+    <img src="../img/arduino-dimmer.png" alt="Een potentiometer tussen de + en de &minus; rail; de loper gaat naar de Arduino-PWM-uitgang op pin 10">
+    <figcaption>Het paneel <i>Dimmer</i>: de potentiometer geeft 0 tot 5&nbsp;V, de Arduino-PWM-uitgang stuurt dat als PWM naar
+    pin ~10.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. Zet de led met de weerstand van 220&nbsp;&Omega; tussen pin <b>~10</b> en <b>GND</b>: van pin 10
+      door de weerstand naar het lange pootje, het korte pootje naar GND.</li>
+    <li>Steek de kabel in, open het paneel <i>Dimmer</i>, verbind het board en start de simulatie.</li>
+    <li>Schuif de potentiometer en kijk naar de led.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-lijnen="3">
+    <p><b>1.</b> Een pin van de Arduino kan alleen 0&nbsp;V of 5&nbsp;V geven. Hoe kan de led dan zwakker branden?</p>
+    <div class="antw">De pin schakelt heel snel aan en uit (ongeveer 500 keer per seconde): PWM. Hoe langer hij in elke periode aan
+      staat, hoe feller de led lijkt. Je oog ziet het knipperen niet, alleen een gemiddelde.</div>
+  </div>
+  <div class="vraag" data-tabel="1">
+    <p><b>2.</b> De PWM-uitgang zet de spanning om naar een getal van 0 tot 255. Vul in.</p>
+    <table class="invul">
+      <tr><th>Spanning</th><th>Getal (0 tot 255)</th><th>Hoeveel van de tijd is de pin aan?</th></tr>
+      <tr><td>0 V</td><td><span class="antw-in">0</span></td><td><span class="antw-in">0 %</span></td></tr>
+      <tr><td>2,5 V</td><td><span class="antw-in">128 (ongeveer)</span></td><td><span class="antw-in">50 %</span></td></tr>
+      <tr><td>3,75 V</td><td><span class="antw-in">191</span></td><td><span class="antw-in">75 %</span></td></tr>
+      <tr><td>5 V</td><td><span class="antw-in">255</span></td><td><span class="antw-in">100 %</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="2">
+    <p><b>3.</b> Waarom staat er een ~ bij pin 10? Op welke andere pinnen kan het ook?</p>
+    <div class="antw">De ~ betekent: deze pin kan PWM. Op een Uno zijn dat pin 3, 5, 6, 9, 10 en 11.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> Zet de potentiometer op 50&nbsp;%. Brandt de led half zo fel als op 0&nbsp;%? Wat valt je op?</p>
+    <div class="antw">Hij lijkt feller dan de helft. Ons oog is gevoeliger voor verschillen bij weinig licht: van 0 naar 10&nbsp;%
+      zie je een groot verschil, van 90 naar 100&nbsp;% bijna niets.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5. Opdracht.</b> Zet de led op pin 9 en maak de dimmer weer werkend. Wat verander je in Logic?</p>
+    <div class="antw">Rechtsklik op de Arduino-PWM-uitgang &rsaquo; <i>Pin van de Arduino</i> &rsaquo; ~9.</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>De led is alleen aan of uit:</b> ze zit op een pin zonder ~, of de pin in Logic klopt niet met het breadboard.</li>
+    <li><b>De led brandt nooit:</b> verkeerd om, of zonder verbinding met GND.</li>
+  </ul>
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Zet een Arduino-analoge ingang (A0, met een potentiometer of LDR) in plaats van de potentiometer op het scherm: de echte
+      draaiknop dimt dan de echte led.</li>
+  </ul>
+  </div>

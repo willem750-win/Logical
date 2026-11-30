@@ -1,0 +1,95 @@
+<!-- titel: Les 44 met Arduino - De servomotor: een spanning kiest de hoek -->
+  <h1>De servomotor: een spanning kiest de hoek</h1>
+  <p class="kop">Les 44 &middot; Arduino &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>de drie draden van een servo benoemen en aansluiten;</li>
+      <li>het verband tussen de stuurspanning (0 tot 5&nbsp;V) en de hoek (0 tot 180&deg;) beschrijven en gebruiken;</li>
+      <li>het verschil uitleggen tussen een servo en een gewone motor;</li>
+      <li>een servo met een poort sturen (twee standen).</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 33 (de potentiometer als spanningsdeler) en les 44 op het scherm.</li>
+    <li>De kennismaking met de Arduino.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Een servo SG90 per groepje. Zet een armpje op de as, en eventueel een papieren schaal met 0&deg;, 90&deg; en 180&deg;
+      (een halve cirkel uit de gradenboog).</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Arduino Uno met StandardFirmata, en een USB-kabel</td><td>1</td></tr>
+    <tr><td>Servo SG90 (met armpje)</td><td>1</td></tr>
+    <tr><td>Verbindingsdraadjes (man-man)</td><td>3</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 44: servomotor</i></td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Les 44 op het scherm: potentiometer, hoek, ventilator.</td></tr>
+    <tr><td>10 min</td><td>De echte servo aansluiten en koppelen (stappen 1 tot 3).</td></tr>
+    <tr><td>15 min</td><td>Meten: spanning en hoek (vragen 1 tot 3).</td></tr>
+    <tr><td>10 min</td><td>Opdracht: een slagboom met twee standen (vraag 4).</td></tr>
+    <tr><td>5 min</td><td>Afronden: waar zitten servo's? (robotarm, modelvliegtuig, ruitenwisser, camera die meedraait)</td></tr>
+  </table>
+  </div>
+
+  <h2>Aansluiten</h2>
+  <!-- schema: board#servo -->
+  <ol class="steps">
+    <li>Trek de USB-kabel uit. Sluit de servo aan: oranje (signaal) naar pin ~9, rood naar 5V, bruin naar GND.</li>
+    <li>Steek de kabel in, open het paneel <i>Les 44: servomotor</i> en verbind het board.</li>
+    <li>Rechtsklik op de servo op het scherm, kies <b>Echte servo op het Arduino-board</b> en pin <b>D9</b>. Start de simulatie
+      en schuif de potentiometer.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Zet de potentiometer zo dat de spanning op S de waarde uit de tabel heeft. Welke hoek wijst de echte servo aan?</p>
+    <table class="invul">
+      <tr><th>Spanning op S</th><th>Hoek</th><th>Arm wijst naar</th></tr>
+      <tr><td>0 V</td><td><span class="antw-in">0&deg;</span></td><td><span class="antw-in">rechts</span></td></tr>
+      <tr><td>2,5 V</td><td><span class="antw-in">90&deg;</span></td><td><span class="antw-in">recht omhoog</span></td></tr>
+      <tr><td>5 V</td><td><span class="antw-in">180&deg;</span></td><td><span class="antw-in">links</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>2.</b> Hoeveel graden draait de servo per volt? Welke spanning hoort bij 45&deg;?</p>
+    <div class="antw">180&deg; / 5&nbsp;V = 36&deg; per volt. 45&deg; / 36 = 1,25&nbsp;V.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>3.</b> Sluit de schakelaar bij de ventilator. Wat is het verschil tussen de ventilator en de servo?</p>
+    <div class="antw">De ventilator (een gewone motor) draait rond zolang er stroom is, en sneller bij een hogere spanning. De
+      servo draait niet rond: hij draait naar een hoek en blijft daar staan. De spanning op S kiest de hoek.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>4. Opdracht.</b> Haal de draad van de loper naar S weg. Zet een schakelaar tussen de + rail en S. Wat doet de echte servo
+      als je de schakelaar aan- en uitzet? Kan een poort de servo ook sturen?</p>
+    <div class="antw">Schakelaar dicht: 5&nbsp;V op S, de arm draait naar 180&deg;. Open: S zakt naar 0&nbsp;V, de arm draait naar
+      0&deg;. Zo maak je een slagboom met twee standen. Een poort geeft ook 0 of 5&nbsp;V, dus een poort kan de servo net zo goed
+      sturen (zie de slagboom van les 22).</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Achtergrond</h2>
+  <p>Een echte servo krijgt geen spanning op S, maar elke 20&nbsp;ms een pulsje van 1&nbsp;ms (0&deg;) tot 2&nbsp;ms (180&deg;).
+  Logic rekent de spanning op S om naar een hoek en de Arduino (StandardFirmata) maakt de pulsjes. Binnen in de servo meet een
+  potentiometer op de as de echte hoek, en een schakeling draait de motor tot die klopt: een <i>regelkring</i>.</p>
+  <h2>Veelgemaakte fouten</h2>
+  <ul>
+    <li><b>De echte servo beweegt niet:</b> de servo op het scherm is niet gekoppeld (rechtsklik &rsaquo; <i>Echte servo op het
+      Arduino-board</i> &rsaquo; D9), of de oranje draad zit niet op pin 9.</li>
+    <li><b>De servo bromt of schokt aan het einde:</b> veel goedkope servo's halen net geen 0&deg; of 180&deg;; dat is normaal.</li>
+  </ul>
+  </div>

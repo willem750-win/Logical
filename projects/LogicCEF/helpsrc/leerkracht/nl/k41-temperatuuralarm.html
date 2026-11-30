@@ -1,0 +1,92 @@
+<!-- titel: Les 41 met K8055 - Een temperatuuralarm met een transistor -->
+  <h1>Een temperatuuralarm met de K8055</h1>
+  <p class="kop">Les 41 &middot; Velleman K8055 &middot; 50 minuten &middot; Niveau Gevorderden</p>
+
+  <div class="goal"><strong>Lesdoelen.</strong> De leerling kan
+    <ul>
+      <li>uitleggen hoe een transistor met een basisweerstand een uitgang schakelt;</li>
+      <li>de drie toestanden van een transistor herkennen: sperren, versterken, verzadigd;</li>
+      <li>de basisstroom berekenen met de wet van Ohm.</li>
+    </ul>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Voorkennis</h2>
+  <ul>
+    <li>Les 38 en 39 (de transistor), het eerste deel van les 41 op het scherm (NTC).</li>
+    <li>De K8055-les over de analoge ingang.</li>
+  </ul>
+  <h2>Voorbereiding</h2>
+  <ul>
+    <li>Het draaiknopje A2 speelt de temperatuur. Wie verder wil, sluit een echte NTC aan op A2 (zie de handleiding van de K8055).</li>
+  </ul>
+  </div>
+
+  <h2>Materiaal</h2>
+  <table>
+    <tr><th>Per groepje</th><th>Aantal</th></tr>
+    <tr><td>Velleman K8055 met USB-kabel</td><td>1</td></tr>
+    <tr><td>Pc met Logic, paneel <i>Les 41: temperatuuralarm</i> (K8055-versie)</td><td>1</td></tr>
+  </table>
+
+  <div class="alleen-lk">
+  <h2>Verloop</h2>
+  <table>
+    <tr><th>Tijd</th><th>Wat</th></tr>
+    <tr><td>10 min</td><td>Herhaling: de transistor als schakelaar (les 38, 39).</td></tr>
+    <tr><td>15 min</td><td>Proef (stappen 1 tot 3, vragen 1 en 2).</td></tr>
+    <tr><td>15 min</td><td>Rekenen (vragen 3 en 4).</td></tr>
+    <tr><td>10 min</td><td>Vraag 5 en afronden: koelkast, computer, batterijlader.</td></tr>
+  </table>
+  </div>
+
+  <h2>Proef</h2>
+  <figure>
+    <img src="../img/les41-k8055.png" alt="Een K8055-analoge ingang A2 stuurt via een weerstand van 4,7 kilo-ohm de basis van een transistor; in de collector de K8055-uitgang OUT1">
+    <figcaption>Het knopje A2 is de temperatuur. Via 4,7&nbsp;k&Omega; stuurt het de basis van de transistor; in de collector zit het
+    alarmlampje OUT1.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Steek de K8055 in, open het paneel <i>Les 41: temperatuuralarm</i> (K8055-versie) en start de simulatie.</li>
+    <li>Draai het knopje <b>A2</b> helemaal naar links: koud, geen alarm.</li>
+    <li>Draai het langzaam naar rechts. Let op het ledje bij <b>OUT1</b> en op de transistor op het scherm.</li>
+  </ol>
+
+  <h2>Vragen</h2>
+  <div class="vraag" data-tabel="1">
+    <p><b>1.</b> Vul in.</p>
+    <table class="invul">
+      <tr><th>Knopje A2</th><th>Spanning</th><th>Transistor</th><th>Alarm OUT1</th></tr>
+      <tr><td>helemaal links</td><td><span class="antw-in">0 V</span></td><td><span class="antw-in">spert</span></td><td><span class="antw-in">uit</span></td></tr>
+      <tr><td>rond 60 van 255</td><td><span class="antw-in">ongeveer 1,2 V</span></td><td><span class="antw-in">begint te geleiden (versterkt)</span></td><td><span class="antw-in">gaat aan</span></td></tr>
+      <tr><td>150 van 255</td><td><span class="antw-in">2,94 V</span></td><td><span class="antw-in">verzadigd</span></td><td><span class="antw-in">brandt volop</span></td></tr>
+    </table>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>2.</b> Waarom gaat het alarm niet aan bij 0,5&nbsp;V?</p>
+    <div class="antw">De basis van de transistor heeft ongeveer 0,7&nbsp;V nodig voor er basisstroom loopt. Onder 0,7&nbsp;V spert de
+      transistor en loopt er ook geen collectorstroom.</div>
+  </div>
+  <div class="vraag" data-lijnen="4">
+    <p><b>3.</b> Bereken de basisstroom bij 2,94&nbsp;V. Over de basis staat 0,7&nbsp;V, de rest staat over de weerstand van 4,7&nbsp;k&Omega;.</p>
+    <div class="antw">U over de weerstand = 2,94 &minus; 0,7 = 2,24&nbsp;V. I = U / R = 2,24 / 4700 &asymp; 0,48&nbsp;mA.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>4.</b> Waarom staat er een weerstand van 4,7&nbsp;k&Omega; voor de basis?</p>
+    <div class="antw">Om de basisstroom te beperken. Zonder weerstand zou er bij 2 of 3&nbsp;V een veel te grote stroom door de basis
+      lopen en kan de transistor stukgaan.</div>
+  </div>
+  <div class="vraag" data-lijnen="3">
+    <p><b>5.</b> Met een echte NTC op A2: wordt de NTC warmer, wordt hij dan groter of kleiner? Waarom moet de spanning op A2 dan
+      stijgen om een alarm te krijgen?</p>
+    <div class="antw">Kleiner. Het alarm gaat af bij een hoge spanning op A2, dus de NTC moet zo aangesloten zijn dat de spanning op
+      A2 stijgt als hij kleiner wordt: de NTC aan de kant van de + (zoals in les 41 op het scherm).</div>
+  </div>
+
+  <div class="alleen-lk">
+  <h2>Uitbreiding</h2>
+  <ul>
+    <li>Zet een zoemer naast het alarmlampje: die zoemt dan via de luidsprekers van de pc.</li>
+    <li>Vergelijk met les 41 met Arduino: daar doet een poort met een drempel van 2&nbsp;V het werk van de transistor.</li>
+  </ul>
+  </div>
