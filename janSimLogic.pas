@@ -2002,10 +2002,10 @@ type
     // voedingskring: bron (accu), zekering, milliampèremeter (bij KVoeding)
     RBron, RZekering, RAmpMeter, RWattMeter, RWeerstand: TRect;
     RLamp2, RSchak2, RVolt2: TRect;           // lamp, schakelaar, voltmeter met 2 klemmen
-    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RHoek, RK8055In, RK8055Uit, RK8055Ana, RK8055DA, RBoardAna, RBoardPWM: TRect;                      // led en condensator met 2 klemmen
+    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RHoek, RBand, RInd, RK8055In, RK8055Uit, RK8055Ana, RK8055DA, RBoardAna, RBoardPWM: TRect;                      // led en condensator met 2 klemmen
     DBron, DZekering, DAmpMeter, DWattMeter, DWeerstand: Boolean;
     DLamp2, DSchak2, DVolt2: Boolean;
-    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DHoek, DK8055In, DK8055Uit, DK8055Ana, DK8055DA, DBoardAna, DBoardPWM: Boolean;
+    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DHoek, DBand, DInd, DK8055In, DK8055Uit, DK8055Ana, DK8055DA, DBoardAna, DBoardPWM: Boolean;
     FSupplyTimer: TTimer;   // rekent de voeding ook buiten de simulatie uit
 
     FOnEnter: TNotifyEvent;
@@ -2049,7 +2049,7 @@ type
     FHSlagboom:String;
     FHRailPlus: string;   // hint van de knop + rail
     FHRailMin: string;    // hint van de knop - rail
-    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHHoek, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA, FHBoardAna, FHBoardPWM: string;
+    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHHoek, FHBand, FHInd, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA, FHBoardAna, FHBoardPWM: string;
     FVoedingBottom: Integer;  // onderkant van de laatste rij knoppen (PlaatsVoeding)
     FRijFix: Boolean;         // bezig met de hoogte van de balk aan te passen
     FBalkHoogte: Integer;     // hoogte van de balk boven/onder (1 of meer rijen)
@@ -2421,6 +2421,8 @@ type
     property HServo: string read FHServo write FHServo;
     property HVentilator: string read FHVent write FHVent;
     property HHoekSensor: string read FHHoek write FHHoek;
+    property HTransportband: string read FHBand write FHBand;
+    property HInductieSensor: string read FHInd write FHInd;
     property HBoardIn: string read FHBoardIn write FHBoardIn;
     property HBoardUit: string read FHBoardUit write FHBoardUit;
     property HK8055In: string read FHK8055In write FHK8055In;
@@ -4591,6 +4593,74 @@ end;
     procedure UpdateHintText; override;
     procedure SendStatusToBar; override;
     property AsHoek: Double read FHoek;   // stand van de schoepen (graden)
+  end;
+
+  { TjanTransportband: een transportband met een motortje (twee klemmen onderaan,
+    60 ohm). Vanaf 3 V loopt de band, sneller bij meer spanning en andersom als
+    je + en - omwisselt. Op de band liggen blokjes van metaal (grijs, Fe) en
+    plastic (geel) in een vaste volgorde; ze komen aan de ene kant op de band
+    en vallen er aan de andere kant af. Rechtsklik: welke blokjes. }
+  TjanTransportband = class(TjanWeerstand)
+  private
+    FTimer: TTimer;
+    FBlokX: array of Double;     // linkerkant van elk blokje (in de band)
+    FBlokM: array of Boolean;    // True = metaal
+    FPatIdx: Integer;            // waar we zijn in de vaste volgorde
+    FSoort: Integer;             // 0 = metaal en plastic, 1 = alleen metaal, 2 = alleen plastic
+    FSchuif: Double;             // afgelegde weg (voor de streepjes op de band)
+    FLaatst: QWord;              // tijdstip van de vorige tik (ms)
+    procedure Tik(Sender: TObject);
+    procedure SetSoort(const Value: Integer);
+    procedure SoortClick(Sender: TObject);
+    procedure LeegClick(Sender: TObject);
+    function VolgendMetaal: Boolean;
+    procedure Voeg(AX: Double);
+  protected
+    function KanDraaien: Boolean; override;
+    function StdMaat: TPoint; override;
+    function ExtraBreedte: Integer; override;
+    procedure AddMenuItems(APop: TPopupMenu); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure Paint; override;
+    function PinPos(I: Integer): TPoint; override;
+    function Ohm: Double; override;
+    // snelheid van de band in pixels per seconde (+ = naar rechts)
+    function Snelheid: Double;
+    // ligt er op paneelpositie GX een blokje van metaal op de band?
+    function MetaalOp(GX: Integer): Boolean;
+    // bovenkant van de blokjes, in paneelcoördinaten
+    function BlokBoven: Integer;
+    procedure Vullen;
+    procedure UpdateHintText; override;
+    procedure SendStatusToBar; override;
+  published
+    property Soort: Integer read FSoort write SetSoort;
+  end;
+
+  { TjanInductieSensor: een inductieve naderingsschakelaar. Hij ziet metaal
+    zonder het aan te raken, tot een paar millimeter ver; plastic ziet hij
+    niet. Zet hem vlak boven een transportband: zolang er een blokje metaal
+    onder zijn neus doorkomt, is het contact (klem 0 links, klem 1 rechts) dicht
+    en brandt het oranje ledje (normaal open, NO). }
+  TjanInductieSensor = class(TjanSchakelaar2)
+  private
+    FTimer: TTimer;
+    FBand: Boolean;         // staat hij boven een band (dicht genoeg)?
+    procedure Tik(Sender: TObject);
+  protected
+    function KanDraaien: Boolean; override;
+    function StdMaat: TPoint; override;
+    function ExtraBreedte: Integer; override;
+    function HandleClick(X, Y: Integer): Boolean; override;
+    procedure AddMenuItems(APop: TPopupMenu); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    procedure Paint; override;
+    function PinCount: Integer; override;
+    function PinPos(I: Integer): TPoint; override;
+    procedure UpdateHintText; override;
+    procedure SendStatusToBar; override;
   end;
 
   { TjanHoekSensor: een Hall-hoeksensor (zoals de AS5600) die meet hoe ver een

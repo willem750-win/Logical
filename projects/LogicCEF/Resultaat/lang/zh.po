@@ -2731,3 +2731,69 @@ msgstr "从阈值（橙色三角形）起触点闭合。右键：阈值、A0 至
 
 msgid "No motor on the panel: set the angle with the slider."
 msgstr "面板上没有电机：用滑块设定角度。"
+
+msgid "create conveyor belt"
+msgstr "创建传送带"
+
+msgid "create inductive sensor"
+msgstr "创建电感式传感器"
+
+msgid "Blocks"
+msgstr "方块"
+
+msgid "metal and plastic"
+msgstr "金属和塑料"
+
+msgid "metal only"
+msgstr "只有金属"
+
+msgid "plastic only"
+msgstr "只有塑料"
+
+msgid "Refill the belt"
+msgstr "重新装满传送带"
+
+msgid "running"
+msgstr "运行中"
+
+msgid "The belt stands still: less than 3 V."
+msgstr "传送带停着：低于 3 V。"
+
+msgid "The belt is running."
+msgstr "传送带在运行。"
+
+msgid "Conveyor belt"
+msgstr "传送带"
+
+msgid "A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.\nRight-click: which blocks, or refill the belt."
+msgstr "小电机从 3 V 起带动传送带，电压越高越快。灰色（Fe）是金属，黄色（PE）是塑料。\n右键：选择方块，或重新装满传送带。"
+
+msgid "metal"
+msgstr "金属"
+
+msgid "nothing"
+msgstr "无"
+
+msgid "too far"
+msgstr "太远"
+
+msgid "Put the sensor right above a conveyor belt: the blue tip just above the blocks."
+msgstr "把传感器放在传送带正上方：蓝色探头刚好在方块上方。"
+
+msgid "There is metal under the sensor: the contact is closed."
+msgstr "传感器下面有金属：触点闭合。"
+
+msgid "No metal under the sensor: the contact is open."
+msgstr "传感器下面没有金属：触点断开。"
+
+msgid "Inductive sensor"
+msgstr "电感式传感器"
+
+msgid "It detects metal without touching it, up to a few millimetres away; it does not see plastic."
+msgstr "不接触就能检测几毫米内的金属；看不到塑料。"
+
+msgid "metal: closed"
+msgstr "金属：闭合"
+
+msgid "no metal: open"
+msgstr "无金属：断开"

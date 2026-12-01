@@ -2731,3 +2731,69 @@ msgstr "O contato fica fechado a partir do limiar (triângulo laranja). Clique d
 
 msgid "No motor on the panel: set the angle with the slider."
 msgstr "Nenhum motor no painel: ajuste o ângulo com o controle deslizante."
+
+msgid "create conveyor belt"
+msgstr "criar esteira transportadora"
+
+msgid "create inductive sensor"
+msgstr "criar sensor indutivo"
+
+msgid "Blocks"
+msgstr "Blocos"
+
+msgid "metal and plastic"
+msgstr "metal e plástico"
+
+msgid "metal only"
+msgstr "só metal"
+
+msgid "plastic only"
+msgstr "só plástico"
+
+msgid "Refill the belt"
+msgstr "Encher a esteira de novo"
+
+msgid "running"
+msgstr "em movimento"
+
+msgid "The belt stands still: less than 3 V."
+msgstr "A esteira está parada: menos de 3 V."
+
+msgid "The belt is running."
+msgstr "A esteira está em movimento."
+
+msgid "Conveyor belt"
+msgstr "Esteira transportadora"
+
+msgid "A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.\nRight-click: which blocks, or refill the belt."
+msgstr "Um pequeno motor move a esteira a partir de 3 V, mais rápido com mais tensão. Cinza (Fe) é metal, amarelo (PE) é plástico.\nClique direito: quais blocos, ou encher a esteira de novo."
+
+msgid "metal"
+msgstr "metal"
+
+msgid "nothing"
+msgstr "nada"
+
+msgid "too far"
+msgstr "longe demais"
+
+msgid "Put the sensor right above a conveyor belt: the blue tip just above the blocks."
+msgstr "Coloque o sensor logo acima de uma esteira transportadora: a ponta azul logo acima dos blocos."
+
+msgid "There is metal under the sensor: the contact is closed."
+msgstr "Há metal sob o sensor: o contato está fechado."
+
+msgid "No metal under the sensor: the contact is open."
+msgstr "Não há metal sob o sensor: o contato está aberto."
+
+msgid "Inductive sensor"
+msgstr "Sensor indutivo"
+
+msgid "It detects metal without touching it, up to a few millimetres away; it does not see plastic."
+msgstr "Detecta metal sem tocá-lo, até poucos milímetros; não vê plástico."
+
+msgid "metal: closed"
+msgstr "metal: fechado"
+
+msgid "no metal: open"
+msgstr "sem metal: aberto"

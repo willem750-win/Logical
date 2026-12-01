@@ -354,307 +354,315 @@ msgstr ""
 msgid "Measures the voltage between + and - (0 to 5 V) like a voltmeter. On the pin: an LED with 220 ohm to GND.\nRight-click: choose the pin (~3, ~5, ~6, ~9, ~10, ~11)."
 msgstr ""
 
-#: jsl_box_bediening.inc:532 jsl_box_bediening.inc:532
+#: jsl_box_bediening.inc:536 jsl_box_bediening.inc:536
 msgid "create Switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1559 jsl_box_bediening.inc:1559
+#: jsl_box_bediening.inc:1569 jsl_box_bediening.inc:1569
 msgid "create buzzer (two terminals)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1560 jsl_box_bediening.inc:1560
+#: jsl_box_bediening.inc:1570 jsl_box_bediening.inc:1570
 msgid "create Motor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1561 jsl_box_bediening.inc:1561
+#: jsl_box_bediening.inc:1571 jsl_box_bediening.inc:1571
 msgid "create DipSwitsh"
 msgstr ""
 
-#: jsl_box_bediening.inc:1562 jsl_box_bediening.inc:1562
+#: jsl_box_bediening.inc:1572 jsl_box_bediening.inc:1572
 msgid "create 7 segment display"
 msgstr ""
 
-#: jsl_box_bediening.inc:1563 jsl_box_bediening.inc:1563
+#: jsl_box_bediening.inc:1573 jsl_box_bediening.inc:1573
 msgid "create Connection"
 msgstr ""
 
-#: jsl_box_bediening.inc:1564 jsl_box_bediening.inc:1564
+#: jsl_box_bediening.inc:1574 jsl_box_bediening.inc:1574
 msgid "create Push button"
 msgstr ""
 
-#: jsl_box_bediening.inc:1565 jsl_box_bediening.inc:1565
+#: jsl_box_bediening.inc:1575 jsl_box_bediening.inc:1575
 msgid "create logic lamp (5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1566 jsl_box_bediening.inc:1566
+#: jsl_box_bediening.inc:1576 jsl_box_bediening.inc:1576
 msgid "create AND-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1567 jsl_box_bediening.inc:1567
+#: jsl_box_bediening.inc:1577 jsl_box_bediening.inc:1577
 msgid "create NOT-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1568 jsl_box_bediening.inc:1568
+#: jsl_box_bediening.inc:1578 jsl_box_bediening.inc:1578
 msgid "create OR-Logic gate"
 msgstr ""
 
-#: jsl_box_bediening.inc:1569 jsl_box_bediening.inc:1569
+#: jsl_box_bediening.inc:1579 jsl_box_bediening.inc:1579
 msgid "create NAND-Logic gate (not-and)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1570 jsl_box_bediening.inc:1570
+#: jsl_box_bediening.inc:1580 jsl_box_bediening.inc:1580
 msgid "create NOR-Logic gate (not-or)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1571 jsl_box_bediening.inc:1571
+#: jsl_box_bediening.inc:1581 jsl_box_bediening.inc:1581
 msgid "create XOR-Logic gate (exclusive or)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1572 jsl_box_bediening.inc:1572
+#: jsl_box_bediening.inc:1582 jsl_box_bediening.inc:1582
 msgid "create Memory block"
 msgstr ""
 
-#: jsl_box_bediening.inc:1573 jsl_box_bediening.inc:1573
+#: jsl_box_bediening.inc:1583 jsl_box_bediening.inc:1583
 msgid "create Impuls generator"
 msgstr ""
 
-#: jsl_box_bediening.inc:1574 jsl_box_bediening.inc:1574
+#: jsl_box_bediening.inc:1584 jsl_box_bediening.inc:1584
 msgid "create relay (two-terminal coil, changeover contact)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1575 jsl_box_bediening.inc:1575
+#: jsl_box_bediening.inc:1585 jsl_box_bediening.inc:1585
 msgid "create Switching relay (relay with contact)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1576 jsl_box_bediening.inc:1576
+#: jsl_box_bediening.inc:1586 jsl_box_bediening.inc:1586
 msgid "create Switsh"
 msgstr ""
 
-#: jsl_box_bediening.inc:1577 jsl_box_bediening.inc:1577
+#: jsl_box_bediening.inc:1587 jsl_box_bediening.inc:1587
 msgid "create Light sensor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1578 jsl_box_bediening.inc:1578
+#: jsl_box_bediening.inc:1588 jsl_box_bediening.inc:1588
 msgid "create Counter block"
 msgstr ""
 
-#: jsl_box_bediening.inc:1579 jsl_box_bediening.inc:1579
+#: jsl_box_bediening.inc:1589 jsl_box_bediening.inc:1589
 msgid "create Step counter (counts up to 9999)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1580 jsl_box_bediening.inc:1580
+#: jsl_box_bediening.inc:1590 jsl_box_bediening.inc:1590
 msgid "create Flip-flop (SR, D, JK or T)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1581 jsl_box_bediening.inc:1581
+#: jsl_box_bediening.inc:1591 jsl_box_bediening.inc:1591
 msgid "create Stopwatch (time with end time)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1582 jsl_box_bediening.inc:1582
+#: jsl_box_bediening.inc:1592 jsl_box_bediening.inc:1592
 msgid "create HeatSensor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1583 jsl_box_bediening.inc:1583
+#: jsl_box_bediening.inc:1593 jsl_box_bediening.inc:1593
 msgid "create Voltmeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1584 jsl_box_bediening.inc:1584
+#: jsl_box_bediening.inc:1594 jsl_box_bediening.inc:1594
 msgid "create Person (with limit switches)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1585 jsl_box_bediening.inc:1585
+#: jsl_box_bediening.inc:1595 jsl_box_bediening.inc:1595
 msgid "create Cart (road with posts)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1586 jsl_box_bediening.inc:1586
+#: jsl_box_bediening.inc:1596 jsl_box_bediening.inc:1596
 msgid "create Music box (8 piano keys)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1587 jsl_box_bediening.inc:1587
+#: jsl_box_bediening.inc:1597 jsl_box_bediening.inc:1597
 msgid "create Traffic light (with pedestrian light)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1588 jsl_box_bediening.inc:1588
+#: jsl_box_bediening.inc:1598 jsl_box_bediening.inc:1598
 msgid "create Barrier gate (car park)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1589 jsl_box_bediening.inc:1589
+#: jsl_box_bediening.inc:1599 jsl_box_bediening.inc:1599
 msgid "create + rail (supply)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1590 jsl_box_bediening.inc:1590
+#: jsl_box_bediening.inc:1600 jsl_box_bediening.inc:1600
 msgid "create - rail (ground)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1591 jsl_box_bediening.inc:1591
+#: jsl_box_bediening.inc:1601 jsl_box_bediening.inc:1601
 msgid "create Source (battery, 0 to 12 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1592 jsl_box_bediening.inc:1592
+#: jsl_box_bediening.inc:1602 jsl_box_bediening.inc:1602
 msgid "create Fuse"
 msgstr ""
 
-#: jsl_box_bediening.inc:1593 jsl_box_bediening.inc:1593
+#: jsl_box_bediening.inc:1603 jsl_box_bediening.inc:1603
 msgid "create Milliammeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1594 jsl_box_bediening.inc:1594
+#: jsl_box_bediening.inc:1604 jsl_box_bediening.inc:1604
 msgid "create Wattmeter"
 msgstr ""
 
-#: jsl_box_bediening.inc:1595 jsl_box_bediening.inc:1595
+#: jsl_box_bediening.inc:1605 jsl_box_bediening.inc:1605
 msgid "create Resistance (contact, long wire)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1596 jsl_box_bediening.inc:1596
+#: jsl_box_bediening.inc:1606 jsl_box_bediening.inc:1606
 msgid "create Lamp with 2 terminals, for 12 V or 5 V (series and parallel)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1597 jsl_box_bediening.inc:1597
+#: jsl_box_bediening.inc:1607 jsl_box_bediening.inc:1607
 msgid "create Switch with 2 terminals"
 msgstr ""
 
-#: jsl_box_bediening.inc:1598 jsl_box_bediening.inc:1598
+#: jsl_box_bediening.inc:1608 jsl_box_bediening.inc:1608
 msgid "create Changeover switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1599 jsl_box_bediening.inc:1599
+#: jsl_box_bediening.inc:1609 jsl_box_bediening.inc:1609
 msgid "create Pulse generator"
 msgstr ""
 
-#: jsl_box_bediening.inc:1600 jsl_box_bediening.inc:1600
+#: jsl_box_bediening.inc:1610 jsl_box_bediening.inc:1610
 msgid "create DIP switch"
 msgstr ""
 
-#: jsl_box_bediening.inc:1601 jsl_box_bediening.inc:1601
+#: jsl_box_bediening.inc:1611 jsl_box_bediening.inc:1611
 msgid "create bar magnet"
 msgstr ""
 
-#: jsl_box_bediening.inc:1602 jsl_box_bediening.inc:1602
+#: jsl_box_bediening.inc:1612 jsl_box_bediening.inc:1612
 msgid "create compass"
 msgstr ""
 
-#: jsl_box_bediening.inc:1603 jsl_box_bediening.inc:1603
+#: jsl_box_bediening.inc:1613 jsl_box_bediening.inc:1613
 msgid "create field line sheet"
 msgstr ""
 
-#: jsl_box_bediening.inc:1604 jsl_box_bediening.inc:1604
+#: jsl_box_bediening.inc:1614 jsl_box_bediening.inc:1614
 msgid "create coil"
 msgstr ""
 
-#: jsl_box_bediening.inc:1605 jsl_box_bediening.inc:1605
+#: jsl_box_bediening.inc:1615 jsl_box_bediening.inc:1615
 msgid "create nail (iron)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1606 jsl_box_bediening.inc:1606
+#: jsl_box_bediening.inc:1616 jsl_box_bediening.inc:1616
 msgid "create relay (open model)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1607 jsl_box_bediening.inc:1607
+#: jsl_box_bediening.inc:1617 jsl_box_bediening.inc:1617
 msgid "create current swing"
 msgstr ""
 
-#: jsl_box_bediening.inc:1608 jsl_box_bediening.inc:1608
+#: jsl_box_bediening.inc:1618 jsl_box_bediening.inc:1618
 msgid "create electric motor (model)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1609 jsl_box_bediening.inc:1609
+#: jsl_box_bediening.inc:1619 jsl_box_bediening.inc:1619
 msgid "create centre-zero meter (galvanometer)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1610 jsl_box_bediening.inc:1610
+#: jsl_box_bediening.inc:1620 jsl_box_bediening.inc:1620
 msgid "create rotating magnet (dynamo)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1611 jsl_box_bediening.inc:1611
+#: jsl_box_bediening.inc:1621 jsl_box_bediening.inc:1621
 msgid "create transformer"
 msgstr ""
 
-#: jsl_box_bediening.inc:1612 jsl_box_bediening.inc:1612
+#: jsl_box_bediening.inc:1622 jsl_box_bediening.inc:1622
 msgid "create Arduino input (real push button)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1613 jsl_box_bediening.inc:1613
+#: jsl_box_bediening.inc:1623 jsl_box_bediening.inc:1623
 msgid "create Arduino output (real pin)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1614 jsl_box_bediening.inc:1614
+#: jsl_box_bediening.inc:1624 jsl_box_bediening.inc:1624
 msgid "create K8055 input (real push button)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1615 jsl_box_bediening.inc:1615
+#: jsl_box_bediening.inc:1625 jsl_box_bediening.inc:1625
 msgid "create K8055 output (real output)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1616 jsl_box_bediening.inc:1616
+#: jsl_box_bediening.inc:1626 jsl_box_bediening.inc:1626
 msgid "create K8055 analog input (knob, 0 to 5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1617 jsl_box_bediening.inc:1617
+#: jsl_box_bediening.inc:1627 jsl_box_bediening.inc:1627
 msgid "create K8055 analog output (dimmer, 0 to 5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1618 jsl_box_bediening.inc:1618
+#: jsl_box_bediening.inc:1628 jsl_box_bediening.inc:1628
 msgid "create Arduino analog input (A0 to A5, 0 to 5 V)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1619 jsl_box_bediening.inc:1619
+#: jsl_box_bediening.inc:1629 jsl_box_bediening.inc:1629
 msgid "create Arduino PWM output (dimmer)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1620 jsl_box_bediening.inc:1620
+#: jsl_box_bediening.inc:1630 jsl_box_bediening.inc:1630
 msgid "create stepper motor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1621 jsl_box_bediening.inc:1621
+#: jsl_box_bediening.inc:1631 jsl_box_bediening.inc:1631
 msgid "create servo motor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1622 jsl_box_bediening.inc:1622
+#: jsl_box_bediening.inc:1632 jsl_box_bediening.inc:1632
 msgid "create fan"
 msgstr ""
 
-#: jsl_box_bediening.inc:1623 jsl_box_bediening.inc:1623
+#: jsl_box_bediening.inc:1633 jsl_box_bediening.inc:1633
 msgid "create Hall angle sensor (AS5600)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1624 jsl_box_bediening.inc:1624
+#: jsl_box_bediening.inc:1634 jsl_box_bediening.inc:1634
+msgid "create conveyor belt"
+msgstr ""
+
+#: jsl_box_bediening.inc:1635 jsl_box_bediening.inc:1635
+msgid "create inductive sensor"
+msgstr ""
+
+#: jsl_box_bediening.inc:1636 jsl_box_bediening.inc:1636
 msgid "create Voltmeter with 2 terminals"
 msgstr ""
 
-#: jsl_box_bediening.inc:1625 jsl_box_bediening.inc:1625
+#: jsl_box_bediening.inc:1637 jsl_box_bediening.inc:1637
 msgid "create LED with 2 terminals (with series resistor)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1626 jsl_box_bediening.inc:1626
+#: jsl_box_bediening.inc:1638 jsl_box_bediening.inc:1638
 msgid "create Capacitor (charging and discharging)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1627 jsl_box_bediening.inc:1627
+#: jsl_box_bediening.inc:1639 jsl_box_bediening.inc:1639
 msgid "create Potentiometer (three terminals)"
 msgstr ""
 
-#: jsl_box_bediening.inc:1628 jsl_box_bediening.inc:1628
+#: jsl_box_bediening.inc:1640 jsl_box_bediening.inc:1640
 msgid "create Diode"
 msgstr ""
 
-#: jsl_box_bediening.inc:1629 jsl_box_bediening.inc:1629
+#: jsl_box_bediening.inc:1641 jsl_box_bediening.inc:1641
 msgid "create AC voltage source"
 msgstr ""
 
-#: jsl_box_bediening.inc:1630 jsl_box_bediening.inc:1630
+#: jsl_box_bediening.inc:1642 jsl_box_bediening.inc:1642
 msgid "create Oscilloscope"
 msgstr ""
 
-#: jsl_box_bediening.inc:1631 jsl_box_bediening.inc:1631
+#: jsl_box_bediening.inc:1643 jsl_box_bediening.inc:1643
 msgid "create Transistor"
 msgstr ""
 
-#: jsl_box_bediening.inc:1632 jsl_box_bediening.inc:1632
+#: jsl_box_bediening.inc:1644 jsl_box_bediening.inc:1644
 msgid "create LDR"
 msgstr ""
 
-#: jsl_box_bediening.inc:1633 jsl_box_bediening.inc:1633
+#: jsl_box_bediening.inc:1645 jsl_box_bediening.inc:1645
 msgid "create NTC"
 msgstr ""
 
@@ -1404,6 +1412,86 @@ msgstr ""
 
 #: jsl_motoren.inc:1291
 msgid "The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15."
+msgstr ""
+
+#: jsl_motoren.inc:1513
+msgid "Blocks"
+msgstr ""
+
+#: jsl_motoren.inc:1515
+msgid "metal and plastic"
+msgstr ""
+
+#: jsl_motoren.inc:1516
+msgid "metal only"
+msgstr ""
+
+#: jsl_motoren.inc:1517
+msgid "plastic only"
+msgstr ""
+
+#: jsl_motoren.inc:1519
+msgid "Refill the belt"
+msgstr ""
+
+#: jsl_motoren.inc:1611 jsl_motoren.inc:1612
+msgid "running"
+msgstr ""
+
+#: jsl_motoren.inc:1625
+msgid "The belt stands still: less than 3 V."
+msgstr ""
+
+#: jsl_motoren.inc:1628
+msgid "The belt is running."
+msgstr ""
+
+#: jsl_motoren.inc:1629 jsl_motoren.inc:1645
+msgid "Conveyor belt"
+msgstr ""
+
+#: jsl_motoren.inc:1634
+msgid "A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.\nRight-click: which blocks, or refill the belt."
+msgstr ""
+
+#: jsl_motoren.inc:1801
+msgid "metal"
+msgstr ""
+
+#: jsl_motoren.inc:1802
+msgid "nothing"
+msgstr ""
+
+#: jsl_motoren.inc:1803
+msgid "too far"
+msgstr ""
+
+#: jsl_motoren.inc:1817
+msgid "Put the sensor right above a conveyor belt: the blue tip just above the blocks."
+msgstr ""
+
+#: jsl_motoren.inc:1821
+msgid "There is metal under the sensor: the contact is closed."
+msgstr ""
+
+#: jsl_motoren.inc:1824
+msgid "No metal under the sensor: the contact is open."
+msgstr ""
+
+#: jsl_motoren.inc:1826 jsl_motoren.inc:1837
+msgid "Inductive sensor"
+msgstr ""
+
+#: jsl_motoren.inc:1829
+msgid "It detects metal without touching it, up to a few millimetres away; it does not see plastic."
+msgstr ""
+
+#: jsl_motoren.inc:1839
+msgid "metal: closed"
+msgstr ""
+
+#: jsl_motoren.inc:1841
+msgid "no metal: open"
 msgstr ""
 
 #: jsl_oude_invoer.inc:302
@@ -2402,87 +2490,87 @@ msgstr ""
 msgid "Cannot open port %s. Is it in use (e.g. by the Arduino IDE)?"
 msgstr ""
 
-#: uhelpmanager.pas:282
+#: uhelpmanager.pas:286
 msgid "Button / Switch\n\n- Simulates a binary input or output.\n- Left mouse click usually changes the state.\n- Right mouse click opens extra settings.\n- Name and state can be shown in the status bar."
 msgstr ""
 
-#: uhelpmanager.pas:304
+#: uhelpmanager.pas:308
 msgid "Switch\n\n- Simulates an on/off switch.\n- Can be selected and operated.\n- Name and state can be shown in the status bar."
 msgstr ""
 
-#: uhelpmanager.pas:323
+#: uhelpmanager.pas:327
 msgid "Logic block\n\n- Processes inputs according to a logic function.\n- Supported functions may include AND, OR and NOT.\n- The selected function can be shown in the status bar or hint."
 msgstr ""
 
-#: uhelpmanager.pas:342
+#: uhelpmanager.pas:346
 msgid "Power rail\n\n- + rail: plug inputs in on the right; the voltage comes from the source.\n- - rail (ground): plug outputs in on the left.\n- Drag the middle to move, drag an end to resize."
 msgstr ""
 
-#: uhelpmanager.pas:361
+#: uhelpmanager.pas:365
 msgid "Source (battery)\n\n- Slider: 0 to 12 V in steps of 0.5 V.\n- + with a wire to the + rail, - to the - rail.\n- Right-click: internal resistance."
 msgstr ""
 
-#: uhelpmanager.pas:380
+#: uhelpmanager.pas:384
 msgid "Fuse\n\n- In series between the source and the + rail.\n- Blows when the current is too high.\n- Right-click: rated current, replace fuse."
 msgstr ""
 
-#: uhelpmanager.pas:398
+#: uhelpmanager.pas:402
 msgid "Milliammeter\n\n- In series between the source and the + rail.\n- Shows the current the circuit uses."
 msgstr ""
 
-#: uhelpmanager.pas:413
+#: uhelpmanager.pas:417
 msgid "Wattmeter\n\n- In series, like a milliammeter.\n- Shows the power P = U x I of everything after the meter."
 msgstr ""
 
-#: uhelpmanager.pas:430
+#: uhelpmanager.pas:434
 msgid "Resistance (contact)\n\n- In series in the supply line: voltage drop U = I x R.\n- Good contact 0.05 ohm, long thin wire 1 ohm, poor contact 2 ohm, burnt contact 10 ohm.\n- Measure the voltage drop with a voltmeter across both terminals.\n- Right-click: choose the kind."
 msgstr ""
 
-#: uhelpmanager.pas:451
+#: uhelpmanager.pas:455
 msgid "Voltmeter\n\n- Shows the voltage on the + against ground.\n- + via a wire or plugged onto a + rail."
 msgstr ""
 
-#: uhelpmanager.pas:467
+#: uhelpmanager.pas:471
 msgid "Connector / Wire\n\n- Connects objects together.\n- Can be selected for editing or deleting.\n- Popup menu may contain extra actions."
 msgstr ""
 
-#: uhelpmanager.pas:485
+#: uhelpmanager.pas:489
 msgid "Sensor\n\n- Represents a detection or input component.\n- Usually provides a binary state."
 msgstr ""
 
-#: uhelpmanager.pas:499
+#: uhelpmanager.pas:503
 msgid "Heating / Warm element\n\n- Represents a heating output or warm symbol."
 msgstr ""
 
-#: uhelpmanager.pas:511
+#: uhelpmanager.pas:515
 msgid "Pulse\n\n- Generates or shows a temporary pulse.\n- Useful for triggers or test signals."
 msgstr ""
 
-#: uhelpmanager.pas:525
+#: uhelpmanager.pas:529
 msgid "DIP switch\n\n- Allows multiple fixed binary settings."
 msgstr ""
 
-#: uhelpmanager.pas:538
+#: uhelpmanager.pas:542
 msgid "Grid\n\n- Supports object placement, selection and frame drawing.\n- Can use SnapToGrid, guide lines and rulers.\n- Title and work area can be handled separately."
 msgstr ""
 
-#: uhelpmanager.pas:554
+#: uhelpmanager.pas:558
 msgid "No specific help found for keyword: "
 msgstr ""
 
-#: uhelpmanager.pas:554
+#: uhelpmanager.pas:558
 msgid "\n\nExpected help page:\n"
 msgstr ""
 
-#: uhelpmanager.pas:572
+#: uhelpmanager.pas:576
 msgid "No HelpKeyword assigned."
 msgstr ""
 
-#: uhelpmanager.pas:589 uhelpmanager.pas:668
+#: uhelpmanager.pas:593 uhelpmanager.pas:672
 msgid "No internal help handler assigned.\n"
 msgstr ""
 
-#: uhelpmanager.pas:677
+#: uhelpmanager.pas:681
 msgid "Table of contents not found.\n"
 msgstr ""
 

@@ -1,0 +1,61 @@
+<!-- titel: Leçon 46 - Compter le métal sur un tapis roulant -->
+  <p class="crumb"><a href="leerpad.html">Parcours</a> &rsaquo; <a href="leerpad.html#motoren">Moteurs</a> &rsaquo; Leçon 46 sur 46 &nbsp;&middot;&nbsp; Niveau&nbsp;: <a href="instellingen.html#niveau">Étendu</a></p>
+  <h1>Compter le métal sur un tapis roulant</h1>
+  <div class="goal"><strong>Objectif&nbsp;:</strong> compter les blocs de métal sur un tapis roulant avec un <b>capteur inductif</b>.
+  Le capteur laisse simplement passer le plastique.</div>
+
+  <p><a class="open" href="../../panels/lessen/les46-metaal-tellen.lpl">&#9654; Ouvrir cet exemple</a></p>
+  <figure>
+    <img src="../img/les46.png" alt="Un tapis roulant avec des blocs de métal (Fe) et de plastique (PE) ; au-dessus un capteur inductif dont le contact va vers l'entrée de comptage d'un compteur ; le compteur commande un afficheur">
+    <figcaption>Un bloc de métal est sous le capteur&nbsp;: la LED orange brille, le contact est fermé et le compteur l&rsquo;a compté.</figcaption>
+  </figure>
+
+  <h2>Le tapis roulant</h2>
+  <p>Un petit moteur fait rouler le <a href="voeding.html#transportband"><img src="../img/pal-transportband.png" class="ico" alt="">tapis
+  roulant</a> dès qu&rsquo;il reçoit au moins 3&nbsp;V. Sur le tapis se trouvent des blocs dans un ordre fixe&nbsp;: gris avec <b>Fe</b>,
+  c&rsquo;est du métal (fer), jaune avec <b>PE</b>, du plastique. Ils arrivent sur le tapis à gauche et tombent à droite.</p>
+
+  <h2>Le capteur inductif</h2>
+  <p>Dans le nez bleu du <a href="voeding.html#inductiesensor"><img src="../img/pal-inductiesensor.png" class="ico" alt="">capteur
+  inductif</a> se trouve une petite bobine avec un champ magnétique alternatif. Quand du métal arrive juste devant le nez, de petits
+  courants circulent dans ce métal (<b>courants de Foucault</b>). Le capteur le remarque et commute&nbsp;: le contact se ferme et la
+  LED orange s&rsquo;allume. Aucun courant ne circule dans le plastique, il ne le voit donc pas. Il ne fonctionne que jusqu&rsquo;à
+  quelques millimètres&nbsp;: placez-le juste au-dessus du tapis.</p>
+
+  <h2>Essayez</h2>
+  <ol class="steps">
+    <li>Démarrez la simulation et fermez l&rsquo;interrupteur du bas&nbsp;: le tapis roule.</li>
+    <li>Regardez le capteur. Quand un bloc <b>Fe</b> passe dessous, la LED s&rsquo;allume et le compteur ajoute un. Un bloc
+      <b>PE</b> passe simplement.</li>
+    <li>L&rsquo;afficheur montre combien de blocs de métal sont passés. Le bouton-poussoir du haut remet le compteur à 0.</li>
+  </ol>
+
+  <h2>Exercice 1&nbsp;: combien de métal&nbsp;?</h2>
+  <p>Remettez le compteur à 0 et laissez passer 8 blocs. Que montre le compteur&nbsp;?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>4. Le tapis répète l&rsquo;ordre métal, plastique, métal, métal, plastique, métal, plastique, plastique&nbsp;: tous les 8 blocs,
+    il y a 4 blocs de métal.</p>
+  </details>
+
+  <h2>Exercice 2&nbsp;: trop loin</h2>
+  <p>Arrêtez la simulation et déplacez le capteur de deux points de grille vers le haut. Redémarrez. Que se passe-t-il&nbsp;?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>Sous le nez, il est écrit <b>trop loin</b>, et le compteur ne compte plus rien. Un capteur inductif ne voit le métal que
+    jusqu&rsquo;à quelques millimètres. Dans une usine, on le monte donc tout près de ce qu&rsquo;il doit détecter.</p>
+  </details>
+
+  <h2>Exercice 3&nbsp;: compter tous les blocs</h2>
+  <p>Vous voulez compter tous les blocs, le plastique aussi. Ce capteur peut-il le faire&nbsp;?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>Non&nbsp;: un capteur inductif ne voit que le métal. Pour tout compter, il faut un capteur qui voit chaque bloc, par exemple
+    une barrière lumineuse&nbsp;: une lampe d&rsquo;un côté du tapis et une <a href="les40.html">LDR</a> de l&rsquo;autre.</p>
+  </details>
+
+  <div class="tip"><strong>En vrai&nbsp;:</strong> on trouve des capteurs inductifs partout dans les usines&nbsp;: ils comptent les pièces
+  sur un tapis, signalent si une pièce de machine est en place, ou vérifient si un bocal a son couvercle en métal. Ils ne touchent
+  rien, ne s&rsquo;usent pas et fonctionnent aussi quand c&rsquo;est sale ou mouillé.</div>
+
+  <div class="pager"><a href="les45.html">&larr; Leçon 45 : De combien l&rsquo;axe a-t-il tourné ?</a><a href="leerpad.html">Parcours &rarr;</a></div>

@@ -205,6 +205,10 @@ begin
       begin Result := 'voeding'; AAnchor := 'ventilator'; end;
     'hoeksensor':
       begin Result := 'voeding'; AAnchor := 'hoeksensor'; end;
+    'transportband':
+      begin Result := 'voeding'; AAnchor := 'transportband'; end;
+    'inductiesensor':
+      begin Result := 'voeding'; AAnchor := 'inductiesensor'; end;
     'wisselschakelaar':
       begin Result := 'voeding'; AAnchor := 'wisselschakelaar'; end;
     'puls2':

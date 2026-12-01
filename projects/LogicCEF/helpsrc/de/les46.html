@@ -1,0 +1,60 @@
+<!-- titel: Lektion 46 - Metall zählen auf einem Förderband -->
+  <p class="crumb"><a href="leerpad.html">Lernpfad</a> &rsaquo; <a href="leerpad.html#motoren">Motoren</a> &rsaquo; Lektion 46 von 46 &nbsp;&middot;&nbsp; Stufe: <a href="instellingen.html#niveau">Erweitert</a></p>
+  <h1>Metall zählen auf einem Förderband</h1>
+  <div class="goal"><strong>Ziel:</strong> die Metallklötze auf einem Förderband mit einem <b>induktiven Sensor</b> zählen. Den
+  Kunststoff lässt der Sensor einfach vorbei.</div>
+
+  <p><a class="open" href="../../panels/lessen/les46-metaal-tellen.lpl">&#9654; Dieses Beispiel öffnen</a></p>
+  <figure>
+    <img src="../img/les46.png" alt="Ein Förderband mit Klötzen aus Metall (Fe) und Kunststoff (PE); darüber ein induktiver Sensor, dessen Kontakt zum Zähleingang eines Zählers geht; der Zähler steuert eine Anzeige">
+    <figcaption>Ein Metallklotz liegt unter dem Sensor: Die orange LED leuchtet, der Kontakt ist geschlossen und der Zähler hat ihn gezählt.</figcaption>
+  </figure>
+
+  <h2>Das Förderband</h2>
+  <p>Ein kleiner Motor lässt das <a href="voeding.html#transportband"><img src="../img/pal-transportband.png" class="ico" alt="">Förderband</a>
+  laufen, sobald er mindestens 3&nbsp;V bekommt. Auf dem Band liegen Klötze in einer festen Reihenfolge: grau mit <b>Fe</b> ist
+  Metall (Eisen), gelb mit <b>PE</b> ist Kunststoff. Sie kommen links auf das Band und fallen rechts herunter.</p>
+
+  <h2>Der induktive Sensor</h2>
+  <p>In der blauen Spitze des <a href="voeding.html#inductiesensor"><img src="../img/pal-inductiesensor.png" class="ico" alt="">induktiven
+  Sensors</a> sitzt eine kleine Spule mit einem wechselnden Magnetfeld. Kommt Metall dicht vor die Spitze, fließen in diesem Metall
+  kleine Ströme (<b>Wirbelströme</b>). Der Sensor merkt das und schaltet: Der Kontakt schließt und die orange LED leuchtet. In
+  Kunststoff fließen keine Ströme, also sieht er Kunststoff nicht. Er wirkt nur bis wenige Millimeter: Setzen Sie ihn direkt über das Band.</p>
+
+  <h2>Probieren Sie es</h2>
+  <ol class="steps">
+    <li>Starten Sie die Simulation und schalten Sie den Schalter unten ein: Das Band läuft.</li>
+    <li>Beobachten Sie den Sensor. Kommt ein <b>Fe</b>-Klotz darunter, leuchtet die LED und der Zähler zählt eins weiter. Einen
+      <b>PE</b>-Klotz lässt er einfach vorbei.</li>
+    <li>Die Anzeige zeigt, wie viele Metallklötze schon vorbei sind. Mit dem Taster oben setzen Sie den Zähler auf 0 zurück.</li>
+  </ol>
+
+  <h2>Aufgabe 1: wie viel Metall?</h2>
+  <p>Setzen Sie den Zähler auf 0 und lassen Sie 8 Klötze vorbeikommen. Was zeigt der Zähler?</p>
+  <details>
+    <summary>Lösung</summary>
+    <p>4. Das Band wiederholt die Reihenfolge Metall, Kunststoff, Metall, Metall, Kunststoff, Metall, Kunststoff, Kunststoff: In je
+    8 Klötzen sind 4 aus Metall.</p>
+  </details>
+
+  <h2>Aufgabe 2: zu weit</h2>
+  <p>Halten Sie die Simulation an und schieben Sie den Sensor zwei Rasterpunkte höher. Starten Sie erneut. Was passiert?</p>
+  <details>
+    <summary>Lösung</summary>
+    <p>Unter der Spitze steht <b>zu weit</b>, und der Zähler zählt nichts mehr. Ein induktiver Sensor sieht Metall nur bis wenige
+    Millimeter. In einer Fabrik montiert man ihn darum dicht an dem, was er erkennen soll.</p>
+  </details>
+
+  <h2>Aufgabe 3: alle Klötze zählen</h2>
+  <p>Sie wollen alle Klötze zählen, auch den Kunststoff. Schafft dieser Sensor das?</p>
+  <details>
+    <summary>Lösung</summary>
+    <p>Nein: Ein induktiver Sensor sieht nur Metall. Um alles zu zählen, brauchen Sie einen Sensor, der jeden Klotz sieht, zum
+    Beispiel eine Lichtschranke: eine Lampe auf der einen Seite des Bandes und einen <a href="les40.html">LDR</a> auf der anderen.</p>
+  </details>
+
+  <div class="tip"><strong>In Wirklichkeit:</strong> Induktive Sensoren findet man überall in Fabriken: Sie zählen Teile auf einem
+  Band, melden, ob ein Maschinenteil an seinem Platz ist, oder prüfen, ob ein Glas seinen Metalldeckel hat. Sie berühren nichts,
+  verschleißen nicht und funktionieren auch, wenn es schmutzig oder nass ist.</div>
+
+  <div class="pager"><a href="les45.html">&larr; Lektion 45: Wie weit hat sich die Achse gedreht?</a><a href="leerpad.html">Lernpfad &rarr;</a></div>

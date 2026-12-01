@@ -124,12 +124,12 @@ const
   // TjanSpoel van TjanWeerstand, TjanWisselbron van TjanBron, TjanScoop van
   // TjanVoltmeter2, TjanDiode van TjanLed2, TjanWattMeter van TjanAmpMeter,
   // TjanBoardIn van TjanSchakelaar2 ...), dus "is" zou hier fout tellen.
-  KlassenUitgebreid: array[0..25] of string = (
+  KlassenUitgebreid: array[0..27] of string = (
     'TjanMagneet', 'TjanKompas', 'TjanVeldplaat', 'TjanSpoel', 'TjanIJzer', 'TjanRelaisModel',
     'TjanSchommel', 'TjanElektromotor', 'TjanNulmeter', 'TjanDraaimagneet', 'TjanTransformator',
     'TjanWisselbron', 'TjanZekering', 'TjanMeter', 'TjanSimFlipFlop', 'TjanLed2', 'TjanCondensator',
     'TjanPotmeter', 'TjanDiode', 'TjanScoop', 'TjanWattMeter', 'TjanWissel2',
-    'TjanStappenmotor', 'TjanServo', 'TjanVentilator', 'TjanHoekSensor');
+    'TjanStappenmotor', 'TjanServo', 'TjanVentilator', 'TjanHoekSensor', 'TjanTransportband', 'TjanInductieSensor');
   KlassenGevorderden: array[0..16] of string = (
     'TjanLogicRun', 'TjanSimPersoon', 'TjanSimWagen', 'TjanSimMuziek', 'TjanSimVerkeerslicht',
     'TjanSimSlagboom', 'TjanSimMotor', 'TjanSimStappenteller', 'TjanSimStopwatch',

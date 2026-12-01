@@ -1,0 +1,60 @@
+<!-- titel: Lesson 46 - Counting metal on a conveyor belt -->
+  <p class="crumb"><a href="leerpad.html">Learning path</a> &rsaquo; <a href="leerpad.html#motoren">Motors</a> &rsaquo; Lesson 46 of 46 &nbsp;&middot;&nbsp; Level: <a href="instellingen.html#niveau">Extended</a></p>
+  <h1>Counting metal on a conveyor belt</h1>
+  <div class="goal"><strong>Goal:</strong> count the metal blocks on a conveyor belt with an <b>inductive sensor</b>. The sensor
+  simply lets the plastic pass.</div>
+
+  <p><a class="open" href="../../panels/lessen/les46-metaal-tellen.lpl">&#9654; Open this example</a></p>
+  <figure>
+    <img src="../img/les46.png" alt="A conveyor belt with metal (Fe) and plastic (PE) blocks; above it an inductive sensor whose contact goes to the count input of a counter; the counter drives a display">
+    <figcaption>A metal block is under the sensor: the orange LED is lit, the contact is closed and the counter has counted it.</figcaption>
+  </figure>
+
+  <h2>The conveyor belt</h2>
+  <p>A small motor runs the <a href="voeding.html#transportband"><img src="../img/pal-transportband.png" class="ico" alt="">conveyor belt</a>
+  as soon as it gets at least 3&nbsp;V. On the belt lie blocks in a fixed order: grey with <b>Fe</b> is metal (iron), yellow with
+  <b>PE</b> is plastic. They come onto the belt on the left and fall off on the right.</p>
+
+  <h2>The inductive sensor</h2>
+  <p>In the blue tip of the <a href="voeding.html#inductiesensor"><img src="../img/pal-inductiesensor.png" class="ico" alt="">inductive
+  sensor</a> sits a small coil with an alternating magnetic field. When metal comes right in front of the tip, small currents flow
+  in that metal (<b>eddy currents</b>). The sensor notices this and switches: the contact closes and the orange LED lights. No
+  currents flow in plastic, so it does not see plastic. It only works up to a few millimetres: put it right above the belt.</p>
+
+  <h2>Try it</h2>
+  <ol class="steps">
+    <li>Start the simulation and switch on the switch at the bottom: the belt runs.</li>
+    <li>Watch the sensor. When an <b>Fe</b> block comes under it, the LED lights and the counter adds one. A <b>PE</b> block simply
+      passes.</li>
+    <li>The display shows how many metal blocks have passed. The push button at the top resets the counter to 0.</li>
+  </ol>
+
+  <h2>Task 1: how much metal?</h2>
+  <p>Reset the counter and let 8 blocks pass. What does the counter show?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>4. The belt repeats the order metal, plastic, metal, metal, plastic, metal, plastic, plastic: every 8 blocks contain 4 metal
+    blocks.</p>
+  </details>
+
+  <h2>Task 2: too far</h2>
+  <p>Stop the simulation and move the sensor two grid points higher. Start again. What happens?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>Below the tip it says <b>too far</b>, and the counter no longer counts. An inductive sensor only sees metal up to a few
+    millimetres. In a factory you therefore mount it close to what it must detect.</p>
+  </details>
+
+  <h2>Task 3: counting all blocks</h2>
+  <p>You want to count all blocks, plastic too. Can this sensor do that?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>No: an inductive sensor only sees metal. To count everything you need a sensor that sees every block, for example a light
+    barrier: a lamp on one side of the belt and an <a href="les40.html">LDR</a> on the other.</p>
+  </details>
+
+  <div class="tip"><strong>In real life:</strong> inductive sensors are everywhere in factories: they count parts on a belt, report
+  whether a machine part is in place, or check whether a jar has its metal lid. They touch nothing, do not wear and also work
+  when it is dirty or wet.</div>
+
+  <div class="pager"><a href="les45.html">&larr; Lesson 45: How far has the shaft turned?</a><a href="leerpad.html">Learning path &rarr;</a></div>

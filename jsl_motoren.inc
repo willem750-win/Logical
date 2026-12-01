@@ -1305,3 +1305,539 @@ begin
       Tr(FTaal, 'open', 'open', 'ouvert', 'offen') + ')', 1);
   FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
 end;
+
+// ============================================================
+// Transportband met blokjes van metaal en plastic
+// ============================================================
+
+const
+  BandW = 300;
+  BandH = 90;
+  BandL = 16;             // waar de band begint en eindigt (binnen het onderdeel)
+  BandR = BandW - 16;
+  BandBoven = 36;         // bovenkant van de band
+  BandOnder = 46;
+  BlokW = 26;
+  BlokH = 20;
+  BlokTop = BandBoven - BlokH;
+  BandTussen = 56;        // afstand van blokje tot blokje
+  BandMinVolt = 3.0;      // daaronder staat de band stil
+  BandPixPerVolt = 4.0;   // snelheid: pixels per seconde per volt
+  // de vaste volgorde: M = metaal, P = plastic
+  BandPatroon = 'MPMMPMPP';
+
+{ TjanTransportband }
+
+constructor TjanTransportband.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  Width := BandW;
+  Height := BandH;
+  HelpKeyword := 'transportband';
+  FSoort := 0;
+  Vullen;
+  FTimer := TTimer.Create(Self);
+  FTimer.Interval := 40;
+  FTimer.OnTimer := Tik;
+  FTimer.Enabled := True;
+end;
+
+function TjanTransportband.KanDraaien: Boolean;
+begin
+  Result := False;
+end;
+
+function TjanTransportband.StdMaat: TPoint;
+begin
+  Result := Point(BandW, BandH);
+end;
+
+function TjanTransportband.ExtraBreedte: Integer;
+begin
+  Result := 0;
+end;
+
+function TjanTransportband.PinPos(I: Integer): TPoint;
+begin
+  if I = 0 then Result := Point(1, 72) else Result := Point(BandW - 8, 72);
+end;
+
+function TjanTransportband.Ohm: Double;
+begin
+  Result := 60;
+end;
+
+function TjanTransportband.Snelheid: Double;
+var
+  U: Double;
+begin
+  U := FInVolt - FUitVolt;
+  if Abs(U) < BandMinVolt then Result := 0
+  else Result := U * BandPixPerVolt;
+end;
+
+function TjanTransportband.VolgendMetaal: Boolean;
+begin
+  case FSoort of
+    1: Result := True;
+    2: Result := False;
+  else
+    begin
+      Result := BandPatroon[FPatIdx mod Length(BandPatroon) + 1] = 'M';
+      Inc(FPatIdx);
+    end;
+  end;
+end;
+
+procedure TjanTransportband.Voeg(AX: Double);
+var
+  N: Integer;
+begin
+  N := Length(FBlokX);
+  SetLength(FBlokX, N + 1);
+  SetLength(FBlokM, N + 1);
+  FBlokX[N] := AX;
+  FBlokM[N] := VolgendMetaal;
+end;
+
+// de band opnieuw vullen: blokjes over de hele lengte, de volgorde van voor af
+procedure TjanTransportband.Vullen;
+var
+  X: Double;
+begin
+  SetLength(FBlokX, 0);
+  SetLength(FBlokM, 0);
+  FPatIdx := 0;
+  // van rechts naar links, zodat het eerste blokje van de volgorde vooraan ligt
+  X := BandR - BlokW - 10;
+  while X >= BandL do
+  begin
+    Voeg(X);
+    X := X - BandTussen;
+  end;
+  Invalidate;
+end;
+
+procedure TjanTransportband.Tik(Sender: TObject);
+var
+  V, D, MinX, MaxX: Double;
+  Dt: Double;
+  T: QWord;
+  i, j: Integer;
+begin
+  if (Parent = nil) or not Visible then Exit;
+  V := Snelheid;
+  // de echte tijd sinds de vorige tik (hoogstens 0,1 s, zodat geen blokje
+  // in een keer onder de sensor door springt)
+  T := GetTickCount64;
+  if FLaatst = 0 then FLaatst := T;
+  Dt := (T - FLaatst) / 1000;
+  FLaatst := T;
+  if Dt > 0.1 then Dt := 0.1;
+  if V = 0 then Exit;
+  D := V * Dt;
+  FSchuif := FSchuif + D;
+  for i := 0 to High(FBlokX) do FBlokX[i] := FBlokX[i] + D;
+  // blokjes die van de band vallen, weghalen
+  j := 0;
+  for i := 0 to High(FBlokX) do
+    if (FBlokX[i] < BandR) and (FBlokX[i] + BlokW > BandL) then
+    begin
+      FBlokX[j] := FBlokX[i];
+      FBlokM[j] := FBlokM[i];
+      Inc(j);
+    end;
+  SetLength(FBlokX, j);
+  SetLength(FBlokM, j);
+  // een nieuw blokje aan het begin van de band
+  MinX := 1e9; MaxX := -1e9;
+  for i := 0 to High(FBlokX) do
+  begin
+    if FBlokX[i] < MinX then MinX := FBlokX[i];
+    if FBlokX[i] > MaxX then MaxX := FBlokX[i];
+  end;
+  if V > 0 then
+  begin
+    if (Length(FBlokX) = 0) or (MinX - (BandL - BlokW) >= BandTussen) then Voeg(BandL - BlokW);
+  end
+  else
+  begin
+    if (Length(FBlokX) = 0) or (BandR - MaxX >= BandTussen) then Voeg(BandR);
+  end;
+  Invalidate;
+end;
+
+function TjanTransportband.MetaalOp(GX: Integer): Boolean;
+var
+  i: Integer;
+  X1, X2: Double;
+begin
+  Result := False;
+  for i := 0 to High(FBlokX) do
+    if FBlokM[i] then
+    begin
+      X1 := FBlokX[i]; if X1 < BandL then X1 := BandL;
+      X2 := FBlokX[i] + BlokW; if X2 > BandR then X2 := BandR;
+      if (GX >= Left + X1) and (GX <= Left + X2) then Exit(True);
+    end;
+end;
+
+function TjanTransportband.BlokBoven: Integer;
+begin
+  Result := Top + BlokTop;
+end;
+
+procedure TjanTransportband.SetSoort(const Value: Integer);
+begin
+  if (Value < 0) or (Value > 2) or (Value = FSoort) then Exit;
+  FSoort := Value;
+  Vullen;
+  UpdateHintText;
+end;
+
+procedure TjanTransportband.SoortClick(Sender: TObject);
+begin
+  if not FLock then Soort := TMenuItem(Sender).Tag;
+end;
+
+procedure TjanTransportband.LeegClick(Sender: TObject);
+begin
+  Vullen;
+end;
+
+procedure TjanTransportband.AddMenuItems(APop: TPopupMenu);
+var
+  Mi: TMenuItem;
+begin
+  Mi := TMenuItem.Create(APop);
+  Mi.Caption := Tr(FTaal, 'Blokjes', 'Blocks', 'Blocs', 'Klötze');
+  APop.Items.Add(Mi);
+  BoardMenuPin(Mi, Tr(FTaal, 'metaal en plastic', 'metal and plastic', 'métal et plastique', 'Metall und Kunststoff'), 0, FSoort = 0, not FLock, SoortClick);
+  BoardMenuPin(Mi, Tr(FTaal, 'alleen metaal', 'metal only', 'métal seulement', 'nur Metall'), 1, FSoort = 1, not FLock, SoortClick);
+  BoardMenuPin(Mi, Tr(FTaal, 'alleen plastic', 'plastic only', 'plastique seulement', 'nur Kunststoff'), 2, FSoort = 2, not FLock, SoortClick);
+  Mi := TMenuItem.Create(APop);
+  Mi.Caption := Tr(FTaal, 'Band opnieuw vullen', 'Refill the belt', 'Remplir le tapis à nouveau', 'Band neu füllen');
+  Mi.OnClick := LeegClick;
+  APop.Items.Add(Mi);
+end;
+
+procedure TjanTransportband.Paint;
+var
+  i, X1, X2, K: Integer;
+  T: string;
+begin
+  with Canvas do
+  begin
+    Pen.Style := psSolid;
+    Pen.Width := 1;
+    // het frame onder de band
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(150, 155, 165);
+    Pen.Color := RGBToColor(90, 95, 105);
+    Rectangle(BandL + 20, BandOnder, BandL + 28, 64);
+    Rectangle(BandR - 28, BandOnder, BandR - 20, 64);
+    // de band zelf
+    Brush.Color := RGBToColor(45, 45, 50);
+    Pen.Color := RGBToColor(20, 20, 25);
+    Rectangle(BandL, BandBoven, BandR, BandOnder);
+    // streepjes die meeschuiven
+    Pen.Color := RGBToColor(90, 90, 100);
+    K := Round(FSchuif) mod 12;
+    if K < 0 then K := K + 12;
+    i := BandL + K;
+    while i < BandR do
+    begin
+      MoveTo(i, BandBoven + 2); LineTo(i, BandOnder - 2);
+      Inc(i, 12);
+    end;
+    // de rollen aan de uiteinden
+    Brush.Color := RGBToColor(190, 190, 200);
+    Pen.Color := RGBToColor(60, 60, 70);
+    Ellipse(BandL - 7, BandBoven - 1, BandL + 7, BandOnder + 3);
+    Ellipse(BandR - 7, BandBoven - 1, BandR + 7, BandOnder + 3);
+    // de blokjes (alleen het stuk dat op de band ligt)
+    Font.Name := 'Arial'; Font.Size := 7; Font.Style := [fsBold];
+    for i := 0 to High(FBlokX) do
+    begin
+      X1 := Round(FBlokX[i]); X2 := X1 + BlokW;
+      if X1 < BandL then X1 := BandL;
+      if X2 > BandR then X2 := BandR;
+      if X2 <= X1 then Continue;
+      Brush.Style := bsSolid;
+      if FBlokM[i] then
+      begin
+        Brush.Color := RGBToColor(165, 170, 180);
+        Pen.Color := RGBToColor(80, 85, 95);
+      end
+      else
+      begin
+        Brush.Color := RGBToColor(250, 205, 60);
+        Pen.Color := RGBToColor(170, 120, 10);
+      end;
+      Rectangle(X1, BlokTop, X2, BandBoven);
+      if (X1 = Round(FBlokX[i])) and (X2 = Round(FBlokX[i]) + BlokW) then
+      begin
+        if FBlokM[i] then
+        begin
+          // een glansstreep op het metaal
+          Pen.Color := RGBToColor(225, 228, 235);
+          MoveTo(X1 + 3, BlokTop + 3); LineTo(X2 - 4, BlokTop + 3);
+          T := 'Fe';
+          Font.Color := RGBToColor(40, 45, 55);
+        end
+        else
+        begin
+          T := 'PE';
+          Font.Color := RGBToColor(120, 80, 0);
+        end;
+        Brush.Style := bsClear;
+        TextOut(X1 + (BlokW - TextWidth(T)) div 2, BlokTop + 5, T);
+      end;
+    end;
+    // het motortje onderaan, met de draden naar de klemmen
+    Pen.Color := clBlack;
+    MoveTo(PinPos(0).X + 7, PinPos(0).Y + 3); LineTo(BandW div 2 - 10, PinPos(0).Y + 3);
+    MoveTo(PinPos(1).X, PinPos(1).Y + 3); LineTo(BandW div 2 + 10, PinPos(1).Y + 3);
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(200, 200, 205);
+    Rectangle(BandW div 2 - 10, 66, BandW div 2 + 11, 83);
+    MoveTo(BandW div 2, 66); LineTo(BandR - 24, 50);   // de riem naar de rol
+    Brush.Style := bsClear;
+    Font.Size := 8; Font.Color := clBlack;
+    TextOut(BandW div 2 - TextWidth('M') div 2, 68, 'M');
+    Font.Size := 7; Font.Style := [];
+    Font.Color := RGBToColor(60, 60, 60);
+    if Snelheid = 0 then T := Tr(FTaal, 'stil', 'stopped', 'arrêté', 'steht')
+    else if Snelheid > 0 then T := Tr(FTaal, 'loopt', 'running', 'en marche', 'läuft') + ' →'
+    else T := '← ' + Tr(FTaal, 'loopt', 'running', 'en marche', 'läuft');
+    TextOut(BandW div 2 + 18, 70, T);
+  end;
+  PaintPin(PinPos(0).X, PinPos(0).Y, FInVolt >= RailMinVolt);
+  PaintPin(PinPos(1).X, PinPos(1).Y, FUitVolt >= RailMinVolt);
+  PaintSelection;
+end;
+
+procedure TjanTransportband.UpdateHintText;
+var
+  S: string;
+begin
+  if Snelheid = 0 then
+    S := Tr(FTaal, 'De band staat stil: minder dan 3 V.', 'The belt stands still: less than 3 V.',
+      'Le tapis est à l''arrêt : moins de 3 V.', 'Das Band steht still: weniger als 3 V.')
+  else
+    S := Tr(FTaal, 'De band loopt.', 'The belt is running.', 'Le tapis roule.', 'Das Band läuft.');
+  Hint := Tr(FTaal, 'Transportband', 'Conveyor belt', 'Tapis roulant', 'Förderband') + ': ' + OhmText(Ohm) + #13#10 +
+    StroomRegel(FStroom) + #13#10 + S + #13#10 +
+    Tr(FTaal,
+      'Een motortje laat de band lopen vanaf 3 V, sneller bij meer spanning. Grijs (Fe) is metaal, geel (PE) is plastic.' + #13#10 +
+        'Rechtsklik: welke blokjes, of de band opnieuw vullen.',
+      'A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.' + #13#10 +
+        'Right-click: which blocks, or refill the belt.',
+      'Un petit moteur fait rouler le tapis à partir de 3 V, plus vite avec plus de tension. Gris (Fe) : métal, jaune (PE) : plastique.' + #13#10 +
+        'Clic droit : quels blocs, ou remplir le tapis à nouveau.',
+      'Ein kleiner Motor lässt das Band ab 3 V laufen, schneller bei mehr Spannung. Grau (Fe) ist Metall, gelb (PE) ist Kunststoff.' + #13#10 +
+        'Rechtsklick: welche Klötze, oder das Band neu füllen.');
+end;
+
+procedure TjanTransportband.SendStatusToBar;
+begin
+  if not Assigned(FOnStatus) then Exit;
+  FOnStatus(Self, Tr(FTaal, 'Transportband', 'Conveyor belt', 'Tapis roulant', 'Förderband') + ' > ', 0);
+  FOnStatus(Self, MilliAmpText(Abs(FStroom)), 1);
+  FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
+end;
+
+// ============================================================
+// Inductieve sensor: ziet metaal op de band, plastic niet
+// ============================================================
+
+const
+  IndW = 104;
+  IndH = 80;
+  IndCilB = 22;           // breedte van de cilinder
+  IndBereik = 14;         // hoe ver hij metaal ziet (pixels, ongeveer 4 mm)
+
+{ TjanInductieSensor }
+
+constructor TjanInductieSensor.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  Width := IndW;
+  Height := IndH;
+  HelpKeyword := 'inductiesensor';
+  FTimer := TTimer.Create(Self);
+  FTimer.Interval := 40;
+  FTimer.OnTimer := Tik;
+  FTimer.Enabled := True;
+end;
+
+function TjanInductieSensor.PinCount: Integer;
+begin
+  Result := 2;
+end;
+
+function TjanInductieSensor.PinPos(I: Integer): TPoint;
+begin
+  if I = 0 then Result := Point(1, 21) else Result := Point(IndW - 8, 21);
+end;
+
+function TjanInductieSensor.KanDraaien: Boolean;
+begin
+  Result := False;
+end;
+
+function TjanInductieSensor.StdMaat: TPoint;
+begin
+  Result := Point(IndW, IndH);
+end;
+
+function TjanInductieSensor.ExtraBreedte: Integer;
+begin
+  Result := 0;
+end;
+
+// geen hendel: alleen metaal zet hem om
+function TjanInductieSensor.HandleClick(X, Y: Integer): Boolean;
+begin
+  Result := False;
+end;
+
+procedure TjanInductieSensor.AddMenuItems(APop: TPopupMenu);
+begin
+  // geen soorten zoals bij de schakelaar
+end;
+
+procedure TjanInductieSensor.Tik(Sender: TObject);
+var
+  i, GX, Gat: Integer;
+  C: TControl;
+  Ziet, OpBand: Boolean;
+begin
+  if (Parent = nil) or not Visible then Exit;
+  Ziet := False;
+  OpBand := False;
+  GX := Left + IndW div 2;
+  for i := 0 to Parent.ControlCount - 1 do
+  begin
+    C := Parent.Controls[i];
+    if (C is TjanTransportband) and (GX >= C.Left + BandL) and (GX <= C.Left + BandR) then
+    begin
+      // de neus van de sensor (onderkant) vlak boven de blokjes?
+      Gat := TjanTransportband(C).BlokBoven - (Top + IndH);
+      if (Gat >= -6) and (Gat <= IndBereik) then
+      begin
+        OpBand := True;
+        if TjanTransportband(C).MetaalOp(GX) then Ziet := True;
+      end;
+    end;
+  end;
+  if OpBand <> FBand then
+  begin
+    FBand := OpBand;
+    UpdateHintText;
+  end;
+  Aan := Ziet;
+end;
+
+procedure TjanInductieSensor.Paint;
+var
+  CX, YC, i: Integer;
+  S: string;
+begin
+  CX := IndW div 2;
+  YC := PinPos(0).Y + 3;
+  with Canvas do
+  begin
+    Pen.Style := psSolid;
+    Pen.Width := 1;
+    // het contact bovenaan: open of dicht
+    Pen.Color := clBlack;
+    MoveTo(PinPos(0).X + 7, YC); LineTo(CX - 16, YC);
+    MoveTo(CX + 16, YC); LineTo(PinPos(1).X, YC);
+    Brush.Style := bsSolid; Brush.Color := clBlack;
+    Ellipse(CX - 19, YC - 3, CX - 13, YC + 3);
+    Ellipse(CX + 13, YC - 3, CX + 19, YC + 3);
+    Pen.Width := 2;
+    if Aan then
+    begin
+      Pen.Color := clRed;
+      MoveTo(CX - 16, YC); LineTo(CX + 16, YC);
+    end
+    else
+    begin
+      Pen.Color := clBlack;
+      MoveTo(CX - 16, YC); LineTo(CX + 12, YC - 11);
+    end;
+    Pen.Width := 1;
+    // de cilinder met schroefdraad, de neus onderaan
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(185, 190, 200);
+    Pen.Color := RGBToColor(80, 85, 95);
+    Rectangle(CX - IndCilB div 2, 32, CX + IndCilB div 2, IndH - 8);
+    Pen.Color := RGBToColor(130, 135, 145);
+    i := 36;
+    while i < IndH - 12 do
+    begin
+      MoveTo(CX - IndCilB div 2 + 1, i); LineTo(CX + IndCilB div 2 - 1, i + 2);
+      Inc(i, 4);
+    end;
+    // twee moeren
+    Brush.Color := RGBToColor(150, 155, 165);
+    Pen.Color := RGBToColor(70, 75, 85);
+    Rectangle(CX - IndCilB div 2 - 4, 42, CX + IndCilB div 2 + 4, 47);
+    Rectangle(CX - IndCilB div 2 - 4, 56, CX + IndCilB div 2 + 4, 61);
+    // de neus (blauw kunststof)
+    Brush.Color := RGBToColor(40, 90, 200);
+    Pen.Color := RGBToColor(20, 40, 90);
+    Rectangle(CX - IndCilB div 2, IndH - 8, CX + IndCilB div 2, IndH);
+    // het ledje
+    if Aan then Brush.Color := RGBToColor(255, 150, 20) else Brush.Color := RGBToColor(110, 70, 30);
+    Pen.Color := RGBToColor(80, 40, 0);
+    Ellipse(CX - 4, 33, CX + 4, 41);
+    // opschrift
+    Brush.Style := bsClear;
+    Font.Name := 'Arial'; Font.Size := 7; Font.Style := [];
+    Font.Color := clNavy;
+    if Aan then S := Tr(FTaal, 'metaal', 'metal', 'métal', 'Metall')
+    else if FBand then S := Tr(FTaal, 'niets', 'nothing', 'rien', 'nichts')
+    else S := Tr(FTaal, 'te ver', 'too far', 'trop loin', 'zu weit');
+    TextOut(CX + IndCilB div 2 + 3, IndH - 12, S);
+  end;
+  PaintPin(PinPos(0).X, PinPos(0).Y, FPinV[0] >= RailMinVolt);
+  PaintPin(PinPos(1).X, PinPos(1).Y, FPinV[1] >= RailMinVolt);
+  PaintSelection;
+end;
+
+procedure TjanInductieSensor.UpdateHintText;
+var
+  S: string;
+begin
+  if not FBand then
+    S := Tr(FTaal, 'Zet de sensor vlak boven een transportband: de blauwe neus net boven de blokjes.',
+      'Put the sensor right above a conveyor belt: the blue tip just above the blocks.',
+      'Placez le capteur juste au-dessus d''un tapis roulant : le nez bleu juste au-dessus des blocs.',
+      'Setzen Sie den Sensor direkt über ein Förderband: die blaue Spitze knapp über den Klötzen.')
+  else if Aan then
+    S := Tr(FTaal, 'Er is metaal onder de sensor: het contact is dicht.', 'There is metal under the sensor: the contact is closed.',
+      'Il y a du métal sous le capteur : le contact est fermé.', 'Unter dem Sensor ist Metall: Der Kontakt ist geschlossen.')
+  else
+    S := Tr(FTaal, 'Geen metaal onder de sensor: het contact is open.', 'No metal under the sensor: the contact is open.',
+      'Pas de métal sous le capteur : le contact est ouvert.', 'Kein Metall unter dem Sensor: Der Kontakt ist offen.');
+  Hint := Tr(FTaal, 'Inductieve sensor', 'Inductive sensor', 'Capteur inductif', 'Induktiver Sensor') + #13#10 + S + #13#10 +
+    Tr(FTaal,
+      'Hij ziet metaal zonder het aan te raken, tot een paar millimeter ver; plastic ziet hij niet.',
+      'It detects metal without touching it, up to a few millimetres away; it does not see plastic.',
+      'Il détecte le métal sans le toucher, jusqu''à quelques millimètres ; il ne voit pas le plastique.',
+      'Er erkennt Metall ohne Berührung, bis wenige Millimeter weit; Kunststoff sieht er nicht.');
+end;
+
+procedure TjanInductieSensor.SendStatusToBar;
+begin
+  if not Assigned(FOnStatus) then Exit;
+  FOnStatus(Self, Tr(FTaal, 'Inductieve sensor', 'Inductive sensor', 'Capteur inductif', 'Induktiver Sensor') + ' > ', 0);
+  if Aan then
+    FOnStatus(Self, Tr(FTaal, 'metaal: dicht', 'metal: closed', 'métal : fermé', 'Metall: geschlossen'), 1)
+  else
+    FOnStatus(Self, Tr(FTaal, 'geen metaal: open', 'no metal: open', 'pas de métal : ouvert', 'kein Metall: offen'), 1);
+  FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
+end;

@@ -1,0 +1,60 @@
+<!-- titel: Les 46 - Metaal tellen op een transportband -->
+  <p class="crumb"><a href="leerpad.html">Leerpad</a> &rsaquo; <a href="leerpad.html#motoren">Motoren</a> &rsaquo; Les 46 van 46 &nbsp;&middot;&nbsp; Niveau: <a href="instellingen.html#niveau">Uitgebreid</a></p>
+  <h1>Metaal tellen op een transportband</h1>
+  <div class="goal"><strong>Doel:</strong> met een <b>inductieve sensor</b> de blokjes metaal op een transportband tellen.
+  Het plastic laat de sensor gewoon voorbijgaan.</div>
+
+  <p><a class="open" href="../../panels/lessen/les46-metaal-tellen.lpl">&#9654; Open dit voorbeeld</a></p>
+  <figure>
+    <img src="../img/les46.png" alt="Een transportband met blokjes van metaal (Fe) en plastic (PE); erboven een inductieve sensor waarvan het contact naar de telingang van een teller gaat; de teller stuurt een display">
+    <figcaption>Een blokje metaal ligt onder de sensor: het oranje ledje brandt, het contact is dicht en de teller heeft het geteld.</figcaption>
+  </figure>
+
+  <h2>De transportband</h2>
+  <p>Een motortje laat de <a href="voeding.html#transportband"><img src="../img/pal-transportband.png" class="ico" alt="">transportband</a>
+  lopen zodra hij minstens 3&nbsp;V krijgt. Op de band liggen blokjes in een vaste volgorde: grijs met <b>Fe</b> is metaal (ijzer),
+  geel met <b>PE</b> is plastic. Ze komen links op de band en vallen er rechts af.</p>
+
+  <h2>De inductieve sensor</h2>
+  <p>In de blauwe neus van de <a href="voeding.html#inductiesensor"><img src="../img/pal-inductiesensor.png" class="ico" alt="">inductieve
+  sensor</a> zit een spoeltje met een wisselend magnetisch veld. Komt er metaal vlak voor de neus, dan lopen er kleine stroompjes
+  in dat metaal (<b>wervelstromen</b>). De sensor merkt dat en schakelt: het contact gaat dicht en het oranje ledje brandt. In
+  plastic lopen geen stroompjes, dus plastic ziet hij niet. Hij werkt maar tot een paar millimeter ver: zet hem vlak boven de band.</p>
+
+  <h2>Probeer het</h2>
+  <ol class="steps">
+    <li>Start de simulatie en zet de schakelaar onderaan aan: de band loopt.</li>
+    <li>Kijk naar de sensor. Komt er een blokje <b>Fe</b> onder, dan gaat het ledje aan en telt de teller er een bij. Een blokje
+      <b>PE</b> laat hij gewoon voorbijgaan.</li>
+    <li>Het display toont hoeveel blokjes metaal er al voorbij zijn. Met de drukknop bovenaan zet je de teller terug op 0.</li>
+  </ol>
+
+  <h2>Opdracht 1: hoeveel metaal?</h2>
+  <p>Zet de teller op 0 en laat 8 blokjes voorbijkomen. Hoeveel telt de teller?</p>
+  <details>
+    <summary>Oplossing</summary>
+    <p>4. De band herhaalt de volgorde metaal, plastic, metaal, metaal, plastic, metaal, plastic, plastic: in elke 8 blokjes zitten
+    4 blokjes metaal.</p>
+  </details>
+
+  <h2>Opdracht 2: te ver</h2>
+  <p>Stop de simulatie en schuif de sensor twee rasterpunten hoger. Start opnieuw. Wat gebeurt er?</p>
+  <details>
+    <summary>Oplossing</summary>
+    <p>Onder de neus staat <b>te ver</b>, en de teller telt niets meer. Een inductieve sensor ziet metaal maar tot een paar
+    millimeter ver. In een fabriek monteer je hem daarom vlak bij wat hij moet zien.</p>
+  </details>
+
+  <h2>Opdracht 3: alle blokjes tellen</h2>
+  <p>Je wil alle blokjes tellen, ook het plastic. Lukt dat met deze sensor?</p>
+  <details>
+    <summary>Oplossing</summary>
+    <p>Nee: een inductieve sensor ziet alleen metaal. Om alles te tellen heb je een sensor nodig die elk blokje ziet, bijvoorbeeld
+    een lichtsluis: een lampje aan de ene kant van de band en een <a href="les40.html">LDR</a> aan de andere kant.</p>
+  </details>
+
+  <div class="tip"><strong>In het echt:</strong> inductieve sensoren zie je overal in fabrieken: ze tellen onderdelen op een band,
+  melden of een machinedeel op zijn plaats staat, of controleren of er een metalen deksel op een pot zit. Ze raken niets aan,
+  slijten niet en werken ook als het vuil of nat is.</div>
+
+  <div class="pager"><a href="les45.html">&larr; Les 45: Hoe ver is de as gedraaid?</a><a href="leerpad.html">Leerpad &rarr;</a></div>

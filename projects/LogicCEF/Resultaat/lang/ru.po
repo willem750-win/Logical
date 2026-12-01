@@ -2731,3 +2731,69 @@ msgstr "Контакт замкнут начиная с порога (оранж
 
 msgid "No motor on the panel: set the angle with the slider."
 msgstr "На панели нет двигателя: задайте угол ползунком."
+
+msgid "create conveyor belt"
+msgstr "создать конвейер"
+
+msgid "create inductive sensor"
+msgstr "создать индуктивный датчик"
+
+msgid "Blocks"
+msgstr "Бруски"
+
+msgid "metal and plastic"
+msgstr "металл и пластик"
+
+msgid "metal only"
+msgstr "только металл"
+
+msgid "plastic only"
+msgstr "только пластик"
+
+msgid "Refill the belt"
+msgstr "Заново заполнить конвейер"
+
+msgid "running"
+msgstr "едет"
+
+msgid "The belt stands still: less than 3 V."
+msgstr "Конвейер стоит: меньше 3 В."
+
+msgid "The belt is running."
+msgstr "Конвейер едет."
+
+msgid "Conveyor belt"
+msgstr "Конвейер"
+
+msgid "A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.\nRight-click: which blocks, or refill the belt."
+msgstr "Маленький мотор двигает конвейер от 3 В, быстрее при большем напряжении. Серый (Fe) — металл, жёлтый (PE) — пластик.\nПравый щелчок: какие бруски, или заново заполнить конвейер."
+
+msgid "metal"
+msgstr "металл"
+
+msgid "nothing"
+msgstr "ничего"
+
+msgid "too far"
+msgstr "слишком далеко"
+
+msgid "Put the sensor right above a conveyor belt: the blue tip just above the blocks."
+msgstr "Поставьте датчик прямо над конвейером: синий наконечник чуть выше брусков."
+
+msgid "There is metal under the sensor: the contact is closed."
+msgstr "Под датчиком металл: контакт замкнут."
+
+msgid "No metal under the sensor: the contact is open."
+msgstr "Под датчиком нет металла: контакт разомкнут."
+
+msgid "Inductive sensor"
+msgstr "Индуктивный датчик"
+
+msgid "It detects metal without touching it, up to a few millimetres away; it does not see plastic."
+msgstr "Обнаруживает металл без касания, на расстоянии до нескольких миллиметров; пластик не видит."
+
+msgid "metal: closed"
+msgstr "металл: замкнут"
+
+msgid "no metal: open"
+msgstr "нет металла: разомкнут"

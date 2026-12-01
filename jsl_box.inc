@@ -408,6 +408,8 @@ begin
   FHServo:='maak Servomotor';
   FHVent:='maak Ventilator';
   FHHoek:='maak Hall-hoeksensor (AS5600)';
+  FHBand:='maak Transportband';
+  FHInd:='maak Inductieve sensor';
   FHK8055In:='maak K8055-ingang (echte drukknop)';
   FHK8055Uit:='maak K8055-uitgang (echte uitgang)';
   FHK8055Ana:='maak K8055-analoge ingang (draaiknop, 0 tot 5 V)';
@@ -1504,7 +1506,7 @@ begin
     // TjanWeerstand;h;l;t;w;soort;
     if (obj[1] = 'TjanBron') or (obj[1] = 'TjanZekering') or (obj[1] = 'TjanAmpMeter') or
        (obj[1] = 'TjanWeerstand') or
-       (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanHoekSensor') or (obj[1] = 'TjanVoltmeter2') or
+       (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanHoekSensor') or (obj[1] = 'TjanInductieSensor') or (obj[1] = 'TjanTransportband') or (obj[1] = 'TjanVoltmeter2') or
        (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') or (obj[1] = 'TjanK8055DA') or (obj[1] = 'TjanBoardAna') or (obj[1] = 'TjanBoardPWM') then
     begin
       with TStringList.Create do
@@ -1538,6 +1540,8 @@ begin
           else if obj[1] = 'TjanServo' then VD := TjanServo.Create(Self)
           else if obj[1] = 'TjanVentilator' then VD := TjanVentilator.Create(Self)
           else if obj[1] = 'TjanHoekSensor' then VD := TjanHoekSensor.Create(Self)
+          else if obj[1] = 'TjanInductieSensor' then VD := TjanInductieSensor.Create(Self)
+          else if obj[1] = 'TjanTransportband' then VD := TjanTransportband.Create(Self)
           else if obj[1] = 'TjanBoardIn' then VD := TjanBoardIn.Create(Self)
           else if obj[1] = 'TjanBoardUit' then VD := TjanBoardUit.Create(Self)
           else if obj[1] = 'TjanK8055In' then VD := TjanK8055In.Create(Self)
@@ -1582,6 +1586,15 @@ begin
           begin
             // TjanZoemer2;h;l;t;w;geluid;  (zonder veld: geluid aan)
             if Count >= 5 then TjanZoemer2(VD).Geluid := Trim(Strings[4]) <> '0';
+          end
+          else if VD is TjanTransportband then
+          begin
+            // TjanTransportband;h;l;t;w;soort blokjes;
+            if Count >= 5 then TjanTransportband(VD).Soort := StrToIntDef(Trim(Strings[4]), 0);
+          end
+          else if VD is TjanInductieSensor then
+          begin
+            // geen extra velden
           end
           else if VD is TjanVentilator then
           begin
@@ -2625,6 +2638,8 @@ begin
     42: D := TjanBoardAna.Create(Self);
     43: D := TjanBoardPWM.Create(Self);
     44: D := TjanHoekSensor.Create(Self);
+    45: D := TjanTransportband.Create(Self);
+    46: D := TjanInductieSensor.Create(Self);
   else
     D := TjanAmpMeter.Create(Self);
   end;
@@ -3253,6 +3268,42 @@ begin
           Pie(CX - 7, CY - 7, CX + 8, CY + 8, CX + 7, CY - 7, CX - 7, CY + 7);
           Brush.Color := RGBToColor(200, 200, 200);
           Ellipse(Rect(CX - 2, CY - 2, CX + 3, CY + 3));
+          Pen.Color := clBlack;
+        end;
+      45:
+        begin
+          // transportband: donkere band met twee rollen, een grijs en een geel blokje
+          Brush.Style := bsSolid;
+          Brush.Color := RGBToColor(45, 45, 50);
+          Pen.Color := RGBToColor(20, 20, 25);
+          Rectangle(Rect(CX - 10, CY + 2, CX + 11, CY + 6));
+          Brush.Color := RGBToColor(190, 190, 200);
+          Pen.Color := RGBToColor(60, 60, 70);
+          Ellipse(Rect(CX - 12, CY + 1, CX - 7, CY + 7));
+          Ellipse(Rect(CX + 8, CY + 1, CX + 13, CY + 7));
+          Brush.Color := RGBToColor(165, 170, 180);
+          Pen.Color := RGBToColor(80, 85, 95);
+          Rectangle(Rect(CX - 7, CY - 5, CX - 1, CY + 2));
+          Brush.Color := RGBToColor(250, 205, 60);
+          Pen.Color := RGBToColor(170, 120, 10);
+          Rectangle(Rect(CX + 2, CY - 5, CX + 8, CY + 2));
+          Pen.Color := clBlack;
+        end;
+      46:
+        begin
+          // inductieve sensor: grijze cilinder met blauwe neus en een oranje ledje
+          Brush.Style := bsSolid;
+          Brush.Color := RGBToColor(185, 190, 200);
+          Pen.Color := RGBToColor(80, 85, 95);
+          Rectangle(Rect(CX - 4, CY - 9, CX + 5, CY + 6));
+          Brush.Color := RGBToColor(150, 155, 165);
+          Rectangle(Rect(CX - 6, CY - 3, CX + 7, CY));
+          Brush.Color := RGBToColor(40, 90, 200);
+          Pen.Color := RGBToColor(20, 40, 90);
+          Rectangle(Rect(CX - 4, CY + 6, CX + 5, CY + 10));
+          Brush.Color := RGBToColor(255, 150, 20);
+          Pen.Color := RGBToColor(80, 40, 0);
+          Ellipse(Rect(CX - 2, CY - 8, CX + 3, CY - 3));
           Pen.Color := clBlack;
         end;
       38, 39, 40, 41:

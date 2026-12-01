@@ -2731,3 +2731,69 @@ msgstr "しきい値（オレンジの三角）から接点が閉じます。右
 
 msgid "No motor on the panel: set the angle with the slider."
 msgstr "パネルにモーターがありません：スライダーで角度を設定してください。"
+
+msgid "create conveyor belt"
+msgstr "ベルトコンベアを作成"
+
+msgid "create inductive sensor"
+msgstr "誘導形センサーを作成"
+
+msgid "Blocks"
+msgstr "ブロック"
+
+msgid "metal and plastic"
+msgstr "金属とプラスチック"
+
+msgid "metal only"
+msgstr "金属のみ"
+
+msgid "plastic only"
+msgstr "プラスチックのみ"
+
+msgid "Refill the belt"
+msgstr "ベルトに並べ直す"
+
+msgid "running"
+msgstr "動作中"
+
+msgid "The belt stands still: less than 3 V."
+msgstr "ベルトは止まっています：3 V未満です。"
+
+msgid "The belt is running."
+msgstr "ベルトが動いています。"
+
+msgid "Conveyor belt"
+msgstr "ベルトコンベア"
+
+msgid "A small motor runs the belt from 3 V, faster with more voltage. Grey (Fe) is metal, yellow (PE) is plastic.\nRight-click: which blocks, or refill the belt."
+msgstr "小さなモーターが3 Vからベルトを動かし、電圧が高いほど速くなります。灰色（Fe）は金属、黄色（PE）はプラスチックです。\n右クリック：ブロックの種類、またはベルトに並べ直す。"
+
+msgid "metal"
+msgstr "金属"
+
+msgid "nothing"
+msgstr "なし"
+
+msgid "too far"
+msgstr "遠すぎ"
+
+msgid "Put the sensor right above a conveyor belt: the blue tip just above the blocks."
+msgstr "センサーをベルトコンベアのすぐ上に置いてください：青い先端をブロックのすぐ上に。"
+
+msgid "There is metal under the sensor: the contact is closed."
+msgstr "センサーの下に金属があります：接点は閉じています。"
+
+msgid "No metal under the sensor: the contact is open."
+msgstr "センサーの下に金属がありません：接点は開いています。"
+
+msgid "Inductive sensor"
+msgstr "誘導形センサー"
+
+msgid "It detects metal without touching it, up to a few millimetres away; it does not see plastic."
+msgstr "金属に触れずに数ミリ先まで検出します。プラスチックは検出しません。"
+
+msgid "metal: closed"
+msgstr "金属：閉"
+
+msgid "no metal: open"
+msgstr "金属なし：開"
