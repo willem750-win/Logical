@@ -1,0 +1,127 @@
+<!-- titel: Les 45 - Hoe ver is de as gedraaid? -->
+  <p class="crumb"><a href="leerpad.html">Leerpad</a> &rsaquo; <a href="leerpad.html#motoren">Motoren</a> &rsaquo; Les 45 van 45 &nbsp;&middot;&nbsp; Niveau: <a href="instellingen.html#niveau">Uitgebreid</a></p>
+  <h1>Hoe ver is de as gedraaid?</h1>
+  <div class="goal"><strong>Doel:</strong> met een <b>Hall-hoeksensor</b> meten hoe ver de as van een motor gedraaid is, en
+  een lamp laten aangaan zodra de as 90&deg; gedraaid is.</div>
+
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor.lpl">&#9654; Open dit voorbeeld</a></p>
+  <figure>
+    <img src="../img/les45.png" alt="De stappenmotor van les 43 met vier drukknoppen; eronder een Hall-hoeksensor die 90 graden meet; zijn contact is dicht en de lamp brandt">
+    <figcaption>Na 12 stappen van 7,5&deg; staat de as op 90&deg;: het contact van de hoeksensor is dicht en de lamp brandt.</figcaption>
+  </figure>
+
+  <h2>De Hall-hoeksensor</h2>
+  <p>Op het uiteinde van de as zit een rond magneetje: de ene helft is een noordpool (N), de andere een zuidpool (Z). Vlak ervoor
+  zit een chip met <b>Hall-sensoren</b>. Die meten in welke richting het magnetisch veld wijst, en dus hoe ver de as gedraaid is:
+  van 0 tot 360&deg;, zonder de as aan te raken. Zo&rsquo;n chip heet bijvoorbeeld <b>AS5600</b>.</p>
+  <p>De <a href="voeding.html#hoeksensor"><img src="../img/pal-hoeksensor.png" class="ico" alt="">hoeksensor</a> in Logic meet de as
+  van de dichtstbijzijnde motor op het paneel: hier de stappenmotor van <a href="les43.html">les 43</a>. Het oranje driehoekje is
+  de <b>drempel</b>: vanaf die hoek is het contact onderaan dicht, en brandt de lamp.</p>
+
+  <h2>Probeer het</h2>
+  <ol class="steps">
+    <li>Start de simulatie. De as staat op 0&deg;, het contact is open en de lamp is uit.</li>
+    <li>Druk de knoppen A, B, C en D om de beurt in. Elke druk is een stap van 7,5&deg; (48 stappen per omwenteling), en de
+      hoeksensor draait mee.</li>
+    <li>Na 12 stappen staat de as op 90&deg;: het contact gaat dicht en de lamp brandt.</li>
+    <li>Druk de knoppen in omgekeerde volgorde (D, C, B, A): de as draait terug, en onder 90&deg; gaat de lamp weer uit.</li>
+  </ol>
+
+  <h2>Opdracht 1: een andere drempel</h2>
+  <p>Kies met rechtsklik op de hoeksensor <b>Drempel</b> &rsaquo; <b>180&deg;</b>. Hoeveel stappen zijn nu nodig voor de lamp aangaat?</p>
+  <details>
+    <summary>Oplossing</summary>
+    <p>24 stappen: 24 &times; 7,5&deg; = 180&deg;. De sensor meet de hoek, los van het aantal stappen: ook als een stap mislukt
+    (de as wordt tegengehouden), meet hij de echte stand van de as.</p>
+  </details>
+
+  <h2>Opdracht 2: een servo meten</h2>
+  <p>Zet de servo en de potentiometer van <a href="les44.html">les 44</a> op het paneel, dichter bij de hoeksensor dan de
+  stappenmotor. Bij welke spanning op S gaat de lamp aan (drempel 90&deg;)?</p>
+  <details>
+    <summary>Oplossing</summary>
+    <p>Bij 2,5&nbsp;V: de servo draait 36&deg; per volt, en 2,5 &times; 36 = 90&deg;. De hoeksensor meet altijd de dichtstbijzijnde motor.</p>
+  </details>
+
+  <div class="tip"><strong>In het echt:</strong> een hoeksensor met Hall-sensoren slijt niet, want niets raakt elkaar. Je vindt
+  hem in elektronische draaiknoppen, stuurinrichtingen, robotgewrichten en de gashendel van een e-step. Een potentiometer meet ook
+  een hoek, maar zijn loper slijt.</div>
+
+  <h2 id="arduino">Met een echte AS5600</h2>
+  <p>Een AS5600-module (een paar euro, met het magneetje erbij) heeft een uitgang <b>OUT</b> die 0 tot 5&nbsp;V geeft voor 0 tot
+  360&deg;. Sluit hem aan op de analoge pin <b>A0</b> van een Arduino met StandardFirmata. In de Arduino-versie stuurt het contact
+  van de hoeksensor het ledje <b>L</b> (pin 13) op het board.</p>
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor-arduino.lpl">&#9654; Open de Arduino-versie</a></p>
+  <figure>
+    <svg viewBox="0 0 600 340" role="img" aria-label="Aansluitschema: VCC van de AS5600 aan 5V, GND en DIR aan GND, OUT aan A0; een rond magneetje boven de chip" style="max-width:600px;background:#fff;border:1px solid #ccc;border-radius:6px">
+    <g font-family="Arial, sans-serif" font-size="12">
+    <rect x="40" y="20" width="520" height="150" rx="12" fill="#1f5aa6" stroke="#0d3a75" stroke-width="2"/>
+    <rect x="28" y="40" width="44" height="46" fill="#b8b8b8" stroke="#777"/><text x="50" y="68" text-anchor="middle" font-size="11">USB</text>
+    <text x="150" y="80" text-anchor="middle" fill="#fff" font-size="26" font-weight="bold">UNO</text>
+    <rect x="192" y="140" width="186" height="18" fill="#222"/><text x="285" y="128" text-anchor="middle" fill="#fff" font-size="10">POWER</text>
+    <rect x="205" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="210" y="112" text-anchor="middle" fill="#fff" font-size="10">RES</text>
+    <rect x="235" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="240" y="112" text-anchor="middle" fill="#fff" font-size="10">3.3V</text>
+    <rect x="265" y="144" width="10" height="10" fill="#e00000" stroke="#ddd" stroke-width="0.5"/>
+    <text x="270" y="112" text-anchor="middle" fill="#fff" font-size="10">5V</text>
+    <rect x="295" y="144" width="10" height="10" fill="#555" stroke="#ddd" stroke-width="0.5"/>
+    <text x="300" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="325" y="144" width="10" height="10" fill="#333" stroke="#ddd" stroke-width="0.5"/>
+    <text x="330" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="355" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="360" y="112" text-anchor="middle" fill="#fff" font-size="10">VIN</text>
+    <rect x="388" y="140" width="160" height="18" fill="#222"/><text x="465" y="128" text-anchor="middle" fill="#fff" font-size="10">ANALOG IN</text>
+    <rect x="395" y="144" width="10" height="10" fill="#2a9d3a" stroke="#ddd" stroke-width="0.5"/>
+    <text x="400" y="112" text-anchor="middle" fill="#fff" font-size="10">A0</text>
+    <rect x="421" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="426" y="112" text-anchor="middle" fill="#fff" font-size="10">A1</text>
+    <rect x="447" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="452" y="112" text-anchor="middle" fill="#fff" font-size="10">A2</text>
+    <rect x="473" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="478" y="112" text-anchor="middle" fill="#fff" font-size="10">A3</text>
+    <rect x="499" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="504" y="112" text-anchor="middle" fill="#fff" font-size="10">A4</text>
+    <rect x="525" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="530" y="112" text-anchor="middle" fill="#fff" font-size="10">A5</text>
+    <!-- de AS5600-module -->
+    <rect x="200" y="230" width="150" height="80" rx="6" fill="#1a3f8f" stroke="#0d2350" stroke-width="2"/>
+    <rect x="262" y="262" width="26" height="22" fill="#222"/>
+    <text x="275" y="300" text-anchor="middle" fill="#fff" font-size="10">AS5600</text>
+    <circle cx="275" cy="273" r="20" fill="none" stroke="#999" stroke-dasharray="3,3"/>
+    <path d="M255 273 A20 20 0 0 1 295 273 Z" fill="#d22" opacity="0.85"/><path d="M255 273 A20 20 0 0 0 295 273 Z" fill="#2a5ad8" opacity="0.85"/>
+    <text x="275" y="268" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">N</text>
+    <text x="275" y="286" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Z</text>
+    <text x="275" y="327" text-anchor="middle" fill="#333" font-size="11">magneetje 1 tot 3 mm boven de chip</text>
+    <rect x="210" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="214" y="248" text-anchor="middle" fill="#fff" font-size="9">VCC</text>
+    <rect x="232" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="236" y="248" text-anchor="middle" fill="#fff" font-size="9">GND</text>
+    <rect x="310" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="314" y="248" text-anchor="middle" fill="#fff" font-size="9">DIR</text>
+    <rect x="332" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="336" y="248" text-anchor="middle" fill="#fff" font-size="9">OUT</text>
+    <path d="M270 154 V190 H214 V226" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M300 154 V200 H236 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M330 154 V200 H314 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M400 154 V212 H336 V226" fill="none" stroke="#2a9d3a" stroke-width="3" stroke-linejoin="round"/>
+    </g></svg>
+    <figcaption><b>VCC</b> aan 5V, <b>GND</b> en <b>DIR</b> aan GND, <b>OUT</b> aan A0. Het magneetje ligt 1 tot 3&nbsp;mm boven de
+    chip, met het midden precies boven het midden van de chip.</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/les45-arduino.png" alt="Een hoeksensor op A0 die 135 graden meet; zijn contact is dicht en de uitgang UNO D13 brandt">
+    <figcaption>De echte as staat op 135&deg;: meer dan de drempel van 90&deg;, dus het ledje L op het board brandt.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Trek de USB-kabel uit en sluit de module aan zoals op het schema. <b>DIR</b> aan GND kiest de draairichting: rechtsom is
+      een grotere hoek.</li>
+    <li>Kleef het magneetje op het einde van een as of een draaiknop, of hou het met je vingers boven de chip.</li>
+    <li>Steek de kabel in, open de Arduino-versie, verbind het board en start de simulatie. Rechtsklik op de hoeksensor &rsaquo;
+      <b>Echte AS5600 op het Arduino-board</b> staat al op A0.</li>
+    <li>Draai het magneetje: de hoek op het scherm volgt. Voorbij 90&deg; brandt het ledje L.</li>
+  </ol>
+  <div class="tip">Het magneetje moet <b>diametraal</b> gemagnetiseerd zijn: N en Z naast elkaar, niet boven en onder. Bij een
+  AS5600-module zit zo&rsquo;n magneetje meestal in het zakje.</div>
+
+  <div class="pager"><a href="les44.html">&larr; Les 44: De servomotor</a><a href="leerpad.html">Leerpad &rarr;</a></div>

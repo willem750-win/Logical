@@ -1,0 +1,127 @@
+<!-- titel: Lektion 45 - Wie weit hat sich die Achse gedreht? -->
+  <p class="crumb"><a href="leerpad.html">Lernpfad</a> &rsaquo; <a href="leerpad.html#motoren">Motoren</a> &rsaquo; Lektion 45 von 45 &nbsp;&middot;&nbsp; Stufe: <a href="instellingen.html#niveau">Erweitert</a></p>
+  <h1>Wie weit hat sich die Achse gedreht?</h1>
+  <div class="goal"><strong>Ziel:</strong> mit einem <b>Hall-Winkelsensor</b> messen, wie weit sich die Achse eines Motors gedreht
+  hat, und eine Lampe einschalten, sobald sich die Achse um 90&deg; gedreht hat.</div>
+
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor.lpl">&#9654; Dieses Beispiel öffnen</a></p>
+  <figure>
+    <img src="../img/les45.png" alt="Der Schrittmotor aus Lektion 43 mit vier Tastern; darunter ein Hall-Winkelsensor, der 90 Grad misst; sein Kontakt ist geschlossen und die Lampe leuchtet">
+    <figcaption>Nach 12 Schritten von 7,5&deg; steht die Achse auf 90&deg;: Der Kontakt des Winkelsensors ist geschlossen und die Lampe leuchtet.</figcaption>
+  </figure>
+
+  <h2>Der Hall-Winkelsensor</h2>
+  <p>Am Ende der Achse sitzt ein runder Magnet: Eine Hälfte ist ein Nordpol (N), die andere ein Südpol (S). Direkt davor sitzt ein
+  Chip mit <b>Hall-Sensoren</b>. Sie messen, in welche Richtung das Magnetfeld zeigt, und damit, wie weit sich die Achse gedreht
+  hat: von 0 bis 360&deg;, ohne die Achse zu berühren. Ein solcher Chip ist zum Beispiel der <b>AS5600</b>.</p>
+  <p>Der <a href="voeding.html#hoeksensor"><img src="../img/pal-hoeksensor.png" class="ico" alt="">Winkelsensor</a> in Logic misst die
+  Achse des nächstgelegenen Motors auf dem Panel: hier den Schrittmotor aus <a href="les43.html">Lektion 43</a>. Das orange Dreieck
+  ist die <b>Schwelle</b>: Ab diesem Winkel ist der Kontakt unten geschlossen und die Lampe leuchtet.</p>
+
+  <h2>Probieren Sie es</h2>
+  <ol class="steps">
+    <li>Starten Sie die Simulation. Die Achse steht auf 0&deg;, der Kontakt ist offen und die Lampe aus.</li>
+    <li>Drücken Sie abwechselnd die Taster A, B, C und D. Jeder Druck ist ein Schritt von 7,5&deg; (48 Schritte pro Umdrehung), und
+      der Winkelsensor dreht mit.</li>
+    <li>Nach 12 Schritten steht die Achse auf 90&deg;: Der Kontakt schließt und die Lampe leuchtet.</li>
+    <li>Drücken Sie die Taster in umgekehrter Reihenfolge (D, C, B, A): Die Achse dreht zurück, und unter 90&deg; geht die Lampe wieder aus.</li>
+  </ol>
+
+  <h2>Aufgabe 1: eine andere Schwelle</h2>
+  <p>Wählen Sie mit Rechtsklick auf den Winkelsensor <b>Schwelle</b> &rsaquo; <b>180&deg;</b>. Wie viele Schritte braucht es jetzt, bis die Lampe leuchtet?</p>
+  <details>
+    <summary>Lösung</summary>
+    <p>24 Schritte: 24 &times; 7,5&deg; = 180&deg;. Der Sensor misst den Winkel, nicht die Zahl der Schritte: Auch wenn ein Schritt
+    misslingt (die Achse wird festgehalten), misst er die wirkliche Stellung der Achse.</p>
+  </details>
+
+  <h2>Aufgabe 2: einen Servo messen</h2>
+  <p>Setzen Sie den Servo und das Potentiometer aus <a href="les44.html">Lektion 44</a> auf das Panel, näher am Winkelsensor als der
+  Schrittmotor. Bei welcher Spannung an S leuchtet die Lampe (Schwelle 90&deg;)?</p>
+  <details>
+    <summary>Lösung</summary>
+    <p>Bei 2,5&nbsp;V: Der Servo dreht sich 36&deg; pro Volt, und 2,5 &times; 36 = 90&deg;. Der Winkelsensor misst immer den nächstgelegenen Motor.</p>
+  </details>
+
+  <div class="tip"><strong>In Wirklichkeit:</strong> Ein Winkelsensor mit Hall-Sensoren verschleißt nicht, weil sich nichts berührt.
+  Man findet ihn in elektronischen Drehknöpfen, Lenkungen, Robotergelenken und im Gasgriff eines E-Scooters. Ein Potentiometer misst
+  auch einen Winkel, aber sein Schleifer verschleißt.</div>
+
+  <h2 id="arduino">Mit einem echten AS5600</h2>
+  <p>Ein AS5600-Modul (ein paar Euro, mit Magnet) hat einen Ausgang <b>OUT</b>, der 0 bis 5&nbsp;V für 0 bis 360&deg; gibt.
+  Schließen Sie ihn am analogen Pin <b>A0</b> eines Arduino mit StandardFirmata an. In der Arduino-Version steuert der Kontakt des
+  Winkelsensors die LED <b>L</b> (Pin 13) auf dem Board.</p>
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor-arduino.lpl">&#9654; Die Arduino-Version öffnen</a></p>
+  <figure>
+    <svg viewBox="0 0 600 340" role="img" aria-label="Schaltplan: VCC des AS5600 an 5V, GND und DIR an GND, OUT an A0; ein runder Magnet über dem Chip" style="max-width:600px;background:#fff;border:1px solid #ccc;border-radius:6px">
+    <g font-family="Arial, sans-serif" font-size="12">
+    <rect x="40" y="20" width="520" height="150" rx="12" fill="#1f5aa6" stroke="#0d3a75" stroke-width="2"/>
+    <rect x="28" y="40" width="44" height="46" fill="#b8b8b8" stroke="#777"/><text x="50" y="68" text-anchor="middle" font-size="11">USB</text>
+    <text x="150" y="80" text-anchor="middle" fill="#fff" font-size="26" font-weight="bold">UNO</text>
+    <rect x="192" y="140" width="186" height="18" fill="#222"/><text x="285" y="128" text-anchor="middle" fill="#fff" font-size="10">POWER</text>
+    <rect x="205" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="210" y="112" text-anchor="middle" fill="#fff" font-size="10">RES</text>
+    <rect x="235" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="240" y="112" text-anchor="middle" fill="#fff" font-size="10">3.3V</text>
+    <rect x="265" y="144" width="10" height="10" fill="#e00000" stroke="#ddd" stroke-width="0.5"/>
+    <text x="270" y="112" text-anchor="middle" fill="#fff" font-size="10">5V</text>
+    <rect x="295" y="144" width="10" height="10" fill="#555" stroke="#ddd" stroke-width="0.5"/>
+    <text x="300" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="325" y="144" width="10" height="10" fill="#333" stroke="#ddd" stroke-width="0.5"/>
+    <text x="330" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="355" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="360" y="112" text-anchor="middle" fill="#fff" font-size="10">VIN</text>
+    <rect x="388" y="140" width="160" height="18" fill="#222"/><text x="465" y="128" text-anchor="middle" fill="#fff" font-size="10">ANALOG IN</text>
+    <rect x="395" y="144" width="10" height="10" fill="#2a9d3a" stroke="#ddd" stroke-width="0.5"/>
+    <text x="400" y="112" text-anchor="middle" fill="#fff" font-size="10">A0</text>
+    <rect x="421" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="426" y="112" text-anchor="middle" fill="#fff" font-size="10">A1</text>
+    <rect x="447" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="452" y="112" text-anchor="middle" fill="#fff" font-size="10">A2</text>
+    <rect x="473" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="478" y="112" text-anchor="middle" fill="#fff" font-size="10">A3</text>
+    <rect x="499" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="504" y="112" text-anchor="middle" fill="#fff" font-size="10">A4</text>
+    <rect x="525" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="530" y="112" text-anchor="middle" fill="#fff" font-size="10">A5</text>
+    <!-- de AS5600-module -->
+    <rect x="200" y="230" width="150" height="80" rx="6" fill="#1a3f8f" stroke="#0d2350" stroke-width="2"/>
+    <rect x="262" y="262" width="26" height="22" fill="#222"/>
+    <text x="275" y="300" text-anchor="middle" fill="#fff" font-size="10">AS5600</text>
+    <circle cx="275" cy="273" r="20" fill="none" stroke="#999" stroke-dasharray="3,3"/>
+    <path d="M255 273 A20 20 0 0 1 295 273 Z" fill="#d22" opacity="0.85"/><path d="M255 273 A20 20 0 0 0 295 273 Z" fill="#2a5ad8" opacity="0.85"/>
+    <text x="275" y="268" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">N</text>
+    <text x="275" y="286" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Z</text>
+    <text x="275" y="327" text-anchor="middle" fill="#333" font-size="11">Magnet 1 bis 3 mm über dem Chip</text>
+    <rect x="210" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="214" y="248" text-anchor="middle" fill="#fff" font-size="9">VCC</text>
+    <rect x="232" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="236" y="248" text-anchor="middle" fill="#fff" font-size="9">GND</text>
+    <rect x="310" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="314" y="248" text-anchor="middle" fill="#fff" font-size="9">DIR</text>
+    <rect x="332" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="336" y="248" text-anchor="middle" fill="#fff" font-size="9">OUT</text>
+    <path d="M270 154 V190 H214 V226" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M300 154 V200 H236 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M330 154 V200 H314 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M400 154 V212 H336 V226" fill="none" stroke="#2a9d3a" stroke-width="3" stroke-linejoin="round"/>
+    </g></svg>
+    <figcaption><b>VCC</b> an 5V, <b>GND</b> und <b>DIR</b> an GND, <b>OUT</b> an A0. Der Magnet liegt 1 bis 3&nbsp;mm über dem
+    Chip, seine Mitte genau über der Mitte des Chips.</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/les45-arduino.png" alt="Ein Winkelsensor an A0, der 135 Grad misst; sein Kontakt ist geschlossen und der Ausgang UNO D13 leuchtet">
+    <figcaption>Die echte Achse steht auf 135&deg;: mehr als die Schwelle von 90&deg;, also leuchtet die LED L auf dem Board.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Ziehen Sie das USB-Kabel ab und schließen Sie das Modul wie im Schaltplan an. <b>DIR</b> an GND wählt die Drehrichtung: im
+      Uhrzeigersinn wird der Winkel größer.</li>
+    <li>Kleben Sie den Magneten an das Ende einer Achse oder eines Drehknopfs, oder halten Sie ihn mit den Fingern über den Chip.</li>
+    <li>Stecken Sie das Kabel ein, öffnen Sie die Arduino-Version, verbinden Sie das Board und starten Sie die Simulation.
+      Rechtsklick auf den Winkelsensor &rsaquo; <b>Echter AS5600 am Arduino-Board</b> steht schon auf A0.</li>
+    <li>Drehen Sie den Magneten: Der Winkel auf dem Bildschirm folgt. Über 90&deg; leuchtet die LED L.</li>
+  </ol>
+  <div class="tip">Der Magnet muss <b>diametral</b> magnetisiert sein: N und S nebeneinander, nicht oben und unten. Ein AS5600-Modul
+  hat meist einen solchen Magneten im Beutel.</div>
+
+  <div class="pager"><a href="les44.html">&larr; Lektion 44: Der Servomotor</a><a href="leerpad.html">Lernpfad &rarr;</a></div>

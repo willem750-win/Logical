@@ -1,0 +1,127 @@
+<!-- titel: Lesson 45 - How far has the shaft turned? -->
+  <p class="crumb"><a href="leerpad.html">Learning path</a> &rsaquo; <a href="leerpad.html#motoren">Motors</a> &rsaquo; Lesson 45 of 45 &nbsp;&middot;&nbsp; Level: <a href="instellingen.html#niveau">Extended</a></p>
+  <h1>How far has the shaft turned?</h1>
+  <div class="goal"><strong>Goal:</strong> measure with a <b>Hall angle sensor</b> how far the shaft of a motor has turned, and
+  switch on a lamp as soon as the shaft has turned 90&deg;.</div>
+
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor.lpl">&#9654; Open this example</a></p>
+  <figure>
+    <img src="../img/les45.png" alt="The stepper motor of lesson 43 with four push buttons; below it a Hall angle sensor measuring 90 degrees; its contact is closed and the lamp is lit">
+    <figcaption>After 12 steps of 7.5&deg; the shaft is at 90&deg;: the contact of the angle sensor is closed and the lamp is lit.</figcaption>
+  </figure>
+
+  <h2>The Hall angle sensor</h2>
+  <p>At the end of the shaft sits a round magnet: one half is a north pole (N), the other a south pole (S). Right in front of it
+  sits a chip with <b>Hall sensors</b>. They measure which way the magnetic field points, and so how far the shaft has turned:
+  from 0 to 360&deg;, without touching the shaft. Such a chip is for example the <b>AS5600</b>.</p>
+  <p>The <a href="voeding.html#hoeksensor"><img src="../img/pal-hoeksensor.png" class="ico" alt="">angle sensor</a> in Logic measures
+  the shaft of the nearest motor on the panel: here the stepper motor of <a href="les43.html">lesson 43</a>. The orange triangle is
+  the <b>threshold</b>: from that angle the contact at the bottom is closed and the lamp is lit.</p>
+
+  <h2>Try it</h2>
+  <ol class="steps">
+    <li>Start the simulation. The shaft is at 0&deg;, the contact is open and the lamp is off.</li>
+    <li>Press the buttons A, B, C and D in turn. Each press is a step of 7.5&deg; (48 steps per revolution), and the angle sensor
+      follows.</li>
+    <li>After 12 steps the shaft is at 90&deg;: the contact closes and the lamp lights.</li>
+    <li>Press the buttons in reverse order (D, C, B, A): the shaft turns back, and below 90&deg; the lamp goes out again.</li>
+  </ol>
+
+  <h2>Task 1: another threshold</h2>
+  <p>Right-click the angle sensor and choose <b>Threshold</b> &rsaquo; <b>180&deg;</b>. How many steps are needed now before the lamp lights?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>24 steps: 24 &times; 7.5&deg; = 180&deg;. The sensor measures the angle, not the number of steps: even when a step fails
+    (the shaft is held back), it measures the real position of the shaft.</p>
+  </details>
+
+  <h2>Task 2: measuring a servo</h2>
+  <p>Put the servo and the potentiometer of <a href="les44.html">lesson 44</a> on the panel, closer to the angle sensor than the
+  stepper motor. At what voltage on S does the lamp light (threshold 90&deg;)?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>At 2.5&nbsp;V: the servo turns 36&deg; per volt, and 2.5 &times; 36 = 90&deg;. The angle sensor always measures the nearest motor.</p>
+  </details>
+
+  <div class="tip"><strong>In real life:</strong> an angle sensor with Hall sensors does not wear, because nothing touches. You find
+  it in electronic knobs, steering systems, robot joints and the throttle of an e-scooter. A potentiometer measures an angle too,
+  but its wiper wears.</div>
+
+  <h2 id="arduino">With a real AS5600</h2>
+  <p>An AS5600 module (a few euros, magnet included) has an output <b>OUT</b> that gives 0 to 5&nbsp;V for 0 to 360&deg;. Connect
+  it to the analog pin <b>A0</b> of an Arduino with StandardFirmata. In the Arduino version the contact of the angle sensor drives
+  the LED <b>L</b> (pin 13) on the board.</p>
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor-arduino.lpl">&#9654; Open the Arduino version</a></p>
+  <figure>
+    <svg viewBox="0 0 600 340" role="img" aria-label="Wiring diagram: VCC of the AS5600 to 5V, GND and DIR to GND, OUT to A0; a round magnet above the chip" style="max-width:600px;background:#fff;border:1px solid #ccc;border-radius:6px">
+    <g font-family="Arial, sans-serif" font-size="12">
+    <rect x="40" y="20" width="520" height="150" rx="12" fill="#1f5aa6" stroke="#0d3a75" stroke-width="2"/>
+    <rect x="28" y="40" width="44" height="46" fill="#b8b8b8" stroke="#777"/><text x="50" y="68" text-anchor="middle" font-size="11">USB</text>
+    <text x="150" y="80" text-anchor="middle" fill="#fff" font-size="26" font-weight="bold">UNO</text>
+    <rect x="192" y="140" width="186" height="18" fill="#222"/><text x="285" y="128" text-anchor="middle" fill="#fff" font-size="10">POWER</text>
+    <rect x="205" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="210" y="112" text-anchor="middle" fill="#fff" font-size="10">RES</text>
+    <rect x="235" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="240" y="112" text-anchor="middle" fill="#fff" font-size="10">3.3V</text>
+    <rect x="265" y="144" width="10" height="10" fill="#e00000" stroke="#ddd" stroke-width="0.5"/>
+    <text x="270" y="112" text-anchor="middle" fill="#fff" font-size="10">5V</text>
+    <rect x="295" y="144" width="10" height="10" fill="#555" stroke="#ddd" stroke-width="0.5"/>
+    <text x="300" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="325" y="144" width="10" height="10" fill="#333" stroke="#ddd" stroke-width="0.5"/>
+    <text x="330" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="355" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="360" y="112" text-anchor="middle" fill="#fff" font-size="10">VIN</text>
+    <rect x="388" y="140" width="160" height="18" fill="#222"/><text x="465" y="128" text-anchor="middle" fill="#fff" font-size="10">ANALOG IN</text>
+    <rect x="395" y="144" width="10" height="10" fill="#2a9d3a" stroke="#ddd" stroke-width="0.5"/>
+    <text x="400" y="112" text-anchor="middle" fill="#fff" font-size="10">A0</text>
+    <rect x="421" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="426" y="112" text-anchor="middle" fill="#fff" font-size="10">A1</text>
+    <rect x="447" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="452" y="112" text-anchor="middle" fill="#fff" font-size="10">A2</text>
+    <rect x="473" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="478" y="112" text-anchor="middle" fill="#fff" font-size="10">A3</text>
+    <rect x="499" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="504" y="112" text-anchor="middle" fill="#fff" font-size="10">A4</text>
+    <rect x="525" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="530" y="112" text-anchor="middle" fill="#fff" font-size="10">A5</text>
+    <!-- de AS5600-module -->
+    <rect x="200" y="230" width="150" height="80" rx="6" fill="#1a3f8f" stroke="#0d2350" stroke-width="2"/>
+    <rect x="262" y="262" width="26" height="22" fill="#222"/>
+    <text x="275" y="300" text-anchor="middle" fill="#fff" font-size="10">AS5600</text>
+    <circle cx="275" cy="273" r="20" fill="none" stroke="#999" stroke-dasharray="3,3"/>
+    <path d="M255 273 A20 20 0 0 1 295 273 Z" fill="#d22" opacity="0.85"/><path d="M255 273 A20 20 0 0 0 295 273 Z" fill="#2a5ad8" opacity="0.85"/>
+    <text x="275" y="268" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">N</text>
+    <text x="275" y="286" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Z</text>
+    <text x="275" y="327" text-anchor="middle" fill="#333" font-size="11">magnet 1 to 3 mm above the chip</text>
+    <rect x="210" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="214" y="248" text-anchor="middle" fill="#fff" font-size="9">VCC</text>
+    <rect x="232" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="236" y="248" text-anchor="middle" fill="#fff" font-size="9">GND</text>
+    <rect x="310" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="314" y="248" text-anchor="middle" fill="#fff" font-size="9">DIR</text>
+    <rect x="332" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="336" y="248" text-anchor="middle" fill="#fff" font-size="9">OUT</text>
+    <path d="M270 154 V190 H214 V226" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M300 154 V200 H236 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M330 154 V200 H314 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M400 154 V212 H336 V226" fill="none" stroke="#2a9d3a" stroke-width="3" stroke-linejoin="round"/>
+    </g></svg>
+    <figcaption><b>VCC</b> to 5V, <b>GND</b> and <b>DIR</b> to GND, <b>OUT</b> to A0. The magnet sits 1 to 3&nbsp;mm above the chip,
+    its centre right above the centre of the chip.</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/les45-arduino.png" alt="An angle sensor on A0 measuring 135 degrees; its contact is closed and the output UNO D13 is lit">
+    <figcaption>The real shaft is at 135&deg;: more than the threshold of 90&deg;, so the LED L on the board is lit.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Unplug the USB cable and connect the module as in the diagram. <b>DIR</b> to GND sets the direction: clockwise is a larger
+      angle.</li>
+    <li>Glue the magnet to the end of a shaft or a knob, or hold it above the chip with your fingers.</li>
+    <li>Plug the cable in, open the Arduino version, connect the board and start the simulation. Right-click the angle sensor &rsaquo;
+      <b>Real AS5600 on the Arduino board</b> is already set to A0.</li>
+    <li>Turn the magnet: the angle on the screen follows. Past 90&deg; the LED L lights.</li>
+  </ol>
+  <div class="tip">The magnet must be magnetised <b>diametrically</b>: N and S side by side, not top and bottom. An AS5600 module
+  usually comes with such a magnet in the bag.</div>
+
+  <div class="pager"><a href="les44.html">&larr; Lesson 44: The servo motor</a><a href="leerpad.html">Learning path &rarr;</a></div>

@@ -1,0 +1,127 @@
+<!-- titel: Leçon 45 - De combien l'axe a-t-il tourné ? -->
+  <p class="crumb"><a href="leerpad.html">Parcours</a> &rsaquo; <a href="leerpad.html#motoren">Moteurs</a> &rsaquo; Leçon 45 sur 45 &nbsp;&middot;&nbsp; Niveau&nbsp;: <a href="instellingen.html#niveau">Étendu</a></p>
+  <h1>De combien l&rsquo;axe a-t-il tourné&nbsp;?</h1>
+  <div class="goal"><strong>Objectif&nbsp;:</strong> mesurer avec un <b>capteur d&rsquo;angle à effet Hall</b> de combien l&rsquo;axe
+  d&rsquo;un moteur a tourné, et allumer une lampe dès que l&rsquo;axe a tourné de 90&deg;.</div>
+
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor.lpl">&#9654; Ouvrir cet exemple</a></p>
+  <figure>
+    <img src="../img/les45.png" alt="Le moteur pas à pas de la leçon 43 avec quatre boutons-poussoirs ; en dessous un capteur d'angle à effet Hall qui mesure 90 degrés ; son contact est fermé et la lampe brille">
+    <figcaption>Après 12 pas de 7,5&deg;, l&rsquo;axe est à 90&deg;&nbsp;: le contact du capteur d&rsquo;angle est fermé et la lampe brille.</figcaption>
+  </figure>
+
+  <h2>Le capteur d&rsquo;angle à effet Hall</h2>
+  <p>Au bout de l&rsquo;axe se trouve un petit aimant rond&nbsp;: une moitié est un pôle nord (N), l&rsquo;autre un pôle sud (S). Juste
+  devant se trouve une puce avec des <b>capteurs à effet Hall</b>. Ils mesurent la direction du champ magnétique, et donc de combien
+  l&rsquo;axe a tourné&nbsp;: de 0 à 360&deg;, sans toucher l&rsquo;axe. Une telle puce est par exemple l&rsquo;<b>AS5600</b>.</p>
+  <p>Le <a href="voeding.html#hoeksensor"><img src="../img/pal-hoeksensor.png" class="ico" alt="">capteur d&rsquo;angle</a> de Logic
+  mesure l&rsquo;axe du moteur le plus proche sur le panneau&nbsp;: ici le moteur pas à pas de la <a href="les43.html">leçon 43</a>.
+  Le petit triangle orange est le <b>seuil</b>&nbsp;: à partir de cet angle, le contact du bas est fermé et la lampe brille.</p>
+
+  <h2>Essayez</h2>
+  <ol class="steps">
+    <li>Démarrez la simulation. L&rsquo;axe est à 0&deg;, le contact est ouvert et la lampe est éteinte.</li>
+    <li>Appuyez à tour de rôle sur les boutons A, B, C et D. Chaque appui est un pas de 7,5&deg; (48 pas par tour), et le capteur
+      d&rsquo;angle suit.</li>
+    <li>Après 12 pas, l&rsquo;axe est à 90&deg;&nbsp;: le contact se ferme et la lampe s&rsquo;allume.</li>
+    <li>Appuyez sur les boutons dans l&rsquo;ordre inverse (D, C, B, A)&nbsp;: l&rsquo;axe revient, et sous 90&deg; la lampe s&rsquo;éteint.</li>
+  </ol>
+
+  <h2>Exercice 1&nbsp;: un autre seuil</h2>
+  <p>Clic droit sur le capteur d&rsquo;angle &rsaquo; <b>Seuil</b> &rsaquo; <b>180&deg;</b>. Combien de pas faut-il maintenant avant que la lampe s&rsquo;allume&nbsp;?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>24 pas&nbsp;: 24 &times; 7,5&deg; = 180&deg;. Le capteur mesure l&rsquo;angle, pas le nombre de pas&nbsp;: même si un pas échoue
+    (l&rsquo;axe est retenu), il mesure la vraie position de l&rsquo;axe.</p>
+  </details>
+
+  <h2>Exercice 2&nbsp;: mesurer un servo</h2>
+  <p>Placez le servo et le potentiomètre de la <a href="les44.html">leçon 44</a> sur le panneau, plus près du capteur d&rsquo;angle
+  que le moteur pas à pas. À quelle tension sur S la lampe s&rsquo;allume-t-elle (seuil 90&deg;)&nbsp;?</p>
+  <details>
+    <summary>Solution</summary>
+    <p>À 2,5&nbsp;V&nbsp;: le servo tourne de 36&deg; par volt, et 2,5 &times; 36 = 90&deg;. Le capteur d&rsquo;angle mesure toujours le moteur le plus proche.</p>
+  </details>
+
+  <div class="tip"><strong>En vrai&nbsp;:</strong> un capteur d&rsquo;angle à effet Hall ne s&rsquo;use pas, car rien ne frotte. On le
+  trouve dans les boutons rotatifs électroniques, les directions, les articulations de robots et la poignée d&rsquo;accélérateur
+  d&rsquo;une trottinette électrique. Un potentiomètre mesure aussi un angle, mais son curseur s&rsquo;use.</div>
+
+  <h2 id="arduino">Avec un vrai AS5600</h2>
+  <p>Un module AS5600 (quelques euros, aimant compris) a une sortie <b>OUT</b> qui donne 0 à 5&nbsp;V pour 0 à 360&deg;. Branchez-la
+  sur la broche analogique <b>A0</b> d&rsquo;une Arduino avec StandardFirmata. Dans la version Arduino, le contact du capteur
+  d&rsquo;angle commande la LED <b>L</b> (broche 13) de la carte.</p>
+  <p><a class="open" href="../../panels/lessen/les45-hoeksensor-arduino.lpl">&#9654; Ouvrir la version Arduino</a></p>
+  <figure>
+    <svg viewBox="0 0 600 340" role="img" aria-label="Schéma de câblage : VCC de l'AS5600 sur 5V, GND et DIR sur GND, OUT sur A0 ; un aimant rond au-dessus de la puce" style="max-width:600px;background:#fff;border:1px solid #ccc;border-radius:6px">
+    <g font-family="Arial, sans-serif" font-size="12">
+    <rect x="40" y="20" width="520" height="150" rx="12" fill="#1f5aa6" stroke="#0d3a75" stroke-width="2"/>
+    <rect x="28" y="40" width="44" height="46" fill="#b8b8b8" stroke="#777"/><text x="50" y="68" text-anchor="middle" font-size="11">USB</text>
+    <text x="150" y="80" text-anchor="middle" fill="#fff" font-size="26" font-weight="bold">UNO</text>
+    <rect x="192" y="140" width="186" height="18" fill="#222"/><text x="285" y="128" text-anchor="middle" fill="#fff" font-size="10">POWER</text>
+    <rect x="205" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="210" y="112" text-anchor="middle" fill="#fff" font-size="10">RES</text>
+    <rect x="235" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="240" y="112" text-anchor="middle" fill="#fff" font-size="10">3.3V</text>
+    <rect x="265" y="144" width="10" height="10" fill="#e00000" stroke="#ddd" stroke-width="0.5"/>
+    <text x="270" y="112" text-anchor="middle" fill="#fff" font-size="10">5V</text>
+    <rect x="295" y="144" width="10" height="10" fill="#555" stroke="#ddd" stroke-width="0.5"/>
+    <text x="300" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="325" y="144" width="10" height="10" fill="#333" stroke="#ddd" stroke-width="0.5"/>
+    <text x="330" y="112" text-anchor="middle" fill="#fff" font-size="10">GND</text>
+    <rect x="355" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="360" y="112" text-anchor="middle" fill="#fff" font-size="10">VIN</text>
+    <rect x="388" y="140" width="160" height="18" fill="#222"/><text x="465" y="128" text-anchor="middle" fill="#fff" font-size="10">ANALOG IN</text>
+    <rect x="395" y="144" width="10" height="10" fill="#2a9d3a" stroke="#ddd" stroke-width="0.5"/>
+    <text x="400" y="112" text-anchor="middle" fill="#fff" font-size="10">A0</text>
+    <rect x="421" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="426" y="112" text-anchor="middle" fill="#fff" font-size="10">A1</text>
+    <rect x="447" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="452" y="112" text-anchor="middle" fill="#fff" font-size="10">A2</text>
+    <rect x="473" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="478" y="112" text-anchor="middle" fill="#fff" font-size="10">A3</text>
+    <rect x="499" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="504" y="112" text-anchor="middle" fill="#fff" font-size="10">A4</text>
+    <rect x="525" y="144" width="10" height="10" fill="#888" stroke="#ddd" stroke-width="0.5"/>
+    <text x="530" y="112" text-anchor="middle" fill="#fff" font-size="10">A5</text>
+    <!-- de AS5600-module -->
+    <rect x="200" y="230" width="150" height="80" rx="6" fill="#1a3f8f" stroke="#0d2350" stroke-width="2"/>
+    <rect x="262" y="262" width="26" height="22" fill="#222"/>
+    <text x="275" y="300" text-anchor="middle" fill="#fff" font-size="10">AS5600</text>
+    <circle cx="275" cy="273" r="20" fill="none" stroke="#999" stroke-dasharray="3,3"/>
+    <path d="M255 273 A20 20 0 0 1 295 273 Z" fill="#d22" opacity="0.85"/><path d="M255 273 A20 20 0 0 0 295 273 Z" fill="#2a5ad8" opacity="0.85"/>
+    <text x="275" y="268" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">N</text>
+    <text x="275" y="286" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Z</text>
+    <text x="275" y="327" text-anchor="middle" fill="#333" font-size="11">aimant 1 à 3 mm au-dessus de la puce</text>
+    <rect x="210" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="214" y="248" text-anchor="middle" fill="#fff" font-size="9">VCC</text>
+    <rect x="232" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="236" y="248" text-anchor="middle" fill="#fff" font-size="9">GND</text>
+    <rect x="310" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="314" y="248" text-anchor="middle" fill="#fff" font-size="9">DIR</text>
+    <rect x="332" y="226" width="8" height="8" fill="#ccc" stroke="#666"/>
+    <text x="336" y="248" text-anchor="middle" fill="#fff" font-size="9">OUT</text>
+    <path d="M270 154 V190 H214 V226" fill="none" stroke="#e00000" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M300 154 V200 H236 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M330 154 V200 H314 V226" fill="none" stroke="#333" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M400 154 V212 H336 V226" fill="none" stroke="#2a9d3a" stroke-width="3" stroke-linejoin="round"/>
+    </g></svg>
+    <figcaption><b>VCC</b> sur 5V, <b>GND</b> et <b>DIR</b> sur GND, <b>OUT</b> sur A0. L&rsquo;aimant se trouve 1 à 3&nbsp;mm
+    au-dessus de la puce, son centre juste au-dessus du centre de la puce.</figcaption>
+  </figure>
+  <figure>
+    <img src="../img/les45-arduino.png" alt="Un capteur d'angle sur A0 qui mesure 135 degrés ; son contact est fermé et la sortie UNO D13 brille">
+    <figcaption>Le vrai axe est à 135&deg;&nbsp;: plus que le seuil de 90&deg;, donc la LED L de la carte brille.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Débranchez le câble USB et branchez le module comme sur le schéma. <b>DIR</b> sur GND choisit le sens&nbsp;: dans le sens
+      horaire, l&rsquo;angle augmente.</li>
+    <li>Collez l&rsquo;aimant au bout d&rsquo;un axe ou d&rsquo;un bouton, ou tenez-le avec les doigts au-dessus de la puce.</li>
+    <li>Branchez le câble, ouvrez la version Arduino, connectez la carte et démarrez la simulation. Clic droit sur le capteur
+      d&rsquo;angle &rsaquo; <b>Vrai AS5600 sur la carte Arduino</b> est déjà sur A0.</li>
+    <li>Tournez l&rsquo;aimant&nbsp;: l&rsquo;angle à l&rsquo;écran suit. Au-delà de 90&deg;, la LED L s&rsquo;allume.</li>
+  </ol>
+  <div class="tip">L&rsquo;aimant doit être aimanté <b>diamétralement</b>&nbsp;: N et S côte à côte, pas dessus et dessous. Un module
+  AS5600 est le plus souvent livré avec un tel aimant dans le sachet.</div>
+
+  <div class="pager"><a href="les44.html">&larr; Leçon 44 : Le servomoteur</a><a href="leerpad.html">Parcours &rarr;</a></div>

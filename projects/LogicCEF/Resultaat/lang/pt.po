@@ -2701,3 +2701,33 @@ msgstr "criar entrada analógica Arduino (A0 a A5, 0 a 5 V)"
 
 msgid "create Arduino PWM output (dimmer)"
 msgstr "criar saída PWM Arduino (dimmer)"
+
+msgid "create Hall angle sensor (AS5600)"
+msgstr "criar sensor de ângulo Hall (AS5600)"
+
+msgid "Threshold (contact closed from)"
+msgstr "Limiar (contato fechado a partir de)"
+
+msgid "Real AS5600 on the Arduino board"
+msgstr "AS5600 real na placa Arduino"
+
+msgid "The board is connected: the angle comes from the real AS5600 (0 to 5 V = 0 to 360°)."
+msgstr "A placa está conectada: o ângulo vem do AS5600 real (0 a 5 V = 0 a 360°)."
+
+msgid "Measures the shaft of the stepper motor."
+msgstr "Mede o eixo do motor de passo."
+
+msgid "Measures the shaft of the servo motor."
+msgstr "Mede o eixo do servomotor."
+
+msgid "Measures the shaft of the fan."
+msgstr "Mede o eixo do ventilador."
+
+msgid "Hall angle sensor"
+msgstr "Sensor de ângulo Hall"
+
+msgid "The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15."
+msgstr "O contato fica fechado a partir do limiar (triângulo laranja). Clique direito: limiar, AS5600 real em A0 a A15."
+
+msgid "No motor on the panel: set the angle with the slider."
+msgstr "Nenhum motor no painel: ajuste o ângulo com o controle deslizante."

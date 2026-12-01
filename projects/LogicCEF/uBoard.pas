@@ -533,9 +533,12 @@ begin
     end;
   // analoge ingangen A0..A15: analoge modus en melden (ongeveer elke 19 ms)
   for i := 0 to FPaneel.ControlCount - 1 do
-    if FPaneel.Controls[i] is TjanBoardAna then
+    if (FPaneel.Controls[i] is TjanBoardAna) or
+       ((FPaneel.Controls[i] is TjanHoekSensor) and (TjanHoekSensor(FPaneel.Controls[i]).Nr >= 0)) then
     begin
-      P := TjanBoardAna(FPaneel.Controls[i]).Nr;
+      // een analoge ingang, of een echte AS5600 (hoeksensor) op een analoge pin
+      if FPaneel.Controls[i] is TjanBoardAna then P := TjanBoardAna(FPaneel.Controls[i]).Nr
+      else P := TjanHoekSensor(FPaneel.Controls[i]).Nr;
       if (FAnaBase + P >= FAantalPinnen) or (FAnaBase + P > MaxPin) then Continue;
       if FModus[FAnaBase + P] <> ModusAnaloog then
       begin

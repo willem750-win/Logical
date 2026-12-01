@@ -203,6 +203,8 @@ begin
       begin Result := 'voeding'; AAnchor := 'servo'; end;
     'ventilator':
       begin Result := 'voeding'; AAnchor := 'ventilator'; end;
+    'hoeksensor':
+      begin Result := 'voeding'; AAnchor := 'hoeksensor'; end;
     'wisselschakelaar':
       begin Result := 'voeding'; AAnchor := 'wisselschakelaar'; end;
     'puls2':

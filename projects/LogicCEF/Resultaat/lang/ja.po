@@ -2701,3 +2701,33 @@ msgstr "Arduinoアナログ入力を作成（A0〜A5、0〜5 V）"
 
 msgid "create Arduino PWM output (dimmer)"
 msgstr "Arduino PWM出力を作成（調光）"
+
+msgid "create Hall angle sensor (AS5600)"
+msgstr "ホール角度センサー（AS5600）を作成"
+
+msgid "Threshold (contact closed from)"
+msgstr "しきい値（この角度から接点が閉じる）"
+
+msgid "Real AS5600 on the Arduino board"
+msgstr "Arduinoボード上の実物のAS5600"
+
+msgid "The board is connected: the angle comes from the real AS5600 (0 to 5 V = 0 to 360°)."
+msgstr "ボードが接続されています：角度は実物のAS5600から来ます（0〜5 V = 0〜360°）。"
+
+msgid "Measures the shaft of the stepper motor."
+msgstr "ステッピングモーターの軸を測ります。"
+
+msgid "Measures the shaft of the servo motor."
+msgstr "サーボモーターの軸を測ります。"
+
+msgid "Measures the shaft of the fan."
+msgstr "ファンの軸を測ります。"
+
+msgid "Hall angle sensor"
+msgstr "ホール角度センサー"
+
+msgid "The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15."
+msgstr "しきい値（オレンジの三角）から接点が閉じます。右クリック：しきい値、A0〜A15の実物のAS5600。"
+
+msgid "No motor on the panel: set the angle with the slider."
+msgstr "パネルにモーターがありません：スライダーで角度を設定してください。"

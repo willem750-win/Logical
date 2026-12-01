@@ -2701,3 +2701,33 @@ msgstr "创建 Arduino 模拟输入（A0 至 A5，0 至 5 V）"
 
 msgid "create Arduino PWM output (dimmer)"
 msgstr "创建 Arduino PWM 输出（调光）"
+
+msgid "create Hall angle sensor (AS5600)"
+msgstr "创建霍尔角度传感器（AS5600）"
+
+msgid "Threshold (contact closed from)"
+msgstr "阈值（从此角度起触点闭合）"
+
+msgid "Real AS5600 on the Arduino board"
+msgstr "Arduino 板上的真实 AS5600"
+
+msgid "The board is connected: the angle comes from the real AS5600 (0 to 5 V = 0 to 360°)."
+msgstr "电路板已连接：角度来自真实的 AS5600（0 至 5 V = 0 至 360°）。"
+
+msgid "Measures the shaft of the stepper motor."
+msgstr "测量步进电机的轴。"
+
+msgid "Measures the shaft of the servo motor."
+msgstr "测量舵机的轴。"
+
+msgid "Measures the shaft of the fan."
+msgstr "测量风扇的轴。"
+
+msgid "Hall angle sensor"
+msgstr "霍尔角度传感器"
+
+msgid "The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15."
+msgstr "从阈值（橙色三角形）起触点闭合。右键：阈值、A0 至 A15 上的真实 AS5600。"
+
+msgid "No motor on the panel: set the angle with the slider."
+msgstr "面板上没有电机：用滑块设定角度。"

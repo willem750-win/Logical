@@ -876,3 +876,432 @@ begin
     '   I = ' + FormatFloat('0', FStroom * 1000) + ' mA', 1);
   FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
 end;
+
+// ============================================================
+// Hall-hoeksensor (AS5600): meet de hoek van een as, 0..360 graden
+// ============================================================
+
+const
+  HoekW = 150;
+  HoekH = 118;
+  HoekCX = 40;          // midden van het schijfje
+  HoekCY = 42;
+  HoekR = 28;
+  HoekDrempels: array[0..9] of Integer = (30, 45, 60, 90, 120, 135, 180, 225, 270, 315);
+
+// een hoek tussen 0 en 360 graden (ook voor negatieve hoeken)
+function Hoek360(H: Double): Double;
+begin
+  Result := H - 360 * Int(H / 360);
+  if Result < 0 then Result := Result + 360;
+end;
+
+// de hoek van (X, Y) in graden, zoals ArcTan2(X, Y) uit Math
+function HoekVan(X, Y: Double): Double;
+begin
+  if Y > 0 then Result := ArcTan(X / Y)
+  else if Y < 0 then Result := ArcTan(X / Y) + Pi
+  else if X >= 0 then Result := Pi / 2
+  else Result := -Pi / 2;
+  Result := Result * 180 / Pi;
+end;
+
+{ TjanHoekSensor }
+
+constructor TjanHoekSensor.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  Width := HoekW;
+  Height := HoekH;
+  HelpKeyword := 'hoeksensor';
+  FDrempel := 90;
+  FNr := -1;
+  FHandHoek := 0;
+  FTimer := TTimer.Create(Self);
+  FTimer.Interval := 50;
+  FTimer.OnTimer := Tik;
+  FTimer.Enabled := True;
+end;
+
+destructor TjanHoekSensor.Destroy;
+begin
+  FTimer.Enabled := False;
+  inherited Destroy;
+end;
+
+function TjanHoekSensor.PinCount: Integer;
+begin
+  Result := 2;
+end;
+
+// het contact onderaan: klem 0 links, klem 1 rechts
+function TjanHoekSensor.PinPos(I: Integer): TPoint;
+begin
+  if I = 0 then Result := Point(1, HoekH - 18)
+  else Result := Point(HoekW - 8, HoekH - 18);
+end;
+
+function TjanHoekSensor.KanDraaien: Boolean;
+begin
+  Result := False;
+end;
+
+function TjanHoekSensor.StdMaat: TPoint;
+begin
+  Result := Point(HoekW, HoekH);
+end;
+
+function TjanHoekSensor.ExtraBreedte: Integer;
+begin
+  Result := 0;
+end;
+
+// de dichtstbijzijnde motor op hetzelfde paneel (stappenmotor, servo of
+// ventilator), of nil
+function TjanHoekSensor.Motor: TControl;
+var
+  i: Integer;
+  C: TControl;
+  D, Best: Double;
+begin
+  Result := nil;
+  if Parent = nil then Exit;
+  Best := 1e30;
+  for i := 0 to Parent.ControlCount - 1 do
+  begin
+    C := Parent.Controls[i];
+    if (C is TjanStappenmotor) or (C is TjanServo) or (C is TjanVentilator) then
+    begin
+      D := Sqr((C.Left + C.Width / 2) - (Left + Width / 2)) + Sqr((C.Top + C.Height / 2) - (Top + Height / 2));
+      if D < Best then
+      begin
+        Best := D;
+        Result := C;
+      end;
+    end;
+  end;
+end;
+
+// de hoek bepalen (board, motor of muis) en het contact zetten
+procedure TjanHoekSensor.Meet;
+var
+  M: TControl;
+  H: Double;
+  Bron: string;
+begin
+  M := Motor;
+  if (FNr >= 0) and BoardVerbonden then
+  begin
+    H := BoardAnaloog[FNr] * 360.0 / 1024;
+    Bron := 'board';
+  end
+  else if M is TjanStappenmotor then
+  begin
+    H := TjanStappenmotor(M).Hoek;
+    Bron := 'stap';
+  end
+  else if M is TjanServo then
+  begin
+    H := TjanServo(M).Hoek;
+    Bron := 'servo';
+  end
+  else if M is TjanVentilator then
+  begin
+    H := TjanVentilator(M).AsHoek;
+    Bron := 'vent';
+  end
+  else
+  begin
+    H := FHandHoek;
+    Bron := 'hand';
+  end;
+  // altijd tussen 0 en 360
+  H := Hoek360(H);
+  if H >= 359.95 then H := 0;
+  if (Abs(H - FHoek) > 0.05) or (Bron <> FBron) then
+  begin
+    FHoek := H;
+    FBron := Bron;
+    UpdateHintText;
+    Invalidate;
+  end;
+  // het contact: dicht vanaf de drempel
+  Aan := Round(FHoek) >= FDrempel;
+end;
+
+procedure TjanHoekSensor.Tik(Sender: TObject);
+begin
+  if (Parent = nil) or not Visible then Exit;
+  Meet;
+end;
+
+procedure TjanHoekSensor.SetDrempel(const Value: Integer);
+begin
+  if (Value < 0) or (Value > 359) or (Value = FDrempel) then Exit;
+  FDrempel := Value;
+  UpdateHintText;
+  Invalidate;
+  if Parent <> nil then Meet;
+end;
+
+procedure TjanHoekSensor.SetNr(const Value: Integer);
+begin
+  if (Value < -1) or (Value > 15) or (Value = FNr) then Exit;
+  FNr := Value;
+  UpdateHintText;
+  Invalidate;
+  if Parent <> nil then Meet;
+end;
+
+procedure TjanHoekSensor.SetHandHoek(const Value: Double);
+var
+  V: Double;
+begin
+  V := Hoek360(Value);
+  if V = FHandHoek then Exit;
+  FHandHoek := V;
+  if Parent <> nil then Meet;
+end;
+
+procedure TjanHoekSensor.DrempelClick(Sender: TObject);
+begin
+  if not FLock then Drempel := TMenuItem(Sender).Tag;
+end;
+
+procedure TjanHoekSensor.NrClick(Sender: TObject);
+begin
+  if not FLock then Nr := TMenuItem(Sender).Tag;
+end;
+
+procedure TjanHoekSensor.AddMenuItems(APop: TPopupMenu);
+var
+  Mi, Sub: TMenuItem;
+  i: Integer;
+begin
+  Mi := TMenuItem.Create(APop);
+  Mi.Caption := Tr(FTaal, 'Drempel (contact dicht vanaf)', 'Threshold (contact closed from)',
+    'Seuil (contact fermé à partir de)', 'Schwelle (Kontakt geschlossen ab)');
+  APop.Items.Add(Mi);
+  for i := Low(HoekDrempels) to High(HoekDrempels) do
+    BoardMenuPin(Mi, IntToStr(HoekDrempels[i]) + '°', HoekDrempels[i], HoekDrempels[i] = FDrempel, not FLock, DrempelClick);
+  Mi := TMenuItem.Create(APop);
+  Mi.Caption := Tr(FTaal, 'Echte AS5600 op het Arduino-board', 'Real AS5600 on the Arduino board',
+    'Vrai AS5600 sur la carte Arduino', 'Echter AS5600 am Arduino-Board');
+  APop.Items.Add(Mi);
+  BoardMenuPin(Mi, Tr(FTaal, 'geen', 'none', 'aucun', 'keiner'), -1, FNr < 0, not FLock, NrClick);
+  for i := 0 to 5 do
+    BoardMenuPin(Mi, 'A' + IntToStr(i), i, i = FNr, not FLock, NrClick);
+  Sub := TMenuItem.Create(APop);
+  Sub.Caption := 'Arduino Mega';
+  Mi.Add(Sub);
+  for i := 6 to 15 do
+    BoardMenuPin(Sub, 'A' + IntToStr(i), i, i = FNr, not FLock, NrClick);
+end;
+
+// de schuif onder het kastje: 0 graden links, 359 rechts
+function HoekSchuif: TRect;
+begin
+  Result := Rect(16, HoekH - 37, HoekW - 16, HoekH - 31);
+end;
+
+// met de schuif de hoek kiezen (alleen zonder motor en zonder board), in
+// stappen van 1 graad
+procedure TjanHoekSensor.DraaiNaar(X, Y: Integer);
+var
+  R: TRect;
+  A: Integer;
+begin
+  R := HoekSchuif;
+  A := Round((X - R.Left) / (R.Right - R.Left) * 360);
+  if A < 0 then A := 0;
+  if A > 359 then A := 359;
+  HandHoek := A;
+end;
+
+function TjanHoekSensor.HandleClick(X, Y: Integer): Boolean;
+var
+  R: TRect;
+begin
+  Result := False;
+  if FLock or (FBron <> 'hand') then Exit;
+  R := HoekSchuif;
+  InflateRect(R, 6, 7);
+  if not PtInRect(R, Point(X, Y)) then Exit;
+  Result := True;
+  FDraait := True;
+  DraaiNaar(X, Y);
+end;
+
+procedure TjanHoekSensor.MouseMove(Shift: TShiftState; X, Y: Integer);
+begin
+  if FDraait then
+  begin
+    if ssLeft in Shift then DraaiNaar(X, Y) else FDraait := False;
+    Exit;
+  end;
+  inherited MouseMove(Shift, X, Y);
+end;
+
+procedure TjanHoekSensor.MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
+begin
+  if FDraait then
+  begin
+    FDraait := False;
+    Exit;
+  end;
+  // Soort is 0 (geen drukknop): TjanSchakelaar2.MouseUp laat het contact met rust
+  inherited MouseUp(Button, Shift, X, Y);
+end;
+
+procedure TjanHoekSensor.Paint;
+var
+  A, Ca, Sa, Ad: Double;
+  P: array[0..2] of TPoint;
+  i, X1, Y1, X2, Y2, YC: Integer;
+  S: string;
+  R: TRect;
+begin
+  with Canvas do
+  begin
+    // het kastje
+    Brush.Style := bsSolid;
+    Brush.Color := RGBToColor(40, 70, 120);
+    Pen.Color := RGBToColor(20, 40, 80);
+    Pen.Width := 1;
+    Rectangle(8, 0, HoekW - 8, HoekH - 26);
+    // de schuif: zonder motor en zonder board kies je er de hoek mee
+    R := HoekSchuif;
+    if FBron = 'hand' then Brush.Color := RGBToColor(220, 235, 250) else Brush.Color := RGBToColor(60, 90, 140);
+    Pen.Color := RGBToColor(10, 25, 55);
+    Rectangle(R);
+    if FBron = 'hand' then
+    begin
+      i := R.Left + Round((R.Right - R.Left) * FHoek / 360);
+      Brush.Color := RGBToColor(30, 30, 40);
+      Rectangle(i - 3, R.Top - 4, i + 4, R.Bottom + 4);
+    end;
+    Brush.Color := RGBToColor(40, 70, 120);
+    // schaal rond het schijfje, streepjes om de 45 graden
+    Pen.Color := RGBToColor(170, 190, 220);
+    for i := 0 to 7 do
+    begin
+      A := i * 45 * Pi / 180;
+      MoveTo(HoekCX + Round((HoekR + 3) * Sin(A)), HoekCY - Round((HoekR + 3) * Cos(A)));
+      LineTo(HoekCX + Round((HoekR + 7) * Sin(A)), HoekCY - Round((HoekR + 7) * Cos(A)));
+    end;
+    // de drempel: een oranje driehoekje op de schaal
+    Ad := FDrempel * Pi / 180;
+    Brush.Color := RGBToColor(255, 160, 30);
+    Pen.Color := Brush.Color;
+    P[0] := Point(HoekCX + Round((HoekR + 3) * Sin(Ad)), HoekCY - Round((HoekR + 3) * Cos(Ad)));
+    P[1] := Point(HoekCX + Round((HoekR + 10) * Sin(Ad - 0.12)), HoekCY - Round((HoekR + 10) * Cos(Ad - 0.12)));
+    P[2] := Point(HoekCX + Round((HoekR + 10) * Sin(Ad + 0.12)), HoekCY - Round((HoekR + 10) * Cos(Ad + 0.12)));
+    Polygon(P);
+    // het magneetje: een schijf, half rood (N) en half blauw (Z)
+    A := FHoek * Pi / 180;
+    Sa := Sin(A); Ca := Cos(A);
+    X1 := HoekCX - HoekR; Y1 := HoekCY - HoekR; X2 := HoekCX + HoekR; Y2 := HoekCY + HoekR;
+    Pen.Color := RGBToColor(20, 30, 50);
+    Brush.Color := RGBToColor(40, 90, 200);
+    Ellipse(X1, Y1, X2 + 1, Y2 + 1);
+    Brush.Color := RGBToColor(215, 40, 40);
+    // de noordhelft: de taart van -90 tot +90 graden rond de wijzer
+    Pie(X1, Y1, X2 + 1, Y2 + 1,
+      HoekCX + Round(HoekR * Ca), HoekCY + Round(HoekR * Sa),
+      HoekCX - Round(HoekR * Ca), HoekCY - Round(HoekR * Sa));
+    // de as in het midden
+    Brush.Color := RGBToColor(200, 200, 200);
+    Ellipse(HoekCX - 5, HoekCY - 5, HoekCX + 6, HoekCY + 6);
+    // N en Z
+    Brush.Style := bsClear;
+    Font.Name := 'Arial'; Font.Style := [fsBold]; Font.Size := 8;
+    Font.Color := clWhite;
+    TextOut(HoekCX + Round(17 * Sa) - 4, HoekCY - Round(17 * Ca) - 7, 'N');
+    TextOut(HoekCX - Round(17 * Sa) - 4, HoekCY + Round(17 * Ca) - 7, 'Z');
+    // teksten rechts
+    Font.Size := 7;
+    if (FNr >= 0) and BoardVerbonden then Font.Color := RGBToColor(140, 230, 160) else Font.Color := RGBToColor(200, 215, 240);
+    if FNr >= 0 then S := 'AS5600 A' + IntToStr(FNr) else S := 'Hall AS5600';
+    TextOut(80, 5, S);
+    Font.Size := 13;
+    Font.Color := clWhite;
+    TextOut(80, 20, FormatFloat('0', FHoek) + '°');
+    Font.Size := 7; Font.Style := [];
+    Font.Color := RGBToColor(255, 190, 90);
+    TextOut(80, 46, '≥ ' + IntToStr(FDrempel) + '°');
+    // het contact onderaan: open of dicht
+    YC := PinPos(0).Y + 3;
+    Pen.Color := clBlack;
+    Pen.Width := 1;
+    MoveTo(PinPos(0).X + 7, YC); LineTo(HoekW div 2 - 18, YC);
+    MoveTo(HoekW div 2 + 18, YC); LineTo(PinPos(1).X, YC);
+    Brush.Style := bsSolid; Brush.Color := clBlack;
+    Ellipse(HoekW div 2 - 21, YC - 3, HoekW div 2 - 15, YC + 3);
+    Ellipse(HoekW div 2 + 15, YC - 3, HoekW div 2 + 21, YC + 3);
+    Pen.Width := 2;
+    if Aan then
+    begin
+      Pen.Color := clRed;
+      MoveTo(HoekW div 2 - 18, YC); LineTo(HoekW div 2 + 18, YC);
+    end
+    else
+    begin
+      Pen.Color := clBlack;
+      MoveTo(HoekW div 2 - 18, YC); LineTo(HoekW div 2 + 14, YC - 11);
+    end;
+    Pen.Width := 1;
+    Brush.Style := bsClear;
+    Font.Size := 7; Font.Color := clNavy;
+    if Aan then S := Tr(FTaal, 'dicht', 'closed', 'fermé', 'geschlossen')
+    else S := Tr(FTaal, 'open', 'open', 'ouvert', 'offen');
+    TextOut(HoekW div 2 - TextWidth(S) div 2, YC + 6, S);
+  end;
+  PaintPin(PinPos(0).X, PinPos(0).Y, FPinV[0] >= RailMinVolt);
+  PaintPin(PinPos(1).X, PinPos(1).Y, FPinV[1] >= RailMinVolt);
+  PaintSelection;
+end;
+
+procedure TjanHoekSensor.UpdateHintText;
+var
+  S: string;
+begin
+  if FBron = 'board' then
+    S := Tr(FTaal, 'Het board is verbonden: de hoek komt van de echte AS5600 (0 tot 5 V = 0 tot 360°).',
+      'The board is connected: the angle comes from the real AS5600 (0 to 5 V = 0 to 360°).',
+      'La carte est connectée : l''angle vient du vrai AS5600 (0 à 5 V = 0 à 360°).',
+      'Das Board ist verbunden: Der Winkel kommt vom echten AS5600 (0 bis 5 V = 0 bis 360°).')
+  else if FBron = 'stap' then
+    S := Tr(FTaal, 'Meet de as van de stappenmotor.', 'Measures the shaft of the stepper motor.',
+      'Mesure l''axe du moteur pas à pas.', 'Misst die Achse des Schrittmotors.')
+  else if FBron = 'servo' then
+    S := Tr(FTaal, 'Meet de as van de servomotor.', 'Measures the shaft of the servo motor.',
+      'Mesure l''axe du servomoteur.', 'Misst die Achse des Servomotors.')
+  else if FBron = 'vent' then
+    S := Tr(FTaal, 'Meet de as van de ventilator.', 'Measures the shaft of the fan.',
+      'Mesure l''axe du ventilateur.', 'Misst die Achse des Ventilators.')
+  else
+    S := Tr(FTaal, 'Geen motor op het paneel: kies de hoek met de schuif.',
+      'No motor on the panel: set the angle with the slider.',
+      'Pas de moteur sur le panneau : réglez l''angle avec le curseur.',
+      'Kein Motor auf dem Panel: Stellen Sie den Winkel mit dem Schieber ein.');
+  Hint := Tr(FTaal, 'Hall-hoeksensor', 'Hall angle sensor', 'Capteur d''angle à effet Hall', 'Hall-Winkelsensor') +
+    ': ' + FormatFloat('0', FHoek) + '°' + #13#10 + S + #13#10 +
+    Tr(FTaal,
+      'Het contact is dicht vanaf de drempel (oranje driehoekje). Rechtsklik: drempel, echte AS5600 op A0 tot A15.',
+      'The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15.',
+      'Le contact est fermé à partir du seuil (triangle orange). Clic droit : seuil, vrai AS5600 sur A0 à A15.',
+      'Der Kontakt ist ab der Schwelle geschlossen (oranges Dreieck). Rechtsklick: Schwelle, echter AS5600 an A0 bis A15.');
+end;
+
+procedure TjanHoekSensor.SendStatusToBar;
+begin
+  if not Assigned(FOnStatus) then Exit;
+  FOnStatus(Self, Tr(FTaal, 'Hall-hoeksensor', 'Hall angle sensor', 'Capteur d''angle à effet Hall', 'Hall-Winkelsensor') + ' > ', 0);
+  if Aan then
+    FOnStatus(Self, FormatFloat('0', FHoek) + '°  (≥ ' + IntToStr(FDrempel) + '°: ' +
+      Tr(FTaal, 'dicht', 'closed', 'fermé', 'geschlossen') + ')', 1)
+  else
+    FOnStatus(Self, FormatFloat('0', FHoek) + '°  (< ' + IntToStr(FDrempel) + '°: ' +
+      Tr(FTaal, 'open', 'open', 'ouvert', 'offen') + ')', 1);
+  FOnStatus(Self, Format('X=%d Y=%d', [Left, Top]), 2);
+end;

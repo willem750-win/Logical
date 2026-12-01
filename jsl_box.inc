@@ -407,6 +407,7 @@ begin
   FHStapM:='maak Stappenmotor';
   FHServo:='maak Servomotor';
   FHVent:='maak Ventilator';
+  FHHoek:='maak Hall-hoeksensor (AS5600)';
   FHK8055In:='maak K8055-ingang (echte drukknop)';
   FHK8055Uit:='maak K8055-uitgang (echte uitgang)';
   FHK8055Ana:='maak K8055-analoge ingang (draaiknop, 0 tot 5 V)';
@@ -1503,7 +1504,7 @@ begin
     // TjanWeerstand;h;l;t;w;soort;
     if (obj[1] = 'TjanBron') or (obj[1] = 'TjanZekering') or (obj[1] = 'TjanAmpMeter') or
        (obj[1] = 'TjanWeerstand') or
-       (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanVoltmeter2') or
+       (obj[1] = 'TjanLamp2') or (obj[1] = 'TjanSchakelaar2') or (obj[1] = 'TjanHoekSensor') or (obj[1] = 'TjanVoltmeter2') or
        (obj[1] = 'TjanLed2') or (obj[1] = 'TjanCondensator') or (obj[1] = 'TjanWattMeter') or (obj[1] = 'TjanPotmeter') or (obj[1] = 'TjanDiode') or (obj[1] = 'TjanWisselbron') or (obj[1] = 'TjanScoop') or (obj[1] = 'TjanTransistor') or (obj[1] = 'TjanLDR') or (obj[1] = 'TjanNTC') or (obj[1] = 'TjanWissel2') or (obj[1] = 'TjanPuls2') or (obj[1] = 'TjanDip2') or (obj[1] = 'TjanMagneet') or (obj[1] = 'TjanKompas') or (obj[1] = 'TjanVeldplaat') or (obj[1] = 'TjanSpoel') or (obj[1] = 'TjanIJzer') or (obj[1] = 'TjanRelaisModel') or (obj[1] = 'TjanSchommel') or (obj[1] = 'TjanElektromotor') or (obj[1] = 'TjanNulmeter') or (obj[1] = 'TjanDraaimagneet') or (obj[1] = 'TjanTransformator') or (obj[1] = 'TjanZoemer2') or (obj[1] = 'TjanRelais2') or (obj[1] = 'TjanBoardIn') or (obj[1] = 'TjanBoardUit') or (obj[1] = 'TjanStappenmotor') or (obj[1] = 'TjanServo') or (obj[1] = 'TjanVentilator') or (obj[1] = 'TjanK8055In') or (obj[1] = 'TjanK8055Uit') or (obj[1] = 'TjanK8055Ana') or (obj[1] = 'TjanK8055DA') or (obj[1] = 'TjanBoardAna') or (obj[1] = 'TjanBoardPWM') then
     begin
       with TStringList.Create do
@@ -1536,6 +1537,7 @@ begin
           else if obj[1] = 'TjanStappenmotor' then VD := TjanStappenmotor.Create(Self)
           else if obj[1] = 'TjanServo' then VD := TjanServo.Create(Self)
           else if obj[1] = 'TjanVentilator' then VD := TjanVentilator.Create(Self)
+          else if obj[1] = 'TjanHoekSensor' then VD := TjanHoekSensor.Create(Self)
           else if obj[1] = 'TjanBoardIn' then VD := TjanBoardIn.Create(Self)
           else if obj[1] = 'TjanBoardUit' then VD := TjanBoardUit.Create(Self)
           else if obj[1] = 'TjanK8055In' then VD := TjanK8055In.Create(Self)
@@ -1594,6 +1596,13 @@ begin
               TjanStappenmotor(VD).HalveStappen := StrToIntDef(Trim(Strings[5]), 0);
               TjanStappenmotor(VD).FToon := TjanStappenmotor(VD).HalveStappen;
             end;
+          end
+          else if VD is TjanHoekSensor then
+          begin
+            // TjanHoekSensor;h;l;t;w;drempel;A-nummer (-1 = geen);hoek met de muis;
+            if Count >= 5 then TjanHoekSensor(VD).Drempel := StrToIntDef(Trim(Strings[4]), 90);
+            if Count >= 6 then TjanHoekSensor(VD).Nr := StrToIntDef(Trim(Strings[5]), -1);
+            if Count >= 7 then TjanHoekSensor(VD).HandHoek := StrToIntDef(Trim(Strings[6]), 0);
           end
           else if VD is TjanServo then
           begin
@@ -2615,6 +2624,7 @@ begin
     41: D := TjanK8055DA.Create(Self);
     42: D := TjanBoardAna.Create(Self);
     43: D := TjanBoardPWM.Create(Self);
+    44: D := TjanHoekSensor.Create(Self);
   else
     D := TjanAmpMeter.Create(Self);
   end;
@@ -3227,6 +3237,22 @@ begin
           Polygon([Point(CX, CY), Point(CX - 3, CY - 8), Point(CX + 3, CY - 8)]);
           Polygon([Point(CX, CY), Point(CX + 9, CY + 3), Point(CX + 5, CY + 8)]);
           Polygon([Point(CX, CY), Point(CX - 9, CY + 3), Point(CX - 5, CY + 8)]);
+          Pen.Color := clBlack;
+        end;
+      44:
+        begin
+          // Hall-hoeksensor: blauw kastje met een schijfmagneet (N rood, Z blauw)
+          Brush.Style := bsSolid;
+          Brush.Color := RGBToColor(40, 70, 120);
+          Pen.Color := RGBToColor(20, 40, 80);
+          Rectangle(Rect(CX - 10, CY - 9, CX + 11, CY + 10));
+          Brush.Color := RGBToColor(40, 90, 200);
+          Pen.Color := RGBToColor(10, 20, 40);
+          Ellipse(Rect(CX - 7, CY - 7, CX + 8, CY + 8));
+          Brush.Color := RGBToColor(215, 40, 40);
+          Pie(CX - 7, CY - 7, CX + 8, CY + 8, CX + 7, CY - 7, CX - 7, CY + 7);
+          Brush.Color := RGBToColor(200, 200, 200);
+          Ellipse(Rect(CX - 2, CY - 2, CX + 3, CY + 3));
           Pen.Color := clBlack;
         end;
       38, 39, 40, 41:

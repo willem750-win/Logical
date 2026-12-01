@@ -2118,6 +2118,9 @@ begin
     Result := Format('TjanVeldplaat;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanVeldplaat(C).Maat])
   else if C is TjanDip2 then
     Result := Format('TjanDip2;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanDip2(C).Waarde])
+  else if C is TjanHoekSensor then
+    Result := Format('TjanHoekSensor;%d;%d;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width,
+      TjanHoekSensor(C).Drempel, TjanHoekSensor(C).Nr, Round(TjanHoekSensor(C).HandHoek)])
   else if C is TjanBoardIn then
     Result := Format('TjanBoardIn;%d;%d;%d;%d;%d;', [C.Height, C.Left, C.Top, C.Width, TjanBoardIn(C).Pin])
   else if C is TjanWissel2 then

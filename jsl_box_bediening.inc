@@ -11,7 +11,7 @@ begin
   DBuzzer:=false;DMotor:=false;DPersoon:=false;DWagen:=false;DMuziek:=false;DVerkeer:=false;DSlagboom:=false;DSensor:=false;DTeller:=false;DStappen:=false;DFlipFlop:=false;DStopwatch:=false;DMemory:=false;DDisplay:=false;
   DDipSwitsh:=false;DGrid:=false;DRailPlus:=false;DRailMin:=false;
   DBron:=false;DZekering:=false;DAmpMeter:=false;DWattMeter:=false;DWeerstand:=false;
-  DLamp2:=false;DSchak2:=false;DVolt2:=false;DLed2:=false;DCond:=false;DPot:=false;DDiode:=false;DWissel:=false;DScoop:=false;DTrans:=false;DLdr:=false;DNtc:=false;DWsch:=false;DPuls2:=false;DDip2:=false;DMagneet:=false;DKompas:=false;DVeldplaat:=false;DSpoel:=false;DIJzer:=false;DRelaisM:=false;DSchommel:=false;DMotorM:=false;DNulmeter:=false;DDraaiM:=false;DTrafo:=false;DZoemer2:=false;DRelais2:=false;DBoardIn:=false;DBoardUit:=false;DStapM:=false;DServo:=false;DVent:=false;DK8055In:=false;DK8055Uit:=false;DK8055Ana:=false;DK8055DA:=false;DBoardAna:=false;DBoardPWM:=false;
+  DLamp2:=false;DSchak2:=false;DVolt2:=false;DLed2:=false;DCond:=false;DPot:=false;DDiode:=false;DWissel:=false;DScoop:=false;DTrans:=false;DLdr:=false;DNtc:=false;DWsch:=false;DPuls2:=false;DDip2:=false;DMagneet:=false;DKompas:=false;DVeldplaat:=false;DSpoel:=false;DIJzer:=false;DRelaisM:=false;DSchommel:=false;DMotorM:=false;DNulmeter:=false;DDraaiM:=false;DTrafo:=false;DZoemer2:=false;DRelais2:=false;DBoardIn:=false;DBoardUit:=false;DStapM:=false;DServo:=false;DVent:=false;DHoek:=false;DK8055In:=false;DK8055Uit:=false;DK8055Ana:=false;DK8055DA:=false;DBoardAna:=false;DBoardPWM:=false;
   DMeter:=false;DRelais:=false;DSchakel:=false;DWarm:=false;
 
   if PtInRect(RSquare, P) then DSquare := True
@@ -75,6 +75,7 @@ begin
   else if PtInRect(RStapM, P) then DStapM := True
   else if PtInRect(RServo, P) then DServo := True
   else if PtInRect(RVent, P) then DVent := True
+  else if PtInRect(RHoek, P) then DHoek := True
   else if PtInRect(RK8055In, P) then DK8055In := True
   else if PtInRect(RK8055Uit, P) then DK8055Uit := True
   else if PtInRect(RK8055Ana, P) then DK8055Ana := True
@@ -175,6 +176,7 @@ begin
   else if PtInRect(RStapM, P) then NewHint := FHStapM
   else if PtInRect(RServo, P) then NewHint := FHServo
   else if PtInRect(RVent, P) then NewHint := FHVent
+  else if PtInRect(RHoek, P) then NewHint := FHHoek
   else if PtInRect(RK8055In, P) then NewHint := FHK8055In
   else if PtInRect(RK8055Uit, P) then NewHint := FHK8055Uit
   else if PtInRect(RK8055Ana, P) then NewHint := FHK8055Ana
@@ -592,7 +594,7 @@ var
     DLight := False; DRelais := False; DSchakel := False; DBuzzer := False; DMotor := False; DPersoon := False; DWagen := False; DMuziek := False; DVerkeer := False; DSlagboom := False; DDisplay := False;
     DRailPlus := False; DRailMin := False; DMeter := False;
     DBron := False; DZekering := False; DAmpMeter := False; DWattMeter := False; DWeerstand := False;
-    DLamp2 := False; DSchak2 := False; DVolt2 := False; DLed2 := False; DCond := False; DPot := False; DDiode := False; DWissel := False; DScoop := False; DTrans := False; DLdr := False; DNtc := False; DWsch := False; DPuls2 := False; DDip2 := False; DMagneet := False; DKompas := False; DVeldplaat := False; DSpoel := False; DIJzer := False; DRelaisM := False; DSchommel := False; DMotorM := False; DNulmeter := False; DDraaiM := False; DTrafo := False; DZoemer2 := False; DRelais2 := False; DBoardIn := False; DBoardUit := False; DStapM := False; DServo := False; DVent := False; DK8055In := False; DK8055Uit := False; DK8055Ana := False; DK8055DA := False; DBoardAna := False; DBoardPWM := False;
+    DLamp2 := False; DSchak2 := False; DVolt2 := False; DLed2 := False; DCond := False; DPot := False; DDiode := False; DWissel := False; DScoop := False; DTrans := False; DLdr := False; DNtc := False; DWsch := False; DPuls2 := False; DDip2 := False; DMagneet := False; DKompas := False; DVeldplaat := False; DSpoel := False; DIJzer := False; DRelaisM := False; DSchommel := False; DMotorM := False; DNulmeter := False; DDraaiM := False; DTrafo := False; DZoemer2 := False; DRelais2 := False; DBoardIn := False; DBoardUit := False; DStapM := False; DServo := False; DVent := False; DHoek := False; DK8055In := False; DK8055Uit := False; DK8055Ana := False; DK8055DA := False; DBoardAna := False; DBoardPWM := False;
 
     // nieuw
     DSquare := False;
@@ -892,6 +894,8 @@ begin
     NewVoedingsDeel(36)
   else if DVent then
     NewVoedingsDeel(37)
+  else if DHoek then
+    NewVoedingsDeel(44)
   else if DK8055In then
     NewVoedingsDeel(38)
   else if DK8055Uit then
@@ -1535,6 +1539,7 @@ if FBoxTaal=stDutch then
   HStappenmotor:='maak Stappenmotor';
   HServo:='maak Servomotor';
   HVentilator:='maak Ventilator';
+  HHoekSensor:='maak Hall-hoeksensor (AS5600)';
   HVoltmeter2:='maak Voltmeter met 2 klemmen';
   HLed2:='maak Led met 2 klemmen (met voorschakelweerstand)';
   HCondensator:='maak Condensator (laden en ontladen)';
@@ -1615,6 +1620,7 @@ if FBoxTaal=stEnglish then
   HStappenmotor:=LangTr('create stepper motor');
   HServo:=LangTr('create servo motor');
   HVentilator:=LangTr('create fan');
+  HHoekSensor:=LangTr('create Hall angle sensor (AS5600)');
   HVoltmeter2:=LangTr('create Voltmeter with 2 terminals');
   HLed2:=LangTr('create LED with 2 terminals (with series resistor)');
   HCondensator:=LangTr('create Capacitor (charging and discharging)');
@@ -1693,6 +1699,7 @@ if FBoxTaal=stFrench then
   HStappenmotor:='faire Moteur pas à pas';
   HServo:='faire Servomoteur';
   HVentilator:='faire Ventilateur';
+  HHoekSensor:='faire Capteur d''angle à effet Hall (AS5600)';
   HVoltmeter2:='faire Voltmètre à 2 bornes';
   HLed2:='faire LED à 2 bornes (avec résistance série)';
   HCondensator:='faire Condensateur (charge et décharge)';
@@ -1772,6 +1779,7 @@ if FBoxTaal=stFrench then
   HStappenmotor:='Schrittmotor erstellen';
   HServo:='Servomotor erstellen';
   HVentilator:='Ventilator erstellen';
+  HHoekSensor:='Hall-Winkelsensor (AS5600) erstellen';
   HVoltmeter2:='Voltmeter mit 2 Klemmen erstellen';
   HLed2:='LED mit 2 Klemmen erstellen (mit Vorwiderstand)';
   HCondensator:='Kondensator erstellen (Laden und Entladen)';
@@ -1984,6 +1992,7 @@ begin
   RStapM := Rect(0, 0, 0, 0);
   RServo := Rect(0, 0, 0, 0);
   RVent := Rect(0, 0, 0, 0);
+  RHoek := Rect(0, 0, 0, 0);
   RK8055In := Rect(0, 0, 0, 0);
   RK8055Uit := Rect(0, 0, 0, 0);
   RK8055Ana := Rect(0, 0, 0, 0);
@@ -2026,6 +2035,7 @@ begin
     Knop(RStapM, 35, DStapM);
     Knop(RServo, 36, DServo);
     Knop(RVent, 37, DVent);
+    Knop(RHoek, 44, DHoek);
   end;
   if FMagK then
   begin

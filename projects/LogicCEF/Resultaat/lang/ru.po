@@ -2701,3 +2701,33 @@ msgstr "создать аналоговый вход Arduino (A0–A5, 0–5 В)
 
 msgid "create Arduino PWM output (dimmer)"
 msgstr "создать ШИМ-выход Arduino (диммер)"
+
+msgid "create Hall angle sensor (AS5600)"
+msgstr "создать датчик угла Холла (AS5600)"
+
+msgid "Threshold (contact closed from)"
+msgstr "Порог (контакт замкнут от)"
+
+msgid "Real AS5600 on the Arduino board"
+msgstr "Настоящий AS5600 на плате Arduino"
+
+msgid "The board is connected: the angle comes from the real AS5600 (0 to 5 V = 0 to 360°)."
+msgstr "Плата подключена: угол поступает от настоящего AS5600 (0–5 В = 0–360°)."
+
+msgid "Measures the shaft of the stepper motor."
+msgstr "Измеряет вал шагового двигателя."
+
+msgid "Measures the shaft of the servo motor."
+msgstr "Измеряет вал сервопривода."
+
+msgid "Measures the shaft of the fan."
+msgstr "Измеряет вал вентилятора."
+
+msgid "Hall angle sensor"
+msgstr "Датчик угла Холла"
+
+msgid "The contact is closed from the threshold (orange triangle). Right-click: threshold, real AS5600 on A0 to A15."
+msgstr "Контакт замкнут начиная с порога (оранжевый треугольник). Правый щелчок: порог, настоящий AS5600 на A0–A15."
+
+msgid "No motor on the panel: set the angle with the slider."
+msgstr "На панели нет двигателя: задайте угол ползунком."

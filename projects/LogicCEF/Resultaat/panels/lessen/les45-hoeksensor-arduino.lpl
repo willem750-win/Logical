@@ -1,0 +1,15 @@
+TjanRail;300;69;60;23;+;50;
+TjanRail;320;849;60;23;-;0;
+TjanBron;84;400;12;112;50;0;0;
+TjanConnector;20;76;85;336;jcmTR;jcpBL;jcsTRBL;0,985119047619048;11;
+TjanConnector;20;501;85;364;jcmBR;jcpTL;jcsTLBR;0,010989010989011;11;
+TjanHoekSensor;118;250;140;150;90;0;0;
+TjanBoardUit;46;640;223;64;13;0;
+TjanConnector;8;76;239;182;jcmBR;jcpTL;jcsTLBR;0,5;11;
+TjanConnector;8;391;239;258;jcmBR;jcpTL;jcsTLBR;0,5;11;
+TjanConnector;8;695;239;170;jcmBR;jcpTL;jcsTLBR;0,5;11;
+Paneelkleur;-2147483626;
+Dotkleur;8421504;
+Voeding;1;
+Grid;True;
+Statusbalk;False;

@@ -2002,10 +2002,10 @@ type
     // voedingskring: bron (accu), zekering, milliampèremeter (bij KVoeding)
     RBron, RZekering, RAmpMeter, RWattMeter, RWeerstand: TRect;
     RLamp2, RSchak2, RVolt2: TRect;           // lamp, schakelaar, voltmeter met 2 klemmen
-    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RK8055In, RK8055Uit, RK8055Ana, RK8055DA, RBoardAna, RBoardPWM: TRect;                      // led en condensator met 2 klemmen
+    RLed2, RCond, RPot, RDiode, RWissel, RScoop, RTrans, RLdr, RNtc, RWsch, RPuls2, RDip2, RMagneet, RKompas, RVeldplaat, RSpoel, RIJzer, RRelaisM, RSchommel, RMotorM, RNulmeter, RDraaiM, RTrafo, RZoemer2, RRelais2, RBoardIn, RBoardUit, RStapM, RServo, RVent, RHoek, RK8055In, RK8055Uit, RK8055Ana, RK8055DA, RBoardAna, RBoardPWM: TRect;                      // led en condensator met 2 klemmen
     DBron, DZekering, DAmpMeter, DWattMeter, DWeerstand: Boolean;
     DLamp2, DSchak2, DVolt2: Boolean;
-    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DK8055In, DK8055Uit, DK8055Ana, DK8055DA, DBoardAna, DBoardPWM: Boolean;
+    DLed2, DCond, DPot, DDiode, DWissel, DScoop, DTrans, DLdr, DNtc, DWsch, DPuls2, DDip2, DMagneet, DKompas, DVeldplaat, DSpoel, DIJzer, DRelaisM, DSchommel, DMotorM, DNulmeter, DDraaiM, DTrafo, DZoemer2, DRelais2, DBoardIn, DBoardUit, DStapM, DServo, DVent, DHoek, DK8055In, DK8055Uit, DK8055Ana, DK8055DA, DBoardAna, DBoardPWM: Boolean;
     FSupplyTimer: TTimer;   // rekent de voeding ook buiten de simulatie uit
 
     FOnEnter: TNotifyEvent;
@@ -2049,7 +2049,7 @@ type
     FHSlagboom:String;
     FHRailPlus: string;   // hint van de knop + rail
     FHRailMin: string;    // hint van de knop - rail
-    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA, FHBoardAna, FHBoardPWM: string;
+    FHBron, FHZekering, FHAmpMeter, FHWeerstand, FHLamp2, FHSchak2, FHVolt2, FHLed2, FHCond, FHWattMeter, FHPot, FHDiode, FHWissel, FHScoop, FHTrans, FHLdr, FHNtc, FHWsch, FHPuls2, FHDip2, FHMagneet, FHKompas, FHVeldplaat, FHSpoel, FHIJzer, FHRelaisM, FHSchommel, FHMotorM, FHNulmeter, FHDraaiM, FHTrafo, FHBoardIn, FHBoardUit, FHStapM, FHServo, FHVent, FHHoek, FHK8055In, FHK8055Uit, FHK8055Ana, FHK8055DA, FHBoardAna, FHBoardPWM: string;
     FVoedingBottom: Integer;  // onderkant van de laatste rij knoppen (PlaatsVoeding)
     FRijFix: Boolean;         // bezig met de hoogte van de balk aan te passen
     FBalkHoogte: Integer;     // hoogte van de balk boven/onder (1 of meer rijen)
@@ -2420,6 +2420,7 @@ type
     property HStappenmotor: string read FHStapM write FHStapM;
     property HServo: string read FHServo write FHServo;
     property HVentilator: string read FHVent write FHVent;
+    property HHoekSensor: string read FHHoek write FHHoek;
     property HBoardIn: string read FHBoardIn write FHBoardIn;
     property HBoardUit: string read FHBoardUit write FHBoardUit;
     property HK8055In: string read FHK8055In write FHK8055In;
@@ -4589,6 +4590,57 @@ end;
     function Aan: Boolean;
     procedure UpdateHintText; override;
     procedure SendStatusToBar; override;
+    property AsHoek: Double read FHoek;   // stand van de schoepen (graden)
+  end;
+
+  { TjanHoekSensor: een Hall-hoeksensor (zoals de AS5600) die meet hoe ver een
+    as gedraaid is, van 0 tot 360 graden. Een magneetje op de as draait voor de
+    sensor. Het contact (klem 0 links, klem 1 rechts) is dicht zodra de hoek
+    minstens de drempel is (rechtsklik: drempel). De hoek komt van:
+    - een echte AS5600 op een analoge pin van het Arduino-board (rechtsklik),
+      als het board verbonden is (0..5 V = 0..360 graden);
+    - anders de as van de dichtstbijzijnde motor op het paneel (stappenmotor,
+      servo of ventilator);
+    - anders de schuif onder het schijfje. }
+  TjanHoekSensor = class(TjanSchakelaar2)
+  private
+    FTimer: TTimer;
+    FHoek: Double;          // gemeten hoek 0..360
+    FHandHoek: Double;      // hoek met de muis (zonder motor of board)
+    FDrempel: Integer;      // graden
+    FNr: Integer;           // -1 = geen board, 0..15 = A0..A15
+    FBron: string;          // waar de hoek vandaan komt (voor de hint)
+    FDraait: Boolean;       // de muis draait het schijfje
+    procedure Tik(Sender: TObject);
+    procedure SetDrempel(const Value: Integer);
+    procedure SetNr(const Value: Integer);
+    procedure SetHandHoek(const Value: Double);
+    procedure DrempelClick(Sender: TObject);
+    procedure NrClick(Sender: TObject);
+    function Motor: TControl;
+    procedure Meet;
+    procedure DraaiNaar(X, Y: Integer);
+  protected
+    function KanDraaien: Boolean; override;
+    function StdMaat: TPoint; override;
+    function ExtraBreedte: Integer; override;
+    function HandleClick(X, Y: Integer): Boolean; override;
+    procedure AddMenuItems(APop: TPopupMenu); override;
+    procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    procedure Paint; override;
+    function PinCount: Integer; override;
+    function PinPos(I: Integer): TPoint; override;
+    procedure UpdateHintText; override;
+    procedure SendStatusToBar; override;
+    property Hoek: Double read FHoek;
+  published
+    property Drempel: Integer read FDrempel write SetDrempel;
+    property Nr: Integer read FNr write SetNr;
+    property HandHoek: Double read FHandHoek write SetHandHoek;
   end;
 
   { TjanGroupSelect:meerdere objecten tegelijk selecteren en verplaatsen.
