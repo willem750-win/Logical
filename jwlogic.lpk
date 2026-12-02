@@ -105,6 +105,10 @@
         <Type Value="Include"/>
       </Item>
       <Item>
+        <Filename Value="jsl_naam.inc"/>
+        <Type Value="Include"/>
+      </Item>
+      <Item>
         <Filename Value="jsl_k8055.inc"/>
         <Type Value="Include"/>
       </Item>

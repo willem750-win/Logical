@@ -912,6 +912,8 @@ begin
     // Paneel-instellingen achteraan (niet bij kopiëren)
     if not Assigned(FSaveOnly) then
     begin
+    // de namen van de onderdelen (TjanNaam), na alle onderdelen
+    NaamRegels(wc, SFile);
     SFile.Add(Format('Paneelkleur;%d;', [Paneel.Color]));
     SFile.Add(Format('Dotkleur;%d;', [Paneel.DotColor]));
     SFile.Add('Voeding;1;');   // paneel met bron (geen bron bijzetten bij laden)
@@ -1358,6 +1360,8 @@ begin
       TempFile.Add(VoedingFileLine(c));
   end;
 
+  // de namen van de onderdelen (TjanNaam)
+  NaamRegels(wc, TempFile);
   // Paneel-instellingen
   TempFile.Add(Format('Paneelkleur;%d;', [Paneel.Color]));
   TempFile.Add(Format('Dotkleur;%d;', [Paneel.DotColor]));
@@ -1454,6 +1458,12 @@ begin
       Paneel.ShowGrid := (Trim(obj[2]) = 'True');
       Continue;
     end;}
+    // de naam van een onderdeel: terug aan zijn onderdeel hangen
+    if obj[1] = 'TjanNaam' then
+    begin
+      NaamLaden(wc, S);
+      Continue;
+    end;
     if obj[1] = 'Paneelkleur' then
       begin
       positie := Pos(';', S);

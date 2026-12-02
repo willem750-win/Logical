@@ -66,10 +66,13 @@ const
   PerSeconde = 1000 div Interval;
   Px = 4;               // pixels per meting (40 pixels = 1 seconde)
   MaxMetingen = 3000;   // 5 minuten
-  Marge = 44;           // plaats voor de namen links
+  MinMarge = 44;        // plaats voor de namen links (minstens)
   RijH = 30;            // hoogte van één lijn
   Boven = 6;
   Onder = 22;
+
+var
+  FMarge: Integer = MinMarge;   // plaats voor de namen links (past bij de langste naam)
 
 constructor TTijdForm.CreateFor(AOwner: TComponent; ABox: TjanSimLogicBox);
 begin
@@ -78,6 +81,7 @@ begin
   FTaal := 'NL';
   FSig := TList.Create;
   FNamen := TStringList.Create;
+  FMarge := MinMarge;
   FData := TStringList.Create;
   BorderStyle := bsSizeToolWin;
   FormStyle := fsStayOnTop;
@@ -261,11 +265,13 @@ begin
       for i := 0 to Ins.Count - 1 do
       begin
         FSig.Add(Ins[i]);
-        if i < 26 then FNamen.Add(Chr(Ord('A') + i)) else FNamen.Add('I' + IntToStr(i + 1));
+        if NaamVan(TControl(Ins[i])) <> '' then FNamen.Add(NaamVan(TControl(Ins[i])))
+        else         if i < 26 then FNamen.Add(Chr(Ord('A') + i)) else FNamen.Add('I' + IntToStr(i + 1));
       end;
       for i := 0 to Puls.Count - 1 do
       begin
         FSig.Add(Puls[i]);
+        if NaamVan(TControl(Puls[i])) <> '' then FNamen.Add(NaamVan(TControl(Puls[i]))) else
         FNamen.Add('P' + IntToStr(i + 1));
       end;
       FNIn := FSig.Count;
@@ -293,6 +299,7 @@ begin
         begin
           Inc(NL); S := 'L' + IntToStr(NL);
         end;
+        if NaamVan(c) <> '' then S := NaamVan(c);
         FSig.Add(c);
         FNamen.Add(S);
       end;
@@ -302,6 +309,11 @@ begin
       Ins.Free;
     end;
   end;
+  // de namen links: zo breed als de langste naam (bv. een eigen naam als Voordeur)
+  FMarge := MinMarge;
+  FBeeld.Canvas.Font.Assign(FBeeld.Font);
+  for i := 0 to FNamen.Count - 1 do
+    if FBeeld.Canvas.TextWidth(FNamen[i]) + 14 > FMarge then FMarge := FBeeld.Canvas.TextWidth(FNamen[i]) + 14;
   PasSchuifAan;
   ZetInfo;
   // venster zo hoog als de lijnen
@@ -346,7 +358,7 @@ end;
 // hoeveel metingen passen er in beeld
 function Breedte(PB: TPaintBox): Integer;
 begin
-  Result := (PB.Width - Marge - 8) div Px;
+  Result := (PB.Width - FMarge - 8) div Px;
   if Result < 1 then Result := 1;
 end;
 
@@ -409,7 +421,7 @@ begin
     k := FWeg + Eerste + i;
     if (k mod PerSeconde) = 0 then
     begin
-      x := Marge + i * Px;
+      x := FMarge + i * Px;
       if (k mod (PerSeconde * 5)) = 0 then C.Pen.Color := $00C0C0C0
       else C.Pen.Color := $00E8E8E8;
       C.MoveTo(x, 0);
@@ -455,7 +467,7 @@ begin
       if Eerste + i >= FData.Count then Break;
       V := FData[Eerste + i][k + 1];
       Hoog := (V <> '0') and (V <> '-');
-      x := Marge + i * Px;
+      x := FMarge + i * Px;
       x2 := x + Px;
       if Hoog then
       begin

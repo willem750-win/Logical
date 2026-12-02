@@ -3216,6 +3216,7 @@ end;
     procedure AnchorConnectors;
     procedure MoveConnectors;
     procedure LockClick(Sender: TObject);
+    procedure NaamClick(Sender: TObject);
     procedure InfoClick(Sender: TObject);
     procedure SelectClick(Sender: TObject);
     procedure SetTaal(const Value: string);
@@ -4663,6 +4664,43 @@ end;
     procedure SendStatusToBar; override;
   end;
 
+  { TjanNaam: het naamopschrift van een onderdeel (rechtsklik > Naam...). Een
+    klein opschrift dat bij een onderdeel hoort: het staat eerst onder het
+    onderdeel, je kunt het met de muis verslepen, het schuift mee als het
+    onderdeel verschuift en verdwijnt als het onderdeel weg is. De
+    waarheidstabel en het tijddiagram gebruiken de naam als kolomkop.
+    Bewaard als 'TjanNaam;klasse;links;boven;dx;dy;tekst;' (het onderdeel
+    wordt bij het laden teruggevonden aan zijn soort en plaats). }
+  TjanNaam = class(TGraphicControl)
+  private
+    FDoel: TControl;
+    FTekst: string;
+    FDX, FDY: Integer;      // plaats ten opzichte van het onderdeel
+    FTimer: TTimer;
+    FSleept: Boolean;
+    FMuis: TPoint;
+    procedure Tik(Sender: TObject);
+    procedure SetTekst(const Value: string);
+    procedure PasMaatAan;
+    procedure WijzigClick(Sender: TObject);
+    procedure WisClick(Sender: TObject);
+    procedure Opruimen(Data: PtrInt);
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+    procedure MouseDown(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseMove(Shift: TShiftState; X, Y: Integer); override;
+    procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    procedure Paint; override;
+    procedure Koppel(ADoel: TControl; ADX, ADY: Integer);
+    property Doel: TControl read FDoel;
+    property Tekst: string read FTekst write SetTekst;
+    property DX: Integer read FDX;
+    property DY: Integer read FDY;
+  end;
+
   { TjanHoekSensor: een Hall-hoeksensor (zoals de AS5600) die meet hoe ver een
     as gedraaid is, van 0 tot 360 graden. Een magneetje op de as draait voor de
     sensor. Het contact (klem 0 links, klem 1 rechts) is dicht zodra de hoek
@@ -4843,6 +4881,21 @@ procedure K8055Bijwerken(P: TWinControl; AltijdSturen: Boolean = False);
 // ingang ANr (1..5) uit de eerste databyte van een K8055-rapport
 function K8055Ingang(AData: Byte; ANr: Integer): Boolean;
 
+// namen van onderdelen (TjanNaam): de naam van C, of '' als het geen naam heeft
+function NaamVan(C: TControl): string;
+// het naamopschrift van C, of nil
+function NaamLabelVan(C: TControl): TjanNaam;
+// C een naam geven (lege tekst = de naam wissen)
+procedure NaamGeven(C: TControl; const ATekst: string);
+// een venstertje: de naam van C typen of wissen
+procedure NaamVragen(C: TControl);
+// de regels 'TjanNaam;...' van paneel P (om te bewaren)
+procedure NaamRegels(P: TWinControl; L: TStrings);
+// een bewaarde regel (zonder 'TjanNaam;' vooraan) terug aan zijn onderdeel hangen
+procedure NaamLaden(P: TWinControl; const S: string);
+// onderaan een rechtsklikmenu: een streep en "Naam..." voor onderdeel C
+procedure VoegNaamToe(Pop: TPopupMenu; C: TControl);
+
 var
   // opent het LogicRun-venster voor het blok (Sender); gezet door het
   // programma, gebruikt bij dubbelklik en in het rechtsklikmenu van het blok
@@ -4899,4 +4952,5 @@ uses Process;
 {$I jsl_board.inc}
 {$I jsl_k8055.inc}
 {$I jsl_motoren.inc}
+{$I jsl_naam.inc}
 end.

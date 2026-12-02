@@ -2797,3 +2797,15 @@ msgstr "金属：閉"
 
 msgid "no metal: open"
 msgstr "金属なし：開"
+
+msgid "Change name..."
+msgstr "名前を変更..."
+
+msgid "Delete name"
+msgstr "名前を消す"
+
+msgid "Enter a name (empty = no name):"
+msgstr "名前を入力してください（空欄 = 名前なし）："
+
+msgid "Name..."
+msgstr "名前..."

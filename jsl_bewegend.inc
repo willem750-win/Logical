@@ -243,6 +243,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Selecteer object', 'Select object', 'Sélectionner l''objet', 'Objekt auswählen');
   Mi.OnClick := SelectClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimMotor.LockClick(Sender: TObject);
@@ -801,6 +802,7 @@ begin
                           'Placer les fins de course', 'Endschalter setzen');
   Mi.OnClick := EindClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimPersoon.LockClick(Sender: TObject);
@@ -1536,6 +1538,7 @@ begin
   Mi.Checked := FGeluid;
   Mi.OnClick := GeluidClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 function TjanSimMuziek.StatusText: string;
@@ -1763,6 +1766,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Selecteer object', 'Select object', 'Sélectionner l''objet', 'Objekt auswählen');
   Mi.OnClick := SelectClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 function TjanSimVerkeerslicht.StatusText: string;

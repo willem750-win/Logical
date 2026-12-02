@@ -2487,3 +2487,15 @@ msgstr "metallo: chiuso"
 
 msgid "no metal: open"
 msgstr "nessun metallo: aperto"
+
+msgid "Change name..."
+msgstr "Cambia nome..."
+
+msgid "Delete name"
+msgstr "Cancella nome"
+
+msgid "Enter a name (empty = no name):"
+msgstr "Scrivi un nome (vuoto = nessun nome):"
+
+msgid "Name..."
+msgstr "Nome..."

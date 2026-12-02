@@ -317,13 +317,9 @@ var
   dlg: TInputBoxForm;
   s: string;
 begin
-  dlg := TInputBoxForm.Create(nil);
-  try
-    if dlg.Execute('Naam wijzigen', 'Geef een naam:', Naam, s) then
-      Naam := s;  // setter -> Invalidate
-  finally
-    dlg.Free;
-  end;
+  // het naamopschrift (TjanNaam), zoals bij alle onderdelen
+  NaamVragen(Self);
+  Naam := NaamVan(Self);
   UpdateHintText;
 end;
 

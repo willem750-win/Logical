@@ -2797,3 +2797,15 @@ msgstr "金属：闭合"
 
 msgid "no metal: open"
 msgstr "无金属：断开"
+
+msgid "Change name..."
+msgstr "更改名称..."
+
+msgid "Delete name"
+msgstr "删除名称"
+
+msgid "Enter a name (empty = no name):"
+msgstr "输入名称（留空 = 无名称）："
+
+msgid "Name..."
+msgstr "名称..."

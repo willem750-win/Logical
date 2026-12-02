@@ -215,6 +215,11 @@ begin
   Result := False;
 end;
 
+procedure TjanVoedingsDeel.NaamClick(Sender: TObject);
+begin
+  NaamVragen(Self);
+end;
+
 procedure TjanVoedingsDeel.LockClick(Sender: TObject);
 begin
   FLock := not FLock;
@@ -280,6 +285,11 @@ begin
       Mi.Enabled := not FLock;
       Pop.Items.Add(Mi);
     end;
+    // een naam geven (een opschrift dat bij het onderdeel hoort)
+    Mi := TMenuItem.Create(Pop);
+    Mi.Caption := Tr(FTaal, 'Naam...', 'Name...', 'Nom...', 'Name...');
+    Mi.OnClick := NaamClick;
+    Pop.Items.Add(Mi);
     if Pop.Items.Count > 0 then
     begin
       Mi := TMenuItem.Create(Pop);

@@ -293,6 +293,7 @@ begin
     Mi.OnClick := KanaalClick;
     PopupMenu.Items.Add(Mi);
   end;
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimEindschakelaar.LockClick(Sender: TObject);
@@ -765,6 +766,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Op 0 zetten', 'Set to 0', 'Mettre à 0', 'Auf 0 setzen');
   Mi.OnClick := NulClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimStappenteller.LockClick(Sender: TObject);
@@ -1192,6 +1194,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Op 00:00 zetten', 'Set to 00:00', 'Mettre à 00:00', 'Auf 00:00 setzen');
   Mi.OnClick := NulTijdClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimStopwatch.EindTijdClick(Sender: TObject);
@@ -1557,6 +1560,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Q op 0 zetten', 'Set Q to 0', 'Mettre Q à 0', 'Q auf 0 setzen');
   Mi.OnClick := NulQClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanSimFlipFlop.SoortClick(Sender: TObject);

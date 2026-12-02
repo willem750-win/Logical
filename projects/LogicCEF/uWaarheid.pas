@@ -214,7 +214,8 @@ begin
     FTabel.ColCount := Ins.Count + Outs.Count;
     FTabel.RowCount := Rijen.Count + 1;
     for i := 0 to Ins.Count - 1 do
-      FTabel.Cells[i, 0] := Chr(Ord('A') + i);
+      if NaamVan(TControl(Ins[i])) <> '' then FTabel.Cells[i, 0] := NaamVan(TControl(Ins[i]))
+      else FTabel.Cells[i, 0] := Chr(Ord('A') + i);
     NL := 0; NZ := 0; NR := 0; NM := 0; ND := 0;
     for j := 0 to Outs.Count - 1 do
     begin
@@ -244,8 +245,16 @@ begin
         Inc(NL);
         S := 'L' + IntToStr(NL);
       end;
+      if NaamVan(TControl(O)) <> '' then S := NaamVan(TControl(O));
       FTabel.Cells[Ins.Count + j, 0] := S;
     end;
+    // een kolom met een lange naam (bv. Voordeur) breder maken
+    FTabel.Canvas.Font.Assign(FTabel.Font);
+    for i := 0 to FTabel.ColCount - 1 do
+      if FTabel.Canvas.TextWidth(FTabel.Cells[i, 0]) + 12 > FTabel.DefaultColWidth then
+        FTabel.ColWidths[i] := FTabel.Canvas.TextWidth(FTabel.Cells[i, 0]) + 12
+      else
+        FTabel.ColWidths[i] := FTabel.DefaultColWidth;
     for i := 0 to Rijen.Count - 1 do
       for j := 1 to Length(Rijen[i]) do
         FTabel.Cells[j - 1, i + 1] := Rijen[i][j];

@@ -2797,3 +2797,15 @@ msgstr "металл: замкнут"
 
 msgid "no metal: open"
 msgstr "нет металла: разомкнут"
+
+msgid "Change name..."
+msgstr "Изменить имя..."
+
+msgid "Delete name"
+msgstr "Удалить имя"
+
+msgid "Enter a name (empty = no name):"
+msgstr "Введите имя (пусто = без имени):"
+
+msgid "Name..."
+msgstr "Имя..."

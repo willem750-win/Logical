@@ -1134,6 +1134,7 @@ begin
   Mi.Caption := Tr(FTaal, 'Selecteer object', 'Select object', 'Sélectionner l''objet', 'Objekt auswählen');
   Mi.OnClick := SelectClick;
   PopupMenu.Items.Add(Mi);
+  VoegNaamToe(PopupMenu, Self);
 end;
 
 procedure TjanLogicRun.EditClick(Sender: TObject);

@@ -34,7 +34,7 @@ msgstr ""
 msgid "Right mouse button for extra settings"
 msgstr ""
 
-#: chatgridpcodeSmall.pas:1120 chatgridpcodeSmall.pas:1120 jsl_oude_invoer.inc:1342
+#: chatgridpcodeSmall.pas:1120 chatgridpcodeSmall.pas:1120 jsl_oude_invoer.inc:1338
 msgid "Input"
 msgstr ""
 
@@ -54,15 +54,15 @@ msgstr ""
 msgid "Connector tool"
 msgstr ""
 
-#: jsl_basis.inc:124 jsl_poorten_teller.inc:2070
+#: jsl_basis.inc:124 jsl_poorten_teller.inc:2066
 msgid "AND"
 msgstr ""
 
-#: jsl_basis.inc:125 jsl_poorten_teller.inc:2073
+#: jsl_basis.inc:125 jsl_poorten_teller.inc:2069
 msgid "OR"
 msgstr ""
 
-#: jsl_basis.inc:126 jsl_poorten_teller.inc:2076
+#: jsl_basis.inc:126 jsl_poorten_teller.inc:2072
 msgid "NOT"
 msgstr ""
 
@@ -290,11 +290,11 @@ msgstr ""
 msgid "Connect the push button between the pin and GND (no resistor needed).\nPressed, the contact is closed. Right-click: choose the pin."
 msgstr ""
 
-#: jsl_board.inc:151 jsl_voedingsdelen.inc:3298 jsl_voedingsdelen.inc:3337
+#: jsl_board.inc:151 jsl_voedingsdelen.inc:3308 jsl_voedingsdelen.inc:3347
 msgid "pressed"
 msgstr ""
 
-#: jsl_board.inc:153 jsl_voedingsdelen.inc:3299
+#: jsl_board.inc:153 jsl_voedingsdelen.inc:3309
 msgid "released"
 msgstr ""
 
@@ -666,23 +666,23 @@ msgstr ""
 msgid "create NTC"
 msgstr ""
 
-#: jsl_display_geheugen.inc:68 jsl_uitvoer.inc:92 jsl_uitvoer.inc:735
+#: jsl_display_geheugen.inc:68 jsl_uitvoer.inc:92 jsl_uitvoer.inc:731
 msgid "Export"
 msgstr ""
 
-#: jsl_display_geheugen.inc:69 jsl_oude_invoer.inc:1996 jsl_oude_invoer.inc:2051
+#: jsl_display_geheugen.inc:69 jsl_oude_invoer.inc:1988 jsl_oude_invoer.inc:2043
 msgid "Status"
 msgstr ""
 
-#: jsl_display_geheugen.inc:181 jsl_oude_invoer.inc:529 jsl_oude_invoer.inc:1633
+#: jsl_display_geheugen.inc:181 jsl_oude_invoer.inc:529 jsl_oude_invoer.inc:1629
 msgid "Verrouiller"
 msgstr ""
 
-#: jsl_display_geheugen.inc:185 jsl_oude_invoer.inc:533 jsl_oude_invoer.inc:1637
+#: jsl_display_geheugen.inc:185 jsl_oude_invoer.inc:533 jsl_oude_invoer.inc:1633
 msgid "Sperren"
 msgstr ""
 
-#: jsl_display_geheugen.inc:200 jsl_oude_invoer.inc:548 jsl_oude_invoer.inc:1652
+#: jsl_display_geheugen.inc:200 jsl_oude_invoer.inc:548 jsl_oude_invoer.inc:1648
 msgid "Change name"
 msgstr ""
 
@@ -758,7 +758,7 @@ msgstr ""
 msgid "INP1 to INP3 have a push button on the board; connect your own button between the input and GND.\nRight-click: choose the input."
 msgstr ""
 
-#: jsl_k8055.inc:151 jsl_k8055.inc:233 jsl_voedingsdelen.inc:3533
+#: jsl_k8055.inc:151 jsl_k8055.inc:233 jsl_voedingsdelen.inc:3543
 msgid "on"
 msgstr ""
 
@@ -1122,7 +1122,7 @@ msgstr ""
 msgid "Right-click: turn the magnet round, or leave out the commutator."
 msgstr ""
 
-#: jsl_magnetisme.inc:2750 jsl_voedingsdelen.inc:3896
+#: jsl_magnetisme.inc:2750 jsl_voedingsdelen.inc:3906
 msgid "Range"
 msgstr ""
 
@@ -1494,67 +1494,83 @@ msgstr ""
 msgid "no metal: open"
 msgstr ""
 
+#: jsl_naam.inc:117
+msgid "Change name..."
+msgstr ""
+
+#: jsl_naam.inc:121
+msgid "Delete name"
+msgstr ""
+
+#: jsl_naam.inc:214 fsettings.lfm
+msgid "Name"
+msgstr ""
+
+#: jsl_naam.inc:215
+msgid "Enter a name (empty = no name):"
+msgstr ""
+
 #: jsl_oude_invoer.inc:302
 msgid "Voltmeter (measures against ground)\n+ left: connect a wire or plug onto a + rail.\n- right may stay open or be plugged onto a - rail."
 msgstr ""
 
-#: jsl_oude_invoer.inc:1344 jsl_oude_invoer.inc:1377 jsl_voedingsdelen.inc:3335
+#: jsl_oude_invoer.inc:1340 jsl_oude_invoer.inc:1373 jsl_voedingsdelen.inc:3345
 msgid "Push button"
 msgstr ""
 
-#: jsl_oude_invoer.inc:1346
+#: jsl_oude_invoer.inc:1342
 msgid "Down"
 msgstr ""
 
-#: jsl_oude_invoer.inc:1348
+#: jsl_oude_invoer.inc:1344
 msgid "Upwards"
 msgstr ""
 
-#: jsl_oude_invoer.inc:2035 jsl_oude_invoer.inc:4278
+#: jsl_oude_invoer.inc:2027 jsl_oude_invoer.inc:4258
 msgid "switch"
 msgstr ""
 
-#: jsl_oude_invoer.inc:2092
+#: jsl_oude_invoer.inc:2084
 msgid "DipSwitsh"
 msgstr ""
 
-#: jsl_oude_invoer.inc:3049
+#: jsl_oude_invoer.inc:3037
 msgid "emperature sensor"
 msgstr ""
 
-#: jsl_oude_invoer.inc:3295 jsl_voedingsdelen.inc:700 jsl_voedingsdelen.inc:3480
+#: jsl_oude_invoer.inc:3283 jsl_voedingsdelen.inc:710 jsl_voedingsdelen.inc:3490
 msgid "Frequency"
 msgstr ""
 
-#: jsl_oude_invoer.inc:3301
+#: jsl_oude_invoer.inc:3289
 msgid "every "
 msgstr ""
 
-#: jsl_oude_invoer.inc:3304
+#: jsl_oude_invoer.inc:3292
 msgid "default"
 msgstr ""
 
-#: jsl_oude_invoer.inc:4706
+#: jsl_oude_invoer.inc:4686
 msgid "cold"
 msgstr ""
 
-#: jsl_oude_invoer.inc:4706
+#: jsl_oude_invoer.inc:4686
 msgid "hot"
 msgstr ""
 
-#: jsl_oude_invoer.inc:4904
+#: jsl_oude_invoer.inc:4880
 msgid "Temperature sensor"
 msgstr ""
 
-#: jsl_poorten_teller.inc:2052
+#: jsl_poorten_teller.inc:2048
 msgid "A gate works on 5 V: its output gives at most 5 V."
 msgstr ""
 
-#: jsl_poorten_teller.inc:2643
+#: jsl_poorten_teller.inc:2639
 msgid "Processing --> Counter block"
 msgstr ""
 
-#: jsl_poorten_teller.inc:4268 fsettings.lfm fsettings.lfm
+#: jsl_poorten_teller.inc:4256 fsettings.lfm fsettings.lfm
 msgid "Memory block"
 msgstr ""
 
@@ -1726,11 +1742,11 @@ msgstr ""
 msgid "Set Q to 0"
 msgstr ""
 
-#: jsl_uitvoer.inc:342 jsl_voedingsdelen.inc:2096 jsl_voedingsdelen.inc:2331
+#: jsl_uitvoer.inc:342 jsl_voedingsdelen.inc:2106 jsl_voedingsdelen.inc:2341
 msgid "Colour"
 msgstr ""
 
-#: jsl_uitvoer.inc:348 jsl_voedingsdelen.inc:2228 fsettings.lfm
+#: jsl_uitvoer.inc:348 jsl_voedingsdelen.inc:2238 fsettings.lfm
 msgid "Lamp"
 msgstr ""
 
@@ -1750,367 +1766,371 @@ msgstr ""
 msgid "Logic lamp: works on 5 V, like the output of a gate."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:278
+#: jsl_voedingsdelen.inc:283
 msgid "Rotate"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:518
+#: jsl_voedingsdelen.inc:290
+msgid "Name..."
+msgstr ""
+
+#: jsl_voedingsdelen.inc:528
 msgid "Internal resistance"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:531
+#: jsl_voedingsdelen.inc:541
 msgid "Show electrons"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:602 jsl_voedingsdelen.inc:629 fsettings.lfm
+#: jsl_voedingsdelen.inc:612 jsl_voedingsdelen.inc:639 fsettings.lfm
 msgid "Source (battery)"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:615
+#: jsl_voedingsdelen.inc:625
 msgid "Slider: voltage 0 to 12 V.\n+ with a wire to the + rail, - to the - rail.\nRight-click: internal resistance."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:757 jsl_voedingsdelen.inc:784 jsl_voedingsdelen.inc:807
+#: jsl_voedingsdelen.inc:767 jsl_voedingsdelen.inc:794 jsl_voedingsdelen.inc:817
 msgid "peak"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:783 jsl_voedingsdelen.inc:806 fsettings.lfm
+#: jsl_voedingsdelen.inc:793 jsl_voedingsdelen.inc:816 fsettings.lfm
 msgid "AC voltage source"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:792
+#: jsl_voedingsdelen.inc:802
 msgid "The voltage changes direction like a sine; time runs during the simulation.\nSlowed down: the mains is 50 Hz, here 0.5 to 2 Hz so that you can see it.\nSlider: peak value 0 to 12 V. Right-click: frequency, internal resistance."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:891
+#: jsl_voedingsdelen.inc:901
 msgid "Replace fuse"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:896
+#: jsl_voedingsdelen.inc:906
 msgid "Rated current"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:987 jsl_voedingsdelen.inc:1002 fsettings.lfm
+#: jsl_voedingsdelen.inc:997 jsl_voedingsdelen.inc:1012 fsettings.lfm
 msgid "Fuse"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:991
+#: jsl_voedingsdelen.inc:1001
 msgid "In series between the source and the + rail.\nBlows when the current is too high: right-click to replace."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1004
+#: jsl_voedingsdelen.inc:1014
 msgid "blown"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1006
+#: jsl_voedingsdelen.inc:1016
 msgid "OK"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1069 jsl_voedingsdelen.inc:1085 fsettings.lfm
+#: jsl_voedingsdelen.inc:1079 jsl_voedingsdelen.inc:1095 fsettings.lfm
 msgid "Milliammeter"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1074
+#: jsl_voedingsdelen.inc:1084
 msgid "In series between the source and the + rail.\nShows the current the circuit uses."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1152 jsl_voedingsdelen.inc:1168 fsettings.lfm
+#: jsl_voedingsdelen.inc:1162 jsl_voedingsdelen.inc:1178 fsettings.lfm
 msgid "Wattmeter"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1157
+#: jsl_voedingsdelen.inc:1167
 msgid "In series, like a milliammeter. Shows the power P = U x I\nof everything after the meter (up to the - of the source)."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1240 jsl_voedingsdelen.inc:2747
+#: jsl_voedingsdelen.inc:1250 jsl_voedingsdelen.inc:2757
 msgid "Kind"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1257
+#: jsl_voedingsdelen.inc:1267
 msgid "voltage divider"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1363 jsl_voedingsdelen.inc:1397 jsl_voedingsdelen.inc:2080
+#: jsl_voedingsdelen.inc:1373 jsl_voedingsdelen.inc:1407 jsl_voedingsdelen.inc:2090
 msgid "Resistance"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1374
+#: jsl_voedingsdelen.inc:1384
 msgid "Together with the LDR or NTC this resistor forms a voltage divider: the voltage between\nthe two changes with the light or the temperature, and it goes to the gate.\nWith another resistance the gate switches at another light level or temperature."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1386
+#: jsl_voedingsdelen.inc:1396
 msgid "In series in the supply line: some voltage is lost (U = I × R).\nMeasure it with a voltmeter across both terminals. Right-click: choose the kind."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1482 AdvancedPropertyGridComponent.pas:989
+#: jsl_voedingsdelen.inc:1492 AdvancedPropertyGridComponent.pas:989
 msgid "Value"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1603 jsl_voedingsdelen.inc:1622
+#: jsl_voedingsdelen.inc:1613 jsl_voedingsdelen.inc:1632
 msgid "Potentiometer"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1604
+#: jsl_voedingsdelen.inc:1614
 msgid "wiper at"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1611
+#: jsl_voedingsdelen.inc:1621
 msgid "Three terminals: the ends A and B, and the wiper L. Drag the wiper with the mouse.\nRight-click: choose the value."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1806
+#: jsl_voedingsdelen.inc:1816
 msgid "light"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1856
+#: jsl_voedingsdelen.inc:1866
 msgid "Light-dependent resistor: the more light, the lower the resistance\n(1 MΩ in the dark, 100 Ω in bright light). Drag the knob to set the light."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1862 jsl_voedingsdelen.inc:1932
+#: jsl_voedingsdelen.inc:1872 jsl_voedingsdelen.inc:1942
 msgid "Click beside the knob for a step of 1."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:1926
+#: jsl_voedingsdelen.inc:1936
 msgid "Temperature-dependent resistor: the warmer, the lower the resistance\n(10 kΩ at 25 °C). Drag the knob to set the temperature."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2057
+#: jsl_voedingsdelen.inc:2067
 msgid "Lamp voltage"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2064
+#: jsl_voedingsdelen.inc:2074
 msgid "Lamp for 5 V (also on a gate)"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2071
+#: jsl_voedingsdelen.inc:2081
 msgid "Lamp for 12 V"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2102
+#: jsl_voedingsdelen.inc:2112
 msgid "Red lamp"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2103
+#: jsl_voedingsdelen.inc:2113
 msgid "Green lamp"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2104
+#: jsl_voedingsdelen.inc:2114
 msgid "Orange lamp"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2106
+#: jsl_voedingsdelen.inc:2116
 msgid "Ordinary lamp"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2196
+#: jsl_voedingsdelen.inc:2206
 msgid "Lamp for %s V (%s)"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2206
+#: jsl_voedingsdelen.inc:2216
 msgid "Lamp with two terminals: put it in series or in parallel in the circuit."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2211
+#: jsl_voedingsdelen.inc:2221
 msgid "At %s V: %s and %s. The more power, the brighter it shines."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2218
+#: jsl_voedingsdelen.inc:2228
 msgid "A 5 V lamp also lights on the output of a gate and counts in the truth table."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2221
+#: jsl_voedingsdelen.inc:2231
 msgid "Right-click: choose the voltage and the resistance."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2326
+#: jsl_voedingsdelen.inc:2336
 msgid "Replace LED"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2416 jsl_voedingsdelen.inc:2426 jsl_voedingsdelen.inc:2473
+#: jsl_voedingsdelen.inc:2426 jsl_voedingsdelen.inc:2436 jsl_voedingsdelen.inc:2483
 msgid "broken"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2441 jsl_voedingsdelen.inc:2471
+#: jsl_voedingsdelen.inc:2451 jsl_voedingsdelen.inc:2481
 msgid "LED"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2445
+#: jsl_voedingsdelen.inc:2455
 msgid "Broken: more than 30 mA went through it. Right-click: replace LED."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2456
+#: jsl_voedingsdelen.inc:2466
 msgid "LED with two terminals: + (anode) on the left, - (cathode) on the right. It conducts in one direction only,\nand only above %s. Full light at 20 mA, broken above 30 mA.\nPut a series resistor with it: R = (U - Ud) / I = (12 V - %s) / 0.02 A = %s. Right-click: choose the colour."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2536
+#: jsl_voedingsdelen.inc:2546
 msgid "Turn round"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2540
+#: jsl_voedingsdelen.inc:2550
 msgid "Replace diode"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2596 jsl_voedingsdelen.inc:2605
+#: jsl_voedingsdelen.inc:2606 jsl_voedingsdelen.inc:2615
 msgid "diode"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2618 jsl_voedingsdelen.inc:2645 fsettings.lfm
+#: jsl_voedingsdelen.inc:2628 jsl_voedingsdelen.inc:2655 fsettings.lfm
 msgid "Diode"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2621
+#: jsl_voedingsdelen.inc:2631
 msgid "Broken: more than 1 A went through it. Right-click: replace diode."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2628
+#: jsl_voedingsdelen.inc:2638
 msgid "blocking: no current"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2632
+#: jsl_voedingsdelen.inc:2642
 msgid "Diode: A (anode) on the left, K (cathode) on the right, at the bar. It only lets current through\nfrom A to K, and only above 0.7 V. Broken above 1 A."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2638
+#: jsl_voedingsdelen.inc:2648
 msgid "Right-click: turn round."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2760
+#: jsl_voedingsdelen.inc:2770
 msgid "Gain"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2773
+#: jsl_voedingsdelen.inc:2783
 msgid "Replace transistor"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2783
+#: jsl_voedingsdelen.inc:2793
 msgid "saturated"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2784
+#: jsl_voedingsdelen.inc:2794
 msgid "amplifying"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2871 jsl_voedingsdelen.inc:2917 fsettings.lfm
+#: jsl_voedingsdelen.inc:2881 jsl_voedingsdelen.inc:2927 fsettings.lfm
 msgid "Transistor"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2876
+#: jsl_voedingsdelen.inc:2886
 msgid "Broken: too much current went through the base or the collector. Right-click: replace transistor."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2888
+#: jsl_voedingsdelen.inc:2898
 msgid "Saturated: the rest of the circuit lets less through than β × Ib; only 0.2 V across C and E."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2895
+#: jsl_voedingsdelen.inc:2905
 msgid "A small current out of the base (B) controls a large current from the emitter (E) to the collector (C)."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2901
+#: jsl_voedingsdelen.inc:2911
 msgid "A small current into the base (B) controls a large current from the collector (C) to the emitter (E)."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2906
+#: jsl_voedingsdelen.inc:2916
 msgid "Always put a resistor before the base. Right-click: choose the kind and the gain."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2992
+#: jsl_voedingsdelen.inc:3002
 msgid "Discharge"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:2996
+#: jsl_voedingsdelen.inc:3006
 msgid "Capacitance"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3076 jsl_voedingsdelen.inc:3099 fsettings.lfm
+#: jsl_voedingsdelen.inc:3086 jsl_voedingsdelen.inc:3109 fsettings.lfm
 msgid "Capacitor"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3085
+#: jsl_voedingsdelen.inc:3095
 msgid "Capacitor with two terminals: + on the left. It charges when there is a voltage on it and gives\nthat charge back. How long that takes: time constant tau = R × C (e.g. 1000 ohm × 1000 µF = 1 s).\nRight-click: choose the capacitance or discharge."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3210
+#: jsl_voedingsdelen.inc:3220
 msgid "Type"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3216
+#: jsl_voedingsdelen.inc:3226
 msgid "Switch (stays put)"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3219
+#: jsl_voedingsdelen.inc:3229
 msgid "Push button (only while pressed)"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3318 jsl_voedingsdelen.inc:3366 fsettings.lfm
+#: jsl_voedingsdelen.inc:3328 jsl_voedingsdelen.inc:3376 fsettings.lfm
 msgid "Changeover switch"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3320
+#: jsl_voedingsdelen.inc:3330
 msgid "the middle is connected to "
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3325
+#: jsl_voedingsdelen.inc:3335
 msgid "Changeover switch with three terminals: the middle (bottom) is connected to A or to B. Click to change over. Two changeover switches make a staircase circuit: you switch the light on and off from two places."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3339
+#: jsl_voedingsdelen.inc:3349
 msgid "released: no current flows"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3343
+#: jsl_voedingsdelen.inc:3353
 msgid "Push button with two terminals in the circuit. It is only closed while you press it (hold the mouse button)."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3348 jsl_voedingsdelen.inc:3368 fsettings.lfm
+#: jsl_voedingsdelen.inc:3358 jsl_voedingsdelen.inc:3378 fsettings.lfm
 msgid "Switch"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3352
+#: jsl_voedingsdelen.inc:3362
 msgid "open: no current flows"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3356
+#: jsl_voedingsdelen.inc:3366
 msgid "Switch with two terminals in the circuit. Click the lever to open or close it."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3548 jsl_voedingsdelen.inc:3559 fsettings.lfm
+#: jsl_voedingsdelen.inc:3558 jsl_voedingsdelen.inc:3569 fsettings.lfm
 msgid "Pulse generator"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3551
+#: jsl_voedingsdelen.inc:3561
 msgid "A switch that opens and closes by itself. Between the + rail and an input it gives pulses. Click the box: on or off. Right-click: frequency."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3673 jsl_voedingsdelen.inc:3684 fsettings.lfm
+#: jsl_voedingsdelen.inc:3683 jsl_voedingsdelen.inc:3694 fsettings.lfm
 msgid "DIP switch"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3676
+#: jsl_voedingsdelen.inc:3686
 msgid "Four small switches: on the left the common terminal (to the + rail), on the right the outputs 8, 4, 2 and 1. Click a slider to change it."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3753 jsl_voedingsdelen.inc:3768 fsettings.lfm
+#: jsl_voedingsdelen.inc:3763 jsl_voedingsdelen.inc:3778 fsettings.lfm
 msgid "Voltmeter"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3757
+#: jsl_voedingsdelen.inc:3767
 msgid "Connect the + terminal (left) and the − terminal (right) with a wire to both sides\nof a lamp, contact or source. The meter draws no current."
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3909
+#: jsl_voedingsdelen.inc:3919
 msgid "Time base"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:3922
+#: jsl_voedingsdelen.inc:3932
 msgid "Clear screen"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:4008 jsl_voedingsdelen.inc:4024 fsettings.lfm
+#: jsl_voedingsdelen.inc:4018 jsl_voedingsdelen.inc:4034 fsettings.lfm
 msgid "Oscilloscope"
 msgstr ""
 
-#: jsl_voedingsdelen.inc:4013
+#: jsl_voedingsdelen.inc:4023
 msgid "Draws the voltage between + and − over time, like a voltmeter that writes.\nIt measures during the simulation and draws no current. Right-click: range, time base, clear."
 msgstr ""
 
@@ -2578,7 +2598,7 @@ msgstr ""
 msgid "Start"
 msgstr ""
 
-#: uLogicRun.pas:245 uTijddiagram.pas:175
+#: uLogicRun.pas:245 uTijddiagram.pas:179
 msgid "Pause"
 msgstr ""
 
@@ -2758,7 +2778,7 @@ msgstr ""
 msgid "Check"
 msgstr ""
 
-#: uOefening.pas:154 uTijddiagram.pas:177 uWaarheid.pas:147
+#: uOefening.pas:154 uTijddiagram.pas:181 uWaarheid.pas:147
 msgid "Close"
 msgstr ""
 
@@ -2778,7 +2798,7 @@ msgstr ""
 msgid "In this exercise you may not use a %s gate. Build it from the other gates."
 msgstr ""
 
-#: uOefening.pas:336 uTijddiagram.pas:278 uWaarheid.pas:225
+#: uOefening.pas:336 uTijddiagram.pas:284 uWaarheid.pas:226
 msgid "B"
 msgstr ""
 
@@ -2802,27 +2822,27 @@ msgstr ""
 msgid "Tip: open the truth table and switch the simulation on to see what your circuit does."
 msgstr ""
 
-#: uTijddiagram.pas:171
+#: uTijddiagram.pas:175
 msgid "Timing diagram"
 msgstr ""
 
-#: uTijddiagram.pas:173
+#: uTijddiagram.pas:177
 msgid "Continue"
 msgstr ""
 
-#: uTijddiagram.pas:176
+#: uTijddiagram.pas:180
 msgid "Clear"
 msgstr ""
 
-#: uTijddiagram.pas:187
+#: uTijddiagram.pas:191
 msgid "There are no inputs or outputs on the panel."
 msgstr ""
 
-#: uTijddiagram.pas:192
+#: uTijddiagram.pas:196
 msgid "Switch the simulation on and operate the switches: the timing diagram draws how the inputs and outputs change over time."
 msgstr ""
 
-#: uTijddiagram.pas:197
+#: uTijddiagram.pas:201
 msgid "Each line is an input or output: high = on (1), low = off (0). One box is one second. With Pause you freeze the picture and can scroll back."
 msgstr ""
 
@@ -3008,10 +3028,6 @@ msgstr ""
 
 #: fsettings.lfm
 msgid "Selected Color"
-msgstr ""
-
-#: fsettings.lfm
-msgid "Name"
 msgstr ""
 
 #: fsettings.lfm
