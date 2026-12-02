@@ -2809,3 +2809,9 @@ msgstr "Введите имя (пусто = без имени):"
 
 msgid "Name..."
 msgstr "Имя..."
+
+msgid "Arduino board connected. Click: connection window"
+msgstr "Плата Arduino подключена. Щелчок: окно подключения"
+
+msgid "No Arduino board connected. Click: connect"
+msgstr "Плата Arduino не подключена. Щелчок: подключить"

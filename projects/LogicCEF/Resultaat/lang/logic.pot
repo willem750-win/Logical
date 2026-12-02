@@ -102,171 +102,171 @@ msgstr ""
 msgid "L: turn left, R: turn right"
 msgstr ""
 
-#: jsl_bewegend.inc:237 jsl_bewegend.inc:778 jsl_bewegend.inc:1525
+#: jsl_bewegend.inc:237 jsl_bewegend.inc:779 jsl_bewegend.inc:1527
 msgid "Unlock"
 msgstr ""
 
-#: jsl_bewegend.inc:239 jsl_bewegend.inc:780 jsl_bewegend.inc:1527
+#: jsl_bewegend.inc:239 jsl_bewegend.inc:781 jsl_bewegend.inc:1529
 msgid "Lock"
 msgstr ""
 
-#: jsl_bewegend.inc:243 jsl_bewegend.inc:784 jsl_bewegend.inc:1531
+#: jsl_bewegend.inc:243 jsl_bewegend.inc:785 jsl_bewegend.inc:1533
 msgid "Select object"
 msgstr ""
 
-#: jsl_bewegend.inc:702
+#: jsl_bewegend.inc:703
 msgid "L and R on together: stands still"
 msgstr ""
 
-#: jsl_bewegend.inc:705
+#: jsl_bewegend.inc:706
 msgid "at the left (S1 on)"
 msgstr ""
 
-#: jsl_bewegend.inc:708
+#: jsl_bewegend.inc:709
 msgid "at the right (S2 on)"
 msgstr ""
 
-#: jsl_bewegend.inc:711
+#: jsl_bewegend.inc:712
 msgid "walking left"
 msgstr ""
 
-#: jsl_bewegend.inc:713
+#: jsl_bewegend.inc:714
 msgid "walking right"
 msgstr ""
 
-#: jsl_bewegend.inc:715 jsl_bewegend.inc:1201
+#: jsl_bewegend.inc:716 jsl_bewegend.inc:1203
 msgid "standing still"
 msgstr ""
 
-#: jsl_bewegend.inc:722
+#: jsl_bewegend.inc:723
 msgid "L: walk left, R: walk right\nS1/S2: limit switch left/right\nright-click: place limit switches"
 msgstr ""
 
-#: jsl_bewegend.inc:789
+#: jsl_bewegend.inc:790
 msgid "Back to the start"
 msgstr ""
 
-#: jsl_bewegend.inc:792
+#: jsl_bewegend.inc:793
 msgid "Close the barrier now"
 msgstr ""
 
-#: jsl_bewegend.inc:795
+#: jsl_bewegend.inc:796
 msgid "Back to the left (S1)"
 msgstr ""
 
-#: jsl_bewegend.inc:800
+#: jsl_bewegend.inc:801
 msgid "Place limit switches"
 msgstr ""
 
-#: jsl_bewegend.inc:1185
+#: jsl_bewegend.inc:1187
 msgid "V and A on together: stands still"
 msgstr ""
 
-#: jsl_bewegend.inc:1188
+#: jsl_bewegend.inc:1190
 msgid "at the start (Start on)"
 msgstr ""
 
-#: jsl_bewegend.inc:1191
+#: jsl_bewegend.inc:1193
 msgid "at the finish (Finish on)"
 msgstr ""
 
-#: jsl_bewegend.inc:1194
+#: jsl_bewegend.inc:1196
 msgid "at post %d (Tel on)"
 msgstr ""
 
-#: jsl_bewegend.inc:1197
+#: jsl_bewegend.inc:1199
 msgid "driving forward"
 msgstr ""
 
-#: jsl_bewegend.inc:1199
+#: jsl_bewegend.inc:1201
 msgid "driving backward"
 msgstr ""
 
-#: jsl_bewegend.inc:1209
+#: jsl_bewegend.inc:1211
 msgid "V: forward, A: backward\nStart/Finish: begin and end of the road\nTel: a pulse at each post (1-5)\nright-click: place limit switches"
 msgstr ""
 
-#: jsl_bewegend.inc:1535 jsl_magnetisme.inc:3591
+#: jsl_bewegend.inc:1537 jsl_magnetisme.inc:3591
 msgid "Sound"
 msgstr ""
 
-#: jsl_bewegend.inc:1554
+#: jsl_bewegend.inc:1557
 msgid "silent"
 msgstr ""
 
-#: jsl_bewegend.inc:1556
+#: jsl_bewegend.inc:1559
 msgid "plays "
 msgstr ""
 
-#: jsl_bewegend.inc:1558 jsl_bewegend.inc:1599
+#: jsl_bewegend.inc:1561 jsl_bewegend.inc:1602
 msgid " (sound off)"
 msgstr ""
 
-#: jsl_bewegend.inc:1565
+#: jsl_bewegend.inc:1568
 msgid "one input per note (C D E F G A B C')\non: the key lights up and the note sounds\nright-click: sound on/off"
 msgstr ""
 
-#: jsl_bewegend.inc:1780 jsl_bewegend.inc:1786 jsl_rails_kring.inc:584
+#: jsl_bewegend.inc:1784 jsl_bewegend.inc:1790 jsl_rails_kring.inc:584
 msgid "red"
 msgstr ""
 
-#: jsl_bewegend.inc:1781
+#: jsl_bewegend.inc:1785
 msgid "amber"
 msgstr ""
 
-#: jsl_bewegend.inc:1782 jsl_bewegend.inc:1787 jsl_rails_kring.inc:586
+#: jsl_bewegend.inc:1786 jsl_bewegend.inc:1791 jsl_rails_kring.inc:586
 msgid "green"
 msgstr ""
 
-#: jsl_bewegend.inc:1783 jsl_bewegend.inc:1788 jsl_k8055.inc:153
+#: jsl_bewegend.inc:1787 jsl_bewegend.inc:1792 jsl_k8055.inc:153
 msgid "off"
 msgstr ""
 
-#: jsl_bewegend.inc:1784
+#: jsl_bewegend.inc:1788
 msgid "cars: "
 msgstr ""
 
-#: jsl_bewegend.inc:1789
+#: jsl_bewegend.inc:1793
 msgid " - pedestrians: "
 msgstr ""
 
-#: jsl_bewegend.inc:1791
+#: jsl_bewegend.inc:1795
 msgid " - DANGER: both green!"
 msgstr ""
 
-#: jsl_bewegend.inc:1799
+#: jsl_bewegend.inc:1803
 msgid "inputs R, A, G: red, amber, green for the cars\nPR, PG: red and green figure for the pedestrians\nsame height as OUT0..OUT4 of LogicRun"
 msgstr ""
 
-#: jsl_bewegend.inc:1971
+#: jsl_bewegend.inc:1975
 msgid "Closed"
 msgstr ""
 
-#: jsl_bewegend.inc:1973
+#: jsl_bewegend.inc:1977
 msgid "Open"
 msgstr ""
 
-#: jsl_bewegend.inc:2005
+#: jsl_bewegend.inc:2009
 msgid "opening"
 msgstr ""
 
-#: jsl_bewegend.inc:2006
+#: jsl_bewegend.inc:2010
 msgid "closing"
 msgstr ""
 
-#: jsl_bewegend.inc:2009 jsl_motoren.inc:1256 jsl_motoren.inc:1305
+#: jsl_bewegend.inc:2013 jsl_motoren.inc:1256 jsl_motoren.inc:1305
 msgid "open"
 msgstr ""
 
-#: jsl_bewegend.inc:2011 jsl_motoren.inc:1255 jsl_motoren.inc:1302
+#: jsl_bewegend.inc:2015 jsl_motoren.inc:1255 jsl_motoren.inc:1302
 msgid "closed"
 msgstr ""
 
-#: jsl_bewegend.inc:2013
+#: jsl_bewegend.inc:2017
 msgid "barrier: "
 msgstr ""
 
-#: jsl_bewegend.inc:2021
+#: jsl_bewegend.inc:2025
 msgid "input O: on = barrier opens, off = barrier closes\nlimit switches Closed and Open (right-click: Place limit switches)"
 msgstr ""
 
@@ -1494,20 +1494,24 @@ msgstr ""
 msgid "no metal: open"
 msgstr ""
 
-#: jsl_naam.inc:117
+#: jsl_naam.inc:123
 msgid "Change name..."
 msgstr ""
 
-#: jsl_naam.inc:121
+#: jsl_naam.inc:127
 msgid "Delete name"
 msgstr ""
 
-#: jsl_naam.inc:214 fsettings.lfm
+#: jsl_naam.inc:219 fsettings.lfm
 msgid "Name"
 msgstr ""
 
-#: jsl_naam.inc:215
+#: jsl_naam.inc:220
 msgid "Enter a name (empty = no name):"
+msgstr ""
+
+#: jsl_naam.inc:311 jsl_voedingsdelen.inc:290
+msgid "Name..."
 msgstr ""
 
 #: jsl_oude_invoer.inc:302
@@ -1642,103 +1646,103 @@ msgstr ""
 msgid "Follows the person or the cart (without a wire).\nRight-click: choose S1, S2 or Start, Tel, Finish"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:636 jsl_stappen_flipflop.inc:1104
+#: jsl_stappen_flipflop.inc:637 jsl_stappen_flipflop.inc:1106
 msgid "repeat"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:638 jsl_stappen_flipflop.inc:1106
+#: jsl_stappen_flipflop.inc:639 jsl_stappen_flipflop.inc:1108
 msgid "to "
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:653
+#: jsl_stappen_flipflop.inc:654
 msgid "count "
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:654 jsl_stappen_flipflop.inc:1122
+#: jsl_stappen_flipflop.inc:655 jsl_stappen_flipflop.inc:1124
 msgid " of "
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:656 jsl_stappen_flipflop.inc:1124
+#: jsl_stappen_flipflop.inc:657 jsl_stappen_flipflop.inc:1126
 msgid ": reached (Q on)"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:664
+#: jsl_stappen_flipflop.inc:665
 msgid "T: +1 per pulse, R: back to 0\nQ: on when the end value is reached\nRight-click: choose the end value"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:741 jsl_stappen_flipflop.inc:1168
+#: jsl_stappen_flipflop.inc:742 jsl_stappen_flipflop.inc:1170
 msgid "To "
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:750
+#: jsl_stappen_flipflop.inc:751
 msgid "Other end value..."
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:759
+#: jsl_stappen_flipflop.inc:760
 msgid "Repeat (start again at 1 after the end value)"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:765
+#: jsl_stappen_flipflop.inc:766
 msgid "Set to 0"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:797
+#: jsl_stappen_flipflop.inc:799
 msgid "End value"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:798
+#: jsl_stappen_flipflop.inc:800
 msgid "Count up to (1 to 9999)?"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1121
+#: jsl_stappen_flipflop.inc:1123
 msgid "time "
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1132
+#: jsl_stappen_flipflop.inc:1134
 msgid "S: time runs while S is on, R: back to 00:00\nQ: on when the end time is reached\nRight-click: choose the end time"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1177
+#: jsl_stappen_flipflop.inc:1179
 msgid "Other end time..."
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1186
+#: jsl_stappen_flipflop.inc:1188
 msgid "Repeat (start again at 00:01 after the end time)"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1192
+#: jsl_stappen_flipflop.inc:1194
 msgid "Set to 00:00"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1212
+#: jsl_stappen_flipflop.inc:1215
 msgid "End time"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1213
+#: jsl_stappen_flipflop.inc:1216
 msgid "End time as mm:ss (00:01 to 99:59)?"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1503
+#: jsl_stappen_flipflop.inc:1506
 msgid "SR: S sets Q to 1, R resets Q to 0 (R wins)"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1505
+#: jsl_stappen_flipflop.inc:1508
 msgid "D: when C turns on, Q takes the value of D"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1507
+#: jsl_stappen_flipflop.inc:1510
 msgid "JK: when C turns on: J sets, K resets, J and K together toggle"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1510
+#: jsl_stappen_flipflop.inc:1513
 msgid "T: every time T turns on, Q toggles"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1514
+#: jsl_stappen_flipflop.inc:1517
 msgid "Right-click: choose the type (SR, D, JK, T)"
 msgstr ""
 
-#: jsl_stappen_flipflop.inc:1557
+#: jsl_stappen_flipflop.inc:1560
 msgid "Set Q to 0"
 msgstr ""
 
@@ -1768,10 +1772,6 @@ msgstr ""
 
 #: jsl_voedingsdelen.inc:283
 msgid "Rotate"
-msgstr ""
-
-#: jsl_voedingsdelen.inc:290
-msgid "Name..."
 msgstr ""
 
 #: jsl_voedingsdelen.inc:528
@@ -2134,303 +2134,311 @@ msgstr ""
 msgid "Draws the voltage between + and − over time, like a voltmeter that writes.\nIt measures during the simulation and draws no current. Right-click: range, time base, clear."
 msgstr ""
 
-#: main.pas:316
+#: main.pas:321
 msgid "Stop simulation"
 msgstr ""
 
-#: main.pas:318 main.pas:1513
+#: main.pas:323 main.pas:1518
 msgid "Start simulation"
 msgstr ""
 
-#: main.pas:379
+#: main.pas:384
 msgid "LogicBox\n\n- Central container for simulation objects.\n- Manages selection, events and status messages.\n- Can block child objects in run mode."
 msgstr ""
 
-#: main.pas:434
+#: main.pas:439
 msgid "Shows the name or info of the active object"
 msgstr ""
 
-#: main.pas:440
+#: main.pas:445
 msgid "Shows the current status or function"
 msgstr ""
 
-#: main.pas:446
+#: main.pas:451
 msgid "Displays the X and Y position of the current object"
 msgstr ""
 
-#: main.pas:452
+#: main.pas:457
 msgid "Shows the object type"
 msgstr ""
 
-#: main.pas:458
+#: main.pas:463
 msgid "Shows extra debug information"
 msgstr ""
 
-#: main.pas:466
+#: main.pas:471
 msgid "Status bar"
 msgstr ""
 
-#: main.pas:483
+#: main.pas:488
 msgid "Algemeen"
 msgstr ""
 
-#: main.pas:483
+#: main.pas:488
 msgid "General"
 msgstr ""
 
-#: main.pas:484
+#: main.pas:489
 msgid "SchakelElementen"
 msgstr ""
 
-#: main.pas:484
+#: main.pas:489
 msgid "Switch Elements"
 msgstr ""
 
-#: main.pas:485 main.pas:485
+#: main.pas:490 main.pas:490
 msgid "Hints"
 msgstr ""
 
-#: main.pas:710
+#: main.pas:715
 msgid "You switched components on or off while the level \"%s\" is active."
 msgstr ""
 
-#: main.pas:716
+#: main.pas:721
 msgid "Do you want to save this as your own selection? Your previous own selection is then replaced."
 msgstr ""
 
-#: main.pas:1493
+#: main.pas:1498
 msgid "Logic Circuits"
 msgstr ""
 
-#: main.pas:1494
+#: main.pas:1499
 msgid "Choose language..."
 msgstr ""
 
-#: main.pas:1495
+#: main.pas:1500
 msgid "Copy the panel to the clipboard..."
 msgstr ""
 
-#: main.pas:1497
+#: main.pas:1502
 msgid "Grid Yes/No\nGo to open settings for additional options..."
 msgstr ""
 
-#: main.pas:1498
+#: main.pas:1503
 msgid "Guidelines on grid YES/NO..."
 msgstr ""
 
-#: main.pas:1499
+#: main.pas:1504
 msgid "Draw frame on grid..."
 msgstr ""
 
-#: main.pas:1500
+#: main.pas:1505
 msgid "Change panel title..."
 msgstr ""
 
-#: main.pas:1501
+#: main.pas:1506
 msgid "Bar Input / Processing / Output on/off"
 msgstr ""
 
-#: main.pas:1502
+#: main.pas:1507
 msgid "Schematic symbols: IEC (European) or ANSI (American)"
 msgstr ""
 
-#: main.pas:1504
+#: main.pas:1509
 msgid "Open settings"
 msgstr ""
 
-#: main.pas:1505
+#: main.pas:1510
 msgid "Close application"
 msgstr ""
 
-#: main.pas:1506
+#: main.pas:1511
 msgid "About Logic..."
 msgstr ""
 
-#: main.pas:1507
+#: main.pas:1512
 msgid "Open help (F1)"
 msgstr ""
 
-#: main.pas:1508
+#: main.pas:1513
 msgid "Open saved panel..."
 msgstr ""
 
-#: main.pas:1509
+#: main.pas:1514
 msgid "Save panel..."
 msgstr ""
 
-#: main.pas:1510
+#: main.pas:1515
 msgid "Click here to select the panel..."
 msgstr ""
 
-#: main.pas:1511
+#: main.pas:1516
 msgid "Remove connections..."
 msgstr ""
 
-#: main.pas:1512
+#: main.pas:1517
 msgid "Delete selected object..."
 msgstr ""
 
-#: main.pas:1579
+#: main.pas:1584
 msgid "Welcome and guided tour..."
 msgstr ""
 
-#: main.pas:1583
+#: main.pas:1588
 msgid "Level"
 msgstr ""
 
-#: main.pas:1612
+#: main.pas:1617
 msgid "Decision panel"
 msgstr ""
 
-#: main.pas:1613
+#: main.pas:1618
 msgid "Counter panel"
 msgstr ""
 
-#: main.pas:1614
+#: main.pas:1619
 msgid "Memory panel"
 msgstr ""
 
-#: main.pas:1615
+#: main.pas:1620
 msgid "New standard panel"
 msgstr ""
 
-#: main.pas:2028
+#: main.pas:2055
 msgid "Undo (Ctrl+Z)"
 msgstr ""
 
-#: main.pas:2029
+#: main.pas:2056
 msgid "Redo (Ctrl+Y)"
 msgstr ""
 
-#: main.pas:2047
+#: main.pas:2074
 msgid "LogicRun: program in steps"
 msgstr ""
 
-#: main.pas:2055 main.pas:2055
+#: main.pas:2082 main.pas:2082
 msgid "Truth table of the panel"
 msgstr ""
 
-#: main.pas:2063 main.pas:2063
+#: main.pas:2090 main.pas:2090
 msgid "Exercise: assignment and check"
 msgstr ""
 
-#: main.pas:2073 main.pas:2073
+#: main.pas:2100 main.pas:2100
 msgid "Timing diagram of the panel"
 msgstr ""
 
-#: main.pas:2081 main.pas:2081
+#: main.pas:2108 main.pas:2108
 msgid "Magnifier (F7): enlarges the panel around the mouse. Right-click: 1.5x, 2x or 3x"
 msgstr ""
 
-#: main.pas:2089 main.pas:2089
+#: main.pas:2116 main.pas:2116
 msgid "Arduino board: connect a real board through USB"
 msgstr ""
 
-#: main.pas:2195 main.pas:2195
+#: main.pas:2222 main.pas:2222
 msgid "This panel is not an exercise. Open an exercise from the help (Exercises)."
 msgstr ""
 
-#: main.pas:2461 main.pas:2461
+#: main.pas:2488 main.pas:2488
 msgid "without name"
 msgstr ""
 
-#: main.pas:2462 main.pas:2462
+#: main.pas:2489 main.pas:2489
 msgid "The panel \"%s\" has been changed."
 msgstr ""
 
-#: main.pas:2463 main.pas:2463
+#: main.pas:2490 main.pas:2490
 msgid "Do you want to save the changes?"
 msgstr ""
 
-#: main.pas:3334
+#: main.pas:3361
 msgid "Screenshot of the panel has been copied to the clipboard."
 msgstr ""
 
-#: main.pas:3538
+#: main.pas:3565
 msgid "Change title"
 msgstr ""
 
-#: main.pas:3539
+#: main.pas:3566
 msgid "Enter new title:"
 msgstr ""
 
-#: main.pas:3679 main.pas:3679
+#: main.pas:3706 main.pas:3706
 msgid "Velleman K8055 connected. Click: help"
 msgstr ""
 
-#: main.pas:3692 main.pas:3692
+#: main.pas:3719 main.pas:3719
 msgid "K8055 not found: plug in the board (it connects by itself). Click: help"
 msgstr ""
 
-#: main.pas:3790
+#: main.pas:3793 main.pas:3793
+msgid "Arduino board connected. Click: connection window"
+msgstr ""
+
+#: main.pas:3806 main.pas:3806
+msgid "No Arduino board connected. Click: connect"
+msgstr ""
+
+#: main.pas:3883
 msgid "level"
 msgstr ""
 
-#: main.pas:3824
+#: main.pas:3917
 msgid "This panel uses components of the level \"%s\". It works as it is."
 msgstr ""
 
-#: main.pas:3830
+#: main.pas:3923
 msgid "Do you also want the buttons of that level in the component toolbar, until you close Logic?"
 msgstr ""
 
-#: main.pas:3944
+#: main.pas:4037
 msgid "This is the component toolbar. Click a component and then click on the panel to place it."
 msgstr ""
 
-#: main.pas:3945
+#: main.pas:4038
 msgid "First come the wire, the gates and the counters, then the output and the power supply: source, switches, lamps and meters."
 msgstr ""
 
-#: main.pas:3946
+#: main.pas:4039
 msgid "Hold the mouse over a button to see what it is."
 msgstr ""
 
-#: main.pas:3956
+#: main.pas:4049
 msgid "This is the panel: here you build your circuit. Drag a component to move it."
 msgstr ""
 
-#: main.pas:3957
+#: main.pas:4050
 msgid "You lay a wire with Connection in the toolbar: click a terminal and drag to the next one."
 msgstr ""
 
-#: main.pas:3965
+#: main.pas:4058
 msgid "Start the simulation: now your circuit works. Click switches and buttons and watch what the lamps do."
 msgstr ""
 
-#: main.pas:3966
+#: main.pas:4059
 msgid "Click again to go on building."
 msgstr ""
 
-#: main.pas:3974
+#: main.pas:4067
 msgid "Panel choice: open a ready-made panel or start a new one. Here you also find the welcome window and this tour again."
 msgstr ""
 
-#: main.pas:3975
+#: main.pas:4068
 msgid "Under Level you choose how many components the toolbar shows: Basic, Extended or Advanced."
 msgstr ""
 
-#: main.pas:3982
+#: main.pas:4075
 msgid "Open a panel you saved. The folder lessen holds the examples of all lessons."
 msgstr ""
 
-#: main.pas:3987
+#: main.pas:4080
 msgid "Save your circuit to a file, so you can continue later."
 msgstr ""
 
-#: main.pas:3992
+#: main.pas:4085
 msgid "Tools for the panel: delete a component or all wires, the grid and the guidelines, and the settings."
 msgstr ""
 
-#: main.pas:3998
+#: main.pas:4091
 msgid "The help, with the learning path: lessons from the first circuit to magnetism."
 msgstr ""
 
-#: main.pas:3999
+#: main.pas:4092
 msgid "Also press F1 with the mouse over a component or button: you get an explanation of that item."
 msgstr ""
 
-#: main.pas:4006
+#: main.pas:4099
 msgid "Here you choose the language. Done! Start with lesson 1 to build your first circuit."
 msgstr ""
 
@@ -2462,51 +2470,51 @@ msgstr ""
 msgid "Check for updates"
 msgstr ""
 
-#: uBoard.pas:731
+#: uBoard.pas:734
 msgid "Arduino board"
 msgstr ""
 
-#: uBoard.pas:734
+#: uBoard.pas:737
 msgid "Connect an Arduino Uno or Nano with the USB cable. First put StandardFirmata on it once (Arduino IDE: File > Examples > Firmata > StandardFirmata, then Upload). Then place an Arduino input or output from the Power group on the panel."
 msgstr ""
 
-#: uBoard.pas:737
+#: uBoard.pas:740
 msgid "Port:"
 msgstr ""
 
-#: uBoard.pas:738
+#: uBoard.pas:741
 msgid "Find ports"
 msgstr ""
 
-#: uBoard.pas:745
+#: uBoard.pas:748
 msgid "Disconnect"
 msgstr ""
 
-#: uBoard.pas:747
+#: uBoard.pas:750
 msgid "Connect"
 msgstr ""
 
-#: uBoard.pas:754
+#: uBoard.pas:757
 msgid "No port found. Plug in the board and click Find ports."
 msgstr ""
 
-#: uBoard.pas:758
+#: uBoard.pas:761
 msgid "Not connected."
 msgstr ""
 
-#: uBoard.pas:762
+#: uBoard.pas:765
 msgid "Connecting to %s... (the board restarts for a moment)"
 msgstr ""
 
-#: uBoard.pas:767
+#: uBoard.pas:770
 msgid "Connected to %s (Firmata %s). The components on the panel now follow the board."
 msgstr ""
 
-#: uBoard.pas:772
+#: uBoard.pas:775
 msgid "Port %s is open, but the board does not answer. Is StandardFirmata on it?"
 msgstr ""
 
-#: uBoard.pas:799
+#: uBoard.pas:802
 msgid "Cannot open port %s. Is it in use (e.g. by the Arduino IDE)?"
 msgstr ""
 

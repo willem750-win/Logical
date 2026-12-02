@@ -188,6 +188,8 @@ type
      btLoep: TSpeedButton;              // loep aan/uit (F7); rechtsklik: 2x, 3x, 4x
      btBoard: TSpeedButton;             // verbinding met een echt Arduino-board
      lbK8055: TLabel;                   // Velleman K8055: groen = verbonden, grijs = gezocht
+     lbBoard: TLabel;                   // Arduino: groen = verbonden (UNO of MEGA), grijs = nodig maar niet verbonden
+     tmBoardInd: TTimer;                // kijkt af en toe of er Arduino-onderdelen op het paneel staan
      FBoard: TBoard;
      FBoardForm: TBoardForm;
      FK8055: TK8055;      // Velleman K8055: verbindt vanzelf als er K8055-onderdelen zijn
@@ -208,6 +210,9 @@ type
      procedure btBoardClick(Sender: TObject);
      procedure K8055Status(Sender: TObject);
      procedure lbK8055Click(Sender: TObject);
+     procedure BoardIndicator(Sender: TObject);
+     procedure lbBoardClick(Sender: TObject);
+     function BoardNodig: Boolean;
      procedure LoepZoomClick(Sender: TObject);
      procedure LoepMenuPopup(Sender: TObject);
      procedure ZetLoep(AAan: Boolean);
@@ -1989,6 +1994,28 @@ begin
   lbK8055.Caption := ' K8055 ';
   lbK8055.Visible := False;
   lbK8055.OnClick := @lbK8055Click;
+
+  // Arduino-indicator, links van het Arduino-knopje (zoals bij de K8055)
+  lbBoard := TLabel.Create(Self);
+  lbBoard.Parent := TitelBar2;
+  lbBoard.AutoSize := True;
+  lbBoard.Top := 5;
+  lbBoard.Anchors := [akTop, akRight];
+  lbBoard.AnchorSideRight.Control := btBoard;
+  lbBoard.AnchorSideRight.Side := asrLeft;
+  lbBoard.BorderSpacing.Right := 2;
+  lbBoard.Font.Style := [fsBold];
+  lbBoard.Transparent := False;
+  lbBoard.ShowHint := True;
+  lbBoard.ParentShowHint := False;
+  lbBoard.Cursor := crHandPoint;
+  lbBoard.Caption := ' Arduino ';
+  lbBoard.Visible := False;
+  lbBoard.OnClick := @lbBoardClick;
+  tmBoardInd := TTimer.Create(Self);
+  tmBoardInd.Interval := 2000;
+  tmBoardInd.OnTimer := @BoardIndicator;
+  tmBoardInd.Enabled := True;
   FpmLoep := TPopupMenu.Create(Self);
   FpmLoep.OnPopup := @LoepMenuPopup;
   for i := 0 to 2 do
@@ -3713,7 +3740,10 @@ end;
 procedure TmainForm.btBoardClick(Sender: TObject);
 begin
   if FBoard = nil then
+  begin
     FBoard := TBoard.Create(Self, Grid);
+    FBoard.OnStatus2 := @BoardIndicator;
+  end;
   if FBoardForm = nil then
   begin
     FBoardForm := TBoardForm.CreateVoor(Self, FBoard);
@@ -3723,6 +3753,79 @@ begin
   FBoardForm.SetTaal(LogicRunTaal);
   FBoardForm.Show;
   FBoardForm.BringToFront;
+end;
+
+// staan er onderdelen op het paneel die een echt Arduino-board gebruiken?
+function TmainForm.BoardNodig: Boolean;
+var
+  i: Integer;
+  C: TControl;
+begin
+  Result := False;
+  for i := 0 to Grid.ControlCount - 1 do
+  begin
+    C := Grid.Controls[i];
+    if (C is TjanBoardIn) or (C is TjanBoardUit) or (C is TjanBoardAna) or (C is TjanBoardPWM) or
+       ((C is TjanServo) and (TjanServo(C).Pin > 0)) or
+       ((C is TjanHoekSensor) and (TjanHoekSensor(C).Nr >= 0)) then
+      Exit(True);
+  end;
+end;
+
+// de Arduino-indicator bovenaan: groen = verbonden (UNO of MEGA), grijs = er
+// staan Arduino-onderdelen op het paneel maar er is geen board verbonden
+procedure TmainForm.BoardIndicator(Sender: TObject);
+var
+  Verb, Zicht: Boolean;
+begin
+  if lbBoard = nil then Exit;
+  Verb := BoardVerbonden;
+  Zicht := Verb or BoardNodig;
+  if Verb then
+  begin
+    if BoardMega then
+      lbBoard.Caption := ' ' + #$E2#$97#$8F + ' MEGA '
+    else
+      lbBoard.Caption := ' ' + #$E2#$97#$8F + ' UNO ';
+    lbBoard.Color := RGBToColor(0, 130, 140);
+    lbBoard.Font.Color := clWhite;
+    case Grid.Language of
+      chatgridpcodeSmall.lgEnglish: lbBoard.Hint := PoTr('Arduino board connected. Click: connection window');
+      chatgridpcodeSmall.lgFrench:  lbBoard.Hint := 'Carte Arduino connectée. Clic : fenêtre de connexion';
+      chatgridpcodeSmall.lgGerman:  lbBoard.Hint := 'Arduino-Board verbunden. Klick: Verbindungsfenster';
+    else
+      lbBoard.Hint := 'Arduino-board verbonden. Klik: verbindingsvenster';
+    end;
+  end
+  else
+  begin
+    lbBoard.Caption := ' ' + #$E2#$97#$8B + ' Arduino ';
+    lbBoard.Color := RGBToColor(200, 200, 200);
+    lbBoard.Font.Color := RGBToColor(80, 80, 80);
+    case Grid.Language of
+      chatgridpcodeSmall.lgEnglish: lbBoard.Hint := PoTr('No Arduino board connected. Click: connect');
+      chatgridpcodeSmall.lgFrench:  lbBoard.Hint := 'Aucune carte Arduino connectée. Clic : connecter';
+      chatgridpcodeSmall.lgGerman:  lbBoard.Hint := 'Kein Arduino-Board verbunden. Klick: verbinden';
+    else
+      lbBoard.Hint := 'Geen Arduino-board verbonden. Klik: verbinden';
+    end;
+  end;
+  if Zicht <> lbBoard.Visible then
+  begin
+    lbBoard.Visible := Zicht;
+    // de keuzelijst Afbeelding/IEC/ANSI schuift mee naar links als de
+    // indicator er staat (anders staat de indicator erachter)
+    if Assigned(FcbSymbolen) then
+    begin
+      if Zicht then FcbSymbolen.AnchorSideRight.Control := lbBoard
+      else FcbSymbolen.AnchorSideRight.Control := btBoard;
+    end;
+  end;
+end;
+
+procedure TmainForm.lbBoardClick(Sender: TObject);
+begin
+  btBoardClick(Sender);
 end;
 
 

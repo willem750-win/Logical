@@ -59,6 +59,7 @@ type
     FFout: Boolean;                // schrijven mislukt: de timer verbreekt
     FTel: Integer;                 // tikken van de timer
     FOnStatus: TNotifyEvent;
+    FOnStatus2: TNotifyEvent;       // tweede melding (de indicator in het hoofdvenster)
     procedure Stuur(const B: array of Byte);
     function Lees(var Buf; N: Integer): Integer;
     procedure TimerTick(Sender: TObject);
@@ -88,6 +89,7 @@ type
     property Poort: string read FPoort;
     property Versie: string read GetVersie;
     property OnStatus: TNotifyEvent read FOnStatus write FOnStatus;
+    property OnStatus2: TNotifyEvent read FOnStatus2 write FOnStatus2;
   end;
 
   { TBoardForm }
@@ -665,6 +667,7 @@ end;
 procedure TBoard.Melden;
 begin
   if Assigned(FOnStatus) then FOnStatus(Self);
+  if Assigned(FOnStatus2) then FOnStatus2(Self);
 end;
 
 { TBoardForm }

@@ -2809,3 +2809,9 @@ msgstr "名前を入力してください（空欄 = 名前なし）："
 
 msgid "Name..."
 msgstr "名前..."
+
+msgid "Arduino board connected. Click: connection window"
+msgstr "Arduinoボードが接続されています。クリック：接続ウィンドウ"
+
+msgid "No Arduino board connected. Click: connect"
+msgstr "Arduinoボードが接続されていません。クリック：接続"

@@ -2804,3 +2804,9 @@ msgstr "Escribe un nombre (vacío = sin nombre):"
 
 msgid "Name..."
 msgstr "Nombre..."
+
+msgid "Arduino board connected. Click: connection window"
+msgstr "Placa Arduino conectada. Clic: ventana de conexión"
+
+msgid "No Arduino board connected. Click: connect"
+msgstr "Ninguna placa Arduino conectada. Clic: conectar"
